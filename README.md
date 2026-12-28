@@ -11,10 +11,10 @@
 </p>
 
 <p align="center">
-  <img src="./assets/flutter.png" height="24" alt="Flutter">
-  <img src="./assets/dart.png" height="24" alt="Dart">
-  <img src="./assets/android.png" height="24" alt="Android">
-  <img src="./assets/git.png" height="24" alt="Git">
+  <img src="./assets/flutter.png" height="22" alt="Flutter">
+  <img src="./assets/dart.png" height="22" alt="Dart">
+  <img src="./assets/android.png" height="22" alt="Android">
+  <img src="./assets/git.png" height="22" alt="Git">
 </p>
 
 <p align="center">
@@ -31,4 +31,4 @@
 - **随机练习**　每次抽 50 道题，优先挑没做过的。
 - **错题重练**　答错的题自动进入错题本，重练答对后移出。
 
-[下载 Android 版](https://github.com/niangui1/Try/releases/latest)　·　[浏览题库](https://github.com/niangui1/Try/tree/main/assets/bank)　·　[查看源码](https://github.com/niangui1/Try/tree/main/lib)
+[下载 APK](https://github.com/niangui1/Try/releases/latest) · [浏览题库](https://github.com/niangui1/Try/tree/main/assets/bank) · [查看源码](https://github.com/niangui1/Try/tree/main/lib)
