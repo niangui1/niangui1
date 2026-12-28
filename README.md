@@ -1,6 +1,6 @@
 <p align="center">
-  <img src="./assets/avatar.jpg" width="26.625%" alt="GitHub 头像">
-  <img src="./assets/terminal.png" width="71%" alt="做些自己用得上的小工具。">
+  <img src="./assets/avatar.jpg" width="24.5%" alt="GitHub 头像">
+  <img src="./assets/terminal.png" width="73.5%" alt="做些自己用得上的小工具。">
 </p>
 
 <p align="center">
