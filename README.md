@@ -1,34 +1,26 @@
+<!-- 并排图片之间的空格会挤掉最后一张图。保持相邻标签紧贴，在属性处换行。 -->
 <p align="center">
-  <img src="./assets/avatar.jpg" width="24.5%" alt="GitHub 头像">
-  <img src="./assets/terminal.png" width="73.5%" alt="做些自己用得上的小工具。">
+  <a href="./about.md"><picture>
+    <source media="(max-width: 630px), (min-width: 768px) and (max-width: 929px)" srcset="./assets/about-compact.webp">
+    <img src="./assets/about.webp" align="top" width="66.66%" alt="做些自己用得上的小工具。常用 Flutter、Dart、Android 和 Git。点击阅读文字版介绍。"></picture><img
+    src="./assets/avatar.jpg" align="top" width="33.33%" alt="我的 GitHub 头像"></a>
 </p>
 
 <p align="center">
-  <picture>
-    <source media="(max-width: 767px)" srcset="./assets/stack-mobile.png">
-    <img src="./assets/stack.png" width="100%" alt="技术栈">
-  </picture>
+  <a href="https://github.com/niangui1/Try">
+    <picture>
+      <source media="(max-width: 630px), (min-width: 768px) and (max-width: 929px)" srcset="./assets/try-compact.webp">
+      <img src="./assets/try.webp" align="top" width="100%"
+           alt="开源作品 Try · 考研政治刷题。用 Flutter 开发的 Android 离线刷题应用，进度保存在本机。每次随机抽 50 题，优先练没做过的题。错题自动收录，重练答对后移出。共 6 科 520 题，马原 108 题、毛中特 82 题、习思想 110 题、史纲 95 题、思法 76 题、时政 49 题。">
+    </picture>
+  </a><br>
+  <a href="https://github.com/niangui1/Try/releases/latest"><picture><source
+    media="(max-width: 630px), (min-width: 768px) and (max-width: 929px)" srcset="./assets/download-compact.webp"><img
+    src="./assets/download.webp" align="top" width="33.33%" alt="下载 APK"></picture></a><a
+    href="https://github.com/niangui1/Try/tree/main/assets/bank"><picture><source
+    media="(max-width: 630px), (min-width: 768px) and (max-width: 929px)" srcset="./assets/bank-compact.webp"><img
+    src="./assets/bank.webp" align="top" width="33.33%" alt="浏览题库"></picture></a><a
+    href="https://github.com/niangui1/Try/tree/main/lib"><picture><source
+    media="(max-width: 630px), (min-width: 768px) and (max-width: 929px)" srcset="./assets/source-compact.webp"><img
+    src="./assets/source.webp" align="top" width="33.33%" alt="查看源码"></picture></a>
 </p>
-
-<p align="center">
-  <img src="./assets/flutter.png" height="22" alt="Flutter">
-  <img src="./assets/dart.png" height="22" alt="Dart">
-  <img src="./assets/android.png" height="22" alt="Android">
-  <img src="./assets/git.png" height="22" alt="Git">
-</p>
-
-<p align="center">
-  <picture>
-    <source media="(max-width: 767px)" srcset="./assets/projects-mobile.png">
-    <img src="./assets/projects.png" width="100%" alt="开源作品">
-  </picture>
-</p>
-
-### [Try · 考研政治刷题](https://github.com/niangui1/Try)
-
-为了在没网时也能随手刷几道题，我用 Flutter 给自己做了个 Android 应用。内置 **6 个科目、520 道题**，进度保存在手机里。
-
-- **随机练习**　每次抽 50 道题，优先挑没做过的。
-- **错题重练**　答错的题自动进入错题本，重练答对后移出。
-
-[下载 APK](https://github.com/niangui1/Try/releases/latest) · [浏览题库](https://github.com/niangui1/Try/tree/main/assets/bank) · [查看源码](https://github.com/niangui1/Try/tree/main/lib)
