@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="./assets/avatar.jpg" width="33%" alt="念归的 GitHub 头像"><img src="./assets/greeting.webp" width="66%" alt="你好，我是念归 · @niangui1">
+  <img src="./assets/avatar.jpg" width="148" alt="GitHub 头像">
 </p>
 
 <p align="center">喜欢把学习和生活里的小想法，写成自己用得上的工具。</p>
