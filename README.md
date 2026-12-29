@@ -30,17 +30,17 @@
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/contributions-dark.svg?v=d762391f92e5">
-    <img src="./assets/contributions.svg?v=979be0e5b6ad" width="100%" alt="我的真实 GitHub 贡献记录与朱红色贪吃蛇动画">
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/contributions-dark.svg?v=f10b7948c189">
+    <img src="./assets/contributions.svg?v=ee2083542329" width="100%" alt="我的真实 GitHub 贡献记录与朱红色贪吃蛇动画">
   </picture>
 </p>
 
 <p align="center">
   <picture>
-    <source media="(max-width: 630px) and (prefers-color-scheme: dark), (min-width: 768px) and (max-width: 929px) and (prefers-color-scheme: dark)" srcset="./assets/workbench-compact-dark.svg?v=c048d149a822">
-    <source media="(max-width: 630px), (min-width: 768px) and (max-width: 929px)" srcset="./assets/workbench-compact.svg?v=1f668c481d2f">
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/workbench-dark.svg?v=eccf2af0846f">
-    <img src="./assets/workbench.svg?v=59f8defc0594" width="100%" alt="米灰、墨色与朱红配色的 Git 工作台动态示意">
+    <source media="(max-width: 630px) and (prefers-color-scheme: dark), (min-width: 768px) and (max-width: 929px) and (prefers-color-scheme: dark)" srcset="./assets/workbench-compact-dark.svg?v=634ca3131727">
+    <source media="(max-width: 630px), (min-width: 768px) and (max-width: 929px)" srcset="./assets/workbench-compact.svg?v=856bb04c5b70">
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/workbench-dark.svg?v=030459c964ab">
+    <img src="./assets/workbench.svg?v=171703f95fb4" width="100%" alt="米灰、墨色与朱红配色的 Git 工作台动态示意">
   </picture>
 </p>
 
@@ -50,4 +50,4 @@
 
 独立 VS Code / Cursor 扩展：可视化 Git 与团队提交、Gerrit patch set 差异、历史开发和工作现场恢复。
 
-TypeScript · 更新于 2026-12-29 · <a href="https://github.com/niangui1/git-workspace-studio/releases/tag/v0.4.2">v0.4.2</a>
+JavaScript · 更新于 2026-12-29 · <a href="https://github.com/niangui1/git-workspace-studio/releases/tag/v0.4.2">v0.4.2</a>

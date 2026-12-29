@@ -26,7 +26,7 @@
 <text x="59" y="22" fill="#b8b7a9" font-size="12">git-workspace-studio</text>
 <text x="24" y="67" fill="#b8b7a9" font-size="12">最新版本</text>
 <text x="24" y="100" fill="#d58a76" font-size="27" font-weight="650">v0.4.2</text>
-<text x="24" y="142" fill="#e7e2d2" font-size="14">TypeScript</text>
+<text x="24" y="142" fill="#e7e2d2" font-size="14">JavaScript</text>
 <text x="24" y="165" fill="#b8b7a9" font-size="12">2026-12-29</text>
 <line x1="202" y1="51" x2="202" y2="184" stroke="#55594e"/>
 <text x="247" y="80" fill="#e7e2d2" font-size="25" font-weight="600">编辑器里的 Git 工作台</text>
