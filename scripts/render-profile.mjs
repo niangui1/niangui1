@@ -141,9 +141,9 @@ function workbench(data, colors, compact, petals) {
   const windowY = compact ? 20 : 28;
   const windowWidth = width - 2 * windowX;
   const windowHeight = height - windowY - (compact ? 18 : 28);
-  const graphX = compact ? 38 : 250;
+  const graphX = compact ? 52 : 266;
   const graphY = compact ? 232 : 132;
-  const graphWidth = compact ? 306 : 476;
+  const graphWidth = compact ? 280 : 450;
   const labels = (
     info?.features ?? [
       { title: "分支" },
@@ -207,7 +207,7 @@ ${[17, 29, 41].map((x, index) => `<circle cx="${x}" cy="17" r="3" fill="${index 
         index,
       ) => `<circle cx="${x}" r="5" fill="${colors.card}" stroke="${colors.ink}" stroke-width="2"/>
 <text x="${x}" y="32" text-anchor="middle" fill="${colors.ink}" font-size="${compact ? 12 : 14}" font-weight="600">${escape(shorten(labels[index]?.title ?? "", 8))}</text>
-<text x="${x}" y="51" text-anchor="middle" fill="${colors.muted}" font-size="${compact ? 9 : 10}">${escape(shorten(labels[index]?.detail ?? "", compact ? 11 : 18))}</text>`,
+<text x="${x}" y="51" text-anchor="middle" fill="${colors.muted}" font-size="${compact ? 9 : 10}">${escape(shorten(labels[index]?.detail ?? "", compact ? 8 : 11))}</text>`,
     )
     .join("\n")}
   <circle class="pulse" cx="${graphWidth * 0.5}" cy="-25" r="5" fill="${colors.accent}"/>
