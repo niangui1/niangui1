@@ -62,11 +62,6 @@ const projects = await Promise.all(
 
 const snapshot = new Date();
 snapshot.setUTCMinutes(0, 0, 0);
-const localSnapshot = new Date(snapshot.getTime() + 8 * 60 * 60 * 1000);
-const snapshotLabel = localSnapshot
-  .toISOString()
-  .slice(0, 13)
-  .replace("T", " ");
 const data = {
   schemaVersion: 2,
   generatedAt: snapshot.toISOString(),
@@ -136,8 +131,6 @@ function renderBlock(block) {
 
 let readme = `<!-- 自动生成。使用个人网站中的主页编辑器调整 profile.json，网站源码在 site/。 -->
 ${profileBlocks(data).map(renderBlock).join("\n\n")}
-
-<p align="center"><sub>公开项目信息与个人网站每小时同步 · 更新于 ${snapshotLabel} 时（UTC+8）</sub></p>
 `;
 for (const [file, version] of imageVersions) {
   readme = readme.replaceAll(

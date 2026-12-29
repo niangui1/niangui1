@@ -1,0 +1,127 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="118" viewBox="0 0 840 118" role="img">
+<title>公开项目信息与个人网站每小时同步 · 更新于 2026-12-29 19 时（UTC+8）</title>
+<style>text{font-family:"Segoe UI","Microsoft YaHei",sans-serif}</style>
+
+<defs>
+  <linearGradient id="prism" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#88a595"/><stop offset=".42" stop-color="#9b4f45"/><stop offset=".72" stop-color="#c4a56b"/><stop offset="1" stop-color="#c99391"/></linearGradient>
+  <linearGradient id="glass" x2=".8" y2="1"><stop stop-color="#faf0d4" stop-opacity=".28"/><stop offset=".5" stop-color="#b2c3aa" stop-opacity=".08"/><stop offset="1" stop-color="#c4a56b" stop-opacity=".24"/></linearGradient>
+  <linearGradient id="reflection"><stop stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff4d8" stop-opacity=".35"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+  <radialGradient id="cyan-aura"><stop stop-color="#88a595" stop-opacity=".6"/><stop offset="1" stop-color="#88a595" stop-opacity="0"/></radialGradient>
+  <radialGradient id="violet-aura"><stop stop-color="#c4a56b" stop-opacity=".32"/><stop offset="1" stop-color="#c4a56b" stop-opacity="0"/></radialGradient>
+  <radialGradient id="rose-aura"><stop stop-color="#c99391" stop-opacity=".6"/><stop offset="1" stop-color="#c99391" stop-opacity="0"/></radialGradient>
+  <filter id="bloom" x="-70%" y="-70%" width="240%" height="240%"><feGaussianBlur stdDeviation="3" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  <filter id="depth-shadow" x="-35%" y="-35%" width="180%" height="200%"><feDropShadow dx="0" dy="13" stdDeviation="11" flood-color="#14251f" flood-opacity=".5"/></filter>
+  <filter id="petal-blur"><feGaussianBlur stdDeviation="1.1"/></filter>
+</defs>
+<style>
+  .scene-float{animation:scene-float 7s ease-in-out infinite}
+  .scene-float-slow{animation:scene-float 9s ease-in-out -3s infinite reverse}
+  .scene-ring{stroke-dasharray:40 13 3 13;animation:scene-orbit 15s linear infinite}
+  .scene-scan{animation:scene-scan 9s ease-in-out -4s infinite}
+  .scene-spark{animation:scene-twinkle 5s ease-in-out var(--delay,0s) infinite}
+  .scene-petal{animation:scene-fall var(--duration,14s) linear var(--delay,0s) infinite}
+  .scene-flutter{transform-box:fill-box;transform-origin:center;animation:scene-flutter 5s ease-in-out var(--delay,0s) infinite}
+  .scene-aurora{transform-box:fill-box;transform-origin:center;animation:scene-aurora 16s ease-in-out infinite alternate}
+  .scene-comet{animation:scene-comet 12s ease-in-out var(--delay,0s) infinite}
+  .scene-border{stroke-dasharray:170 360;animation:scene-orbit 20s linear infinite}
+  .scene-butterfly{transform-box:fill-box;transform-origin:center;animation:scene-butterfly 4s ease-in-out var(--delay,0s) infinite}
+  @keyframes scene-float{50%{transform:translate(0,-8px)}}
+  @keyframes scene-orbit{to{stroke-dashoffset:-276}}
+  @keyframes scene-scan{0%,20%{transform:translateX(-260px);opacity:0}35%{opacity:.5}65%,100%{transform:translateX(1050px);opacity:0}}
+  @keyframes scene-twinkle{0%,100%{opacity:.2}50%{opacity:.9}}
+  @keyframes scene-fall{0%{transform:translate(70px,-168px);opacity:0}12%{opacity:.85}85%{opacity:.85}100%{transform:translate(-140px,168px);opacity:0}}
+  @keyframes scene-flutter{0%,100%{transform:rotate(-20deg) scaleX(1)}50%{transform:rotate(145deg) scaleX(.3)}}
+  @keyframes scene-aurora{to{transform:translate(40px,-15px) rotate(12deg) scale(1.12)}}
+  @keyframes scene-comet{0%,18%{transform:translate(-380px,-80px);opacity:0}30%{opacity:.8}70%,100%{transform:translate(700px,120px);opacity:0}}
+  @keyframes scene-butterfly{0%,100%{transform:scaleX(1) rotate(-10deg)}50%{transform:scaleX(.35) rotate(18deg)}}
+  @media(prefers-reduced-motion:reduce){.scene-float,.scene-float-slow,.scene-ring,.scene-scan,.scene-spark,.scene-petal,.scene-flutter,.scene-aurora,.scene-comet,.scene-border,.scene-butterfly{animation:none!important}.scene-scan,.scene-comet{opacity:0}.scene-petal{opacity:.5}}
+</style>
+<svg class="scene-lush" width="840" height="118" viewBox="0 0 840 180" preserveAspectRatio="none" aria-hidden="true">
+<circle cx="675" cy="43" r="25" fill="#c4a56b" fill-opacity=".18" stroke="#c4a56b" stroke-opacity=".35"/>
+<path d="M-25 137Q14 121 43 105T105 63Q128 83 149 101T205 109Q232 84 257 52Q271 75 297 96T359 111Q393 80 420 63Q453 104 483 115T552 99Q590 53 620 29Q639 56 666 78T728 106Q756 78 782 48Q807 85 864 103V180H-25Z" fill="#74785e" fill-opacity=".25"/>
+<path d="M-20 154Q33 140 74 116Q93 109 111 122Q133 146 169 143Q197 130 222 101Q242 107 267 131Q296 147 333 141Q359 121 381 100Q399 112 424 140Q454 158 493 143Q538 108 572 81Q596 109 626 128Q654 137 681 127Q715 92 741 77Q768 105 788 124L864 154V180H-20Z" fill="#88a595" fill-opacity=".32"/>
+<path d="M-20 180V158Q26 146 63 130Q85 133 105 151Q139 165 186 159Q224 148 245 134Q272 150 310 166Q348 174 388 165Q420 153 448 157Q491 175 527 164Q567 145 596 131Q625 147 655 153Q688 156 710 139Q741 110 764 105Q799 126 864 143V180Z" fill="#f3e8cf" fill-opacity=".14"/>
+<g fill="none" stroke="#c7bda2" stroke-width=".85" stroke-opacity=".3" stroke-linecap="round">
+  <path d="M46 112Q78 104 105 70L94 108M116 85L146 116M227 108L256 61L249 100M285 120L273 93M566 100L619 39L603 99M635 68L659 103M724 119L781 57L767 101"/>
+  <path d="M181 160Q291 153 389 164T583 163M226 172Q348 163 435 174M433 150Q509 144 559 153M40 167H115M694 170H802"/>
+</g>
+<g class="scene-extra" transform="translate(684 122)" fill="none" stroke="#f3e8cf" stroke-width="1.6" stroke-linejoin="round" opacity=".5">
+  <path d="M-27-8Q-9-12 0-24Q9-12 27-8L19-5H-19ZM-20-5H20M-14-5V17M14-5V17M-18 18H18M-22 22H22M-7-5V17M7-5V17M-14 4H14"/>
+  <path d="M-4-22L0-27 4-22M-19-9Q0-5 19-9" stroke="#c4a56b"/>
+</g>
+<g class="scene-extra scene-float-slow" fill="none" stroke="#c7bda2" stroke-width="1.4" stroke-linecap="round" opacity=".65">
+  <path d="M523 43Q531 33 539 42Q543 44 548 36M555 28Q561 22 568 28Q571 30 577 25"/>
+</g>
+</svg>
+<path d="M30 12H382M458 12H810" stroke="#c4a56b" stroke-width=".8" stroke-opacity=".7"/>
+<path d="M395 12Q412 0 420 12Q428 24 445 12M413 12L420 5L427 12L420 19Z" fill="none" stroke="#c4a56b"/>
+<text x="34" y="49" fill="#f3e8cf" font-size="15" font-weight="600">公开项目信息与个人网站每小时同步</text>
+<text x="34" y="74" fill="#c7bda2" font-size="12.5">更新于 2026-12-29 19 时（UTC+8）</text>
+<g class="scene-lush" transform="translate(776 31) rotate(-6) scale(0.775)">
+<rect x="1" y="1" width="38" height="38" rx="3" fill="#9b4f45" fill-opacity=".88"/>
+<rect x="4" y="4" width="32" height="32" rx="1" fill="none" stroke="#fff9ec" stroke-width="1.2"/>
+<g fill="none" stroke="#fff9ec" stroke-width="2" stroke-linecap="square">
+  <path d="M11 11H17V18H12V27H18M23 11H29V16H24V29H29M9 22H18M21 21H30M15 13V16M26 25H29"/>
+</g>
+</g>
+<g class="scene-lush"><g transform="translate(23 31)" opacity="0.65">
+  <g class="scene-petal" style="--duration:17s;--delay:-3.0s">
+    <g transform="scale(0.3)">
+      <g class="scene-flutter" style="--delay:-0s">
+        <path d="M0 0C-16-4-13-19-3-23C8-18 12-7 0 0Z" fill="#88a595"/>
+        <path d="M-3-18Q2-11 0-5" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width=".7"/>
+      </g>
+    </g>
+  </g>
+</g>
+<g transform="translate(160 104)" opacity="0.65">
+  <g class="scene-petal" style="--duration:18.6s;--delay:-5.3s">
+    <g transform="scale(0.42)">
+      <g class="scene-flutter" style="--delay:-1s">
+        <path d="M0 0C-16-4-13-19-3-23C8-18 12-7 0 0Z" fill="#c99391"/>
+        <path d="M-3-18Q2-11 0-5" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width=".7"/>
+      </g>
+    </g>
+  </g>
+</g>
+<g transform="translate(297 59)" opacity="0.65">
+  <g class="scene-petal" style="--duration:20.2s;--delay:-7.6s">
+    <g transform="scale(0.54)">
+      <g class="scene-flutter" style="--delay:-2s">
+        <path d="M0 0C-16-4-13-19-3-23C8-18 12-7 0 0Z" fill="#c99391"/>
+        <path d="M-3-18Q2-11 0-5" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width=".7"/>
+      </g>
+    </g>
+  </g>
+</g>
+<g transform="translate(434 14)" opacity="0.65">
+  <g class="scene-petal" style="--duration:21.8s;--delay:-9.9s">
+    <g transform="scale(0.6599999999999999)">
+      <g class="scene-flutter" style="--delay:-3s">
+        <path d="M0 0C-16-4-13-19-3-23C8-18 12-7 0 0Z" fill="#88a595"/>
+        <path d="M-3-18Q2-11 0-5" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width=".7"/>
+      </g>
+    </g>
+  </g>
+</g>
+<g transform="translate(571 87)" opacity="0.65">
+  <g class="scene-petal" style="--duration:23.4s;--delay:-12.2s">
+    <g transform="scale(0.3)">
+      <g class="scene-flutter" style="--delay:-4s">
+        <path d="M0 0C-16-4-13-19-3-23C8-18 12-7 0 0Z" fill="#c99391"/>
+        <path d="M-3-18Q2-11 0-5" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width=".7"/>
+      </g>
+    </g>
+  </g>
+</g>
+<g transform="translate(708 42)" opacity="0.65">
+  <g class="scene-petal" style="--duration:17s;--delay:-14.5s">
+    <g transform="scale(0.42)">
+      <g class="scene-flutter" style="--delay:-5s">
+        <path d="M0 0C-16-4-13-19-3-23C8-18 12-7 0 0Z" fill="#c99391"/>
+        <path d="M-3-18Q2-11 0-5" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width=".7"/>
+      </g>
+    </g>
+  </g>
+</g></g>
+<style>text{font-family:"Segoe UI","Microsoft YaHei",sans-serif}</style></svg>

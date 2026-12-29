@@ -155,6 +155,70 @@ ${height >= 160 ? blossom(width - 52, 39, .52) + blossom(9, height - 46, .35) + 
 <path d="M25 ${height - 7}H${width - 25}" stroke="url(#prism)" stroke-opacity=".5" stroke-width="2"/>`;
 }
 
+function inkLandscape(width, height, colors) {
+  return `<svg class="scene-lush" width="${width}" height="${height}" viewBox="0 0 840 180" preserveAspectRatio="none" aria-hidden="true">
+<circle cx="675" cy="43" r="25" fill="#c4a56b" fill-opacity=".18" stroke="#c4a56b" stroke-opacity=".35"/>
+<path d="M-25 137Q14 121 43 105T105 63Q128 83 149 101T205 109Q232 84 257 52Q271 75 297 96T359 111Q393 80 420 63Q453 104 483 115T552 99Q590 53 620 29Q639 56 666 78T728 106Q756 78 782 48Q807 85 864 103V180H-25Z" fill="${colors.rule}" fill-opacity=".25"/>
+<path d="M-20 154Q33 140 74 116Q93 109 111 122Q133 146 169 143Q197 130 222 101Q242 107 267 131Q296 147 333 141Q359 121 381 100Q399 112 424 140Q454 158 493 143Q538 108 572 81Q596 109 626 128Q654 137 681 127Q715 92 741 77Q768 105 788 124L864 154V180H-20Z" fill="#83efff" fill-opacity=".32"/>
+<path d="M-20 180V158Q26 146 63 130Q85 133 105 151Q139 165 186 159Q224 148 245 134Q272 150 310 166Q348 174 388 165Q420 153 448 157Q491 175 527 164Q567 145 596 131Q625 147 655 153Q688 156 710 139Q741 110 764 105Q799 126 864 143V180Z" fill="${colors.ink}" fill-opacity=".14"/>
+<g fill="none" stroke="${colors.muted}" stroke-width=".85" stroke-opacity=".3" stroke-linecap="round">
+  <path d="M46 112Q78 104 105 70L94 108M116 85L146 116M227 108L256 61L249 100M285 120L273 93M566 100L619 39L603 99M635 68L659 103M724 119L781 57L767 101"/>
+  <path d="M181 160Q291 153 389 164T583 163M226 172Q348 163 435 174M433 150Q509 144 559 153M40 167H115M694 170H802"/>
+</g>
+<g class="scene-extra" transform="translate(684 122)" fill="none" stroke="${colors.ink}" stroke-width="1.6" stroke-linejoin="round" opacity=".5">
+  <path d="M-27-8Q-9-12 0-24Q9-12 27-8L19-5H-19ZM-20-5H20M-14-5V17M14-5V17M-18 18H18M-22 22H22M-7-5V17M7-5V17M-14 4H14"/>
+  <path d="M-4-22L0-27 4-22M-19-9Q0-5 19-9" stroke="#c4a56b"/>
+</g>
+<g class="scene-extra scene-float-slow" fill="none" stroke="${colors.muted}" stroke-width="1.4" stroke-linecap="round" opacity=".65">
+  <path d="M523 43Q531 33 539 42Q543 44 548 36M555 28Q561 22 568 28Q571 30 577 25"/>
+</g>
+</svg>`;
+}
+
+function sealMark(x, y, size) {
+  return `<g class="scene-lush" transform="translate(${x} ${y}) rotate(-6) scale(${size / 40})">
+<rect x="1" y="1" width="38" height="38" rx="3" fill="#b699ff" fill-opacity=".88"/>
+<rect x="4" y="4" width="32" height="32" rx="1" fill="none" stroke="#fff9ec" stroke-width="1.2"/>
+<g fill="none" stroke="#fff9ec" stroke-width="2" stroke-linecap="square">
+  <path d="M11 11H17V18H12V27H18M23 11H29V16H24V29H29M9 22H18M21 21H30M15 13V16M26 25H29"/>
+</g>
+</g>`;
+}
+
+function scrollPanel(width, height, colors, id) {
+  const cloud = "M-36 10H-16C-28 8-27-5-17-6C-16-20 4-23 10-9C25-15 38-2 30 8H48M-11 10H24M-10 3C-18-3-9-12-3-6C0-2-1 4-5 5";
+  const corner = "M0 18V0H22V11H10V6H17M0 25H6V17M28 0V6H25";
+  return `<defs>
+  <linearGradient id="${id}-surface" x2=".8" y2="1"><stop stop-color="${colors.card}"/><stop offset=".6" stop-color="${colors.paper}"/><stop offset="1" stop-color="${colors.wash}"/></linearGradient>
+  <linearGradient id="${id}-ink"><stop stop-color="${colors.ink}"/><stop offset="1" stop-color="${colors.accent}"/></linearGradient>
+  <linearGradient id="${id}-roller"><stop stop-color="#8c764a"/><stop offset=".4" stop-color="#e0c99a"/><stop offset=".7" stop-color="#b69a64"/><stop offset="1" stop-color="#7d6740"/></linearGradient>
+  <pattern id="${id}-weave" width="23" height="17" patternUnits="userSpaceOnUse"><path d="M3 2L9 3M17 10L21 9M6 15L8 13" stroke="${colors.muted}" stroke-opacity=".11" stroke-width=".6"/></pattern>
+  <clipPath id="${id}-frame"><rect x="14" y="8" width="${width - 28}" height="${height - 20}" rx="4"/></clipPath>
+</defs>
+<rect x="15" y="17" width="${width - 30}" height="${height - 20}" rx="7" fill="${colors.wash}" fill-opacity=".8"/>
+<rect x="12" y="8" width="${width - 24}" height="${height - 20}" rx="5" fill="url(#${id}-surface)" stroke="${colors.rule}"/>
+<g clip-path="url(#${id}-frame)">
+  ${inkLandscape(width, height, colors)}
+  <rect width="${width}" height="${height}" fill="url(#${id}-weave)"/>
+  <g class="scene-lush" fill="none" stroke="#c4a56b" stroke-width="1.2" stroke-linecap="round" opacity=".7">
+    <g transform="translate(${width * .67} 26) scale(.8)"><g class="scene-float-slow"><path d="${cloud}"/></g></g>
+    <g transform="translate(${width * .25} ${height - 28}) scale(-.7 .7)"><path d="${cloud}"/></g>
+  </g>
+  <g class="scene-lush scene-extra" fill="none" stroke="${colors.accent}" stroke-linecap="round" opacity=".7">
+    <path d="M${width + 5} 66Q${width - 16} 50 ${width - 22} 27T${width - 58} 7M${width - 22} 31L${width - 12} 15M${width - 43} 13L${width - 40} 23" stroke-width="2.2"/>
+    ${blossom(width - 22, 27, .3)}${blossom(width - 46, 13, .22)}${blossom(width - 16, 55, .25)}
+  </g>
+  ${fallingPetals(width, height, 9)}
+</g>
+<rect x="23" y="17" width="${width - 46}" height="${height - 38}" rx="1" fill="none" stroke="#c4a56b" stroke-opacity=".42" stroke-width=".7"/>
+<g fill="none" stroke="#c4a56b" stroke-width="1.3" opacity=".8">
+  <path transform="translate(23 17)" d="${corner}"/><path transform="translate(${width - 23} 17) scale(-1 1)" d="${corner}"/>
+  <path transform="translate(23 ${height - 21}) scale(1 -1)" d="${corner}"/><path transform="translate(${width - 23} ${height - 21}) scale(-1)" d="${corner}"/>
+</g>
+${[6, width - 17].map((x) => `<g><rect x="${x}" y="9" width="11" height="${height - 22}" rx="5" fill="url(#${id}-roller)"/><path d="M${x - 2} 13H${x + 13}M${x - 2} ${height - 17}H${x + 13}" stroke="#7d6740" stroke-width="3" stroke-linecap="round"/></g>`).join("")}
+`;
+}
+
 function badge(label, width, color) {
   return svg(
     width,
@@ -173,23 +237,53 @@ function yearProgress(generatedAt, colors, compact) {
   const end = Date.UTC(year + 1, 0, 1) - 8 * 60 * 60 * 1000;
   const fraction = (snapshot.getTime() - start) / (end - start);
   const width = compact ? 420 : 840;
-  const trackWidth = width - 48;
+  const height = 158;
+  const trackWidth = width - 80;
+  const current = 40 + trackWidth * fraction;
+  const ticks = Array.from({ length: 11 }, (_, index) =>
+    `<path d="M${40 + trackWidth * (index + 1) / 12} 65V${index % 3 === 2 ? 72 : 69}"/>`,
+  ).join("");
   return svg(
     width,
-    116,
+    height,
     `${year} 年已走过 ${(fraction * 100).toFixed(2)}%`,
-    `${sceneEffects(116)}
-${ornamentPanel(width, 116, colors, "year")}
-<text x="24" y="34" fill="${colors.ink}" font-size="16" font-weight="600">${year} · 年度进度</text>
-<text x="${width - 24}" y="34" text-anchor="end" fill="${colors.accent}" font-size="18" font-weight="600">${(fraction * 100).toFixed(2)}%</text>
-<rect x="24" y="51" width="${trackWidth}" height="6" rx="3" fill="${colors.wash}"/>
-<rect x="24" y="51" width="${(trackWidth * fraction).toFixed(2)}" height="6" rx="3" fill="url(#prism)"/>
-<circle class="scene-spark" cx="${(24 + trackWidth * fraction).toFixed(2)}" cy="54" r="6" fill="#c4a56b" filter="url(#bloom)"/>
-<circle cx="${(24 + trackWidth * fraction).toFixed(2)}" cy="54" r="3" fill="#fff"/>
-<text x="24" y="83" fill="${colors.muted}" font-size="12">1 月</text>
-<text x="${width / 2}" y="83" text-anchor="middle" fill="${colors.muted}" font-size="12">6 月</text>
-<text x="${width - 24}" y="83" text-anchor="end" fill="${colors.muted}" font-size="12">12 月</text>`,
+    `${sceneEffects(height)}
+${scrollPanel(width, height, colors, "year")}
+${sealMark(35, 25, 24)}
+<text x="70" y="44" fill="${colors.ink}" font-size="18" font-weight="600">${year} · 年度进度</text>
+<text x="${width - 52}" y="44" text-anchor="end" fill="${colors.accent}" font-size="20" font-weight="600">${(fraction * 100).toFixed(2)}%</text>
+<g fill="none" stroke="${colors.muted}" stroke-opacity=".65" stroke-width="1">${ticks}</g>
+<rect x="40" y="76" width="${trackWidth}" height="7" rx="3.5" fill="${colors.wash}" stroke="${colors.rule}" stroke-width=".7"/>
+<rect x="40" y="76" width="${(trackWidth * fraction).toFixed(2)}" height="7" rx="3.5" fill="url(#prism)"/>
+<g transform="translate(${current.toFixed(2)} 79.5)">
+  <circle class="scene-spark" r="7" fill="#c4a56b" filter="url(#bloom)"/>
+  <path d="M0 5V15M0 15C-10 10-10 25 0 22C10 25 10 10 0 15ZM0 22V29M-3 28L-5 37M0 28V39M3 28L5 37" fill="none" stroke="#b699ff" stroke-width="1.4" stroke-linecap="round"/>
+  <circle r="3.5" fill="${colors.card}" stroke="#c4a56b"/>
+</g>
+<text x="48" y="134" fill="${colors.muted}" font-size="12">1 月</text>
+<text x="${width / 2}" y="134" text-anchor="middle" fill="${colors.muted}" font-size="12">6 月</text>
+<text x="${width - 48}" y="134" text-anchor="end" fill="${colors.muted}" font-size="12">12 月</text>`,
   );
+}
+
+function formatSyncTime(generatedAt) {
+  return new Date(new Date(generatedAt).getTime() + 8 * 60 * 60 * 1000)
+    .toISOString().slice(0, 13).replace("T", " ") + " 时（UTC+8）";
+}
+
+function profileFooter(generatedAt, colors, compact) {
+  const width = compact ? 420 : 840;
+  const height = 118;
+  const updated = formatSyncTime(generatedAt);
+  return svg(width, height, `公开项目信息与个人网站每小时同步 · 更新于 ${updated}`, `
+${sceneEffects(height)}
+${inkLandscape(width, height, colors)}
+<path d="M30 12H${width / 2 - 38}M${width / 2 + 38} 12H${width - 30}" stroke="#c4a56b" stroke-width=".8" stroke-opacity=".7"/>
+<path d="M${width / 2 - 25} 12Q${width / 2 - 8} 0 ${width / 2} 12Q${width / 2 + 8} 24 ${width / 2 + 25} 12M${width / 2 - 7} 12L${width / 2} 5L${width / 2 + 7} 12L${width / 2} 19Z" fill="none" stroke="#c4a56b"/>
+<text x="34" y="49" fill="${colors.ink}" font-size="${compact ? 12.5 : 15}" font-weight="600">公开项目信息与个人网站每小时同步</text>
+<text x="34" y="74" fill="${colors.muted}" font-size="${compact ? 11 : 12.5}">更新于 ${escape(updated)}</text>
+${sealMark(width - 64, 31, 31)}
+<g class="scene-lush">${fallingPetals(width, height, 6)}</g>`);
 }
 
 function profileHeader(avatar, ice) {
@@ -487,19 +581,18 @@ function contributionCard(source, colors, compact, settings) {
   const bottom = Math.max(Math.max(...rows) + 12, ...snakeRows.map((y) => y + 16)) + 4;
   const calendarHeight = bottom - top;
   const width = compact ? 420 : 840;
-  const lines = wrapText(settings.sectionTitles.contributions, width - 100, 22);
-  const calendarY = 35 + Math.max(0, lines.length - 1) * 22 * 1.65;
-  const displayHeight = (width - 48) * calendarHeight / calendarWidth;
-  const height = Math.ceil(calendarY + displayHeight + 13);
+  const lines = wrapText(settings.sectionTitles.contributions, width - 125, 22);
+  const calendarY = 48 + Math.max(0, lines.length - 1) * 22 * 1.65;
+  const displayHeight = (width - 60) * calendarHeight / calendarWidth;
+  const height = Math.ceil(calendarY + displayHeight + 21);
   // Remove the animation's separate accumulation strip from the displayed card.
   const content = calendar[2].replace(/<rect\b[^>]*\bclass="u(?: [^"]*)?"[^>]*\/>/g, "");
   return svg(width, height, `${settings.sectionTitles.contributions} · 真实 GitHub 贡献日历`, `
 ${sceneEffects(height)}
-${ornamentPanel(width, height, colors, "contributions")}
-<path d="M26 15L37 26 26 37 15 26Z" fill="url(#glass)" stroke="url(#prism)" stroke-width="1.5"/>
-<path class="scene-spark" d="M21 26h10m-5-5v10" stroke="${colors.accent}" stroke-width="1.5"/>
-<g font-weight="750">${textLines(lines, 48, 33, 22, "url(#contributions-ink)")}</g>
-<svg x="24" y="${calendarY}" width="${width - 48}" height="${displayHeight}" viewBox="${originX} ${top} ${calendarWidth} ${calendarHeight}">${content}</svg>
+${scrollPanel(width, height, colors, "contributions")}
+${sealMark(35, 24, 23)}
+<g font-weight="750">${textLines(lines, 69, 42, 22, "url(#contributions-ink)")}</g>
+<svg x="30" y="${calendarY}" width="${width - 60}" height="${displayHeight}" viewBox="${originX} ${top} ${calendarWidth} ${calendarHeight}">${content}</svg>
 <style>:root{--cb:${colors.rule}60;--cs:${settings.petalColor};--ce:${colors.card};--c0:${colors.card};--c1:${colors.rule};--c2:${settings.secondary};--c3:${settings.accent};--c4:${settings.petalColor}}@media(prefers-reduced-motion:reduce){.c,.s{animation:none!important}}</style>`);
 }
 
@@ -596,6 +689,7 @@ export function renderProfileImages(data, resources) {
       if (resources.contributions?.[theme])
         images[`contributions${suffix}.svg`] = contributionCard(resources.contributions[theme], colors, compact, settings);
       images[`year-progress${suffix}.svg`] = yearProgress(data.generatedAt, colors, compact);
+      images[`profile-footer${suffix}.svg`] = profileFooter(data.generatedAt, colors, compact);
       if (data.projects.length)
         images[`project-showcase${suffix}.svg`] = projectShowcase(data, colors, compact, card, rotateCard);
       for (const [index, repo] of data.projects.entries())
@@ -630,6 +724,7 @@ export function profileBlocks(data) {
     { file: "contributions", responsive: true, alt: `${settings.sectionTitles.contributions} · 真实 GitHub 贡献轨迹与贪吃蛇动画` },
   );
   if (settings.showProgress) blocks.push({ file: "year-progress", responsive: true, alt: "本年度进度" });
+  blocks.push({ file: "profile-footer", responsive: true, alt: `公开项目信息与个人网站每小时同步 · 更新于 ${formatSyncTime(data.generatedAt)}` });
   return blocks;
 }
 

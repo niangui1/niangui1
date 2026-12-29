@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="420" height="116" viewBox="0 0 420 116" role="img">
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="158" viewBox="0 0 420 158" role="img">
 <title>2026 年已走过 99.39%</title>
 <style>text{font-family:"Segoe UI","Microsoft YaHei",sans-serif}</style>
 <defs>
@@ -28,7 +28,7 @@
   @keyframes scene-orbit{to{stroke-dashoffset:-276}}
   @keyframes scene-scan{0%,20%{transform:translateX(-260px);opacity:0}35%{opacity:.5}65%,100%{transform:translateX(1050px);opacity:0}}
   @keyframes scene-twinkle{0%,100%{opacity:.2}50%{opacity:.9}}
-  @keyframes scene-fall{0%{transform:translate(70px,-166px);opacity:0}12%{opacity:.85}85%{opacity:.85}100%{transform:translate(-140px,166px);opacity:0}}
+  @keyframes scene-fall{0%{transform:translate(70px,-208px);opacity:0}12%{opacity:.85}85%{opacity:.85}100%{transform:translate(-140px,208px);opacity:0}}
   @keyframes scene-flutter{0%,100%{transform:rotate(-20deg) scaleX(1)}50%{transform:rotate(145deg) scaleX(.3)}}
   @keyframes scene-aurora{to{transform:translate(40px,-15px) rotate(12deg) scale(1.12)}}
   @keyframes scene-comet{0%,18%{transform:translate(-380px,-80px);opacity:0}30%{opacity:.8}70%,100%{transform:translate(700px,120px);opacity:0}}
@@ -36,33 +36,42 @@
   @media(prefers-reduced-motion:reduce){.scene-float,.scene-float-slow,.scene-ring,.scene-scan,.scene-spark,.scene-petal,.scene-flutter,.scene-aurora,.scene-comet,.scene-border,.scene-butterfly{animation:none!important}.scene-scan,.scene-comet{opacity:0}.scene-petal{opacity:.5}}
 </style>
 <defs>
-  <linearGradient id="year-surface" x2="1" y2="1"><stop stop-color="#20352f"/><stop offset=".48" stop-color="#182d29"/><stop offset="1" stop-color="#35483c"/></linearGradient>
-  <linearGradient id="year-ink" x2="1" y2=".3"><stop stop-color="#f3e8cf"/><stop offset=".55" stop-color="#c3958f"/><stop offset="1" stop-color="#f3e8cf"/></linearGradient>
-  <pattern id="year-dust" width="39" height="39" patternUnits="userSpaceOnUse"><circle cx="19" cy="19" r=".8" fill="#c3958f" fill-opacity=".16"/></pattern>
-  <clipPath id="year-frame"><rect x="1" y="1" width="418" height="104" rx="22"/></clipPath>
+  <linearGradient id="year-surface" x2=".8" y2="1"><stop stop-color="#20352f"/><stop offset=".6" stop-color="#182d29"/><stop offset="1" stop-color="#35483c"/></linearGradient>
+  <linearGradient id="year-ink"><stop stop-color="#f3e8cf"/><stop offset="1" stop-color="#c3958f"/></linearGradient>
+  <linearGradient id="year-roller"><stop stop-color="#8c764a"/><stop offset=".4" stop-color="#e0c99a"/><stop offset=".7" stop-color="#b69a64"/><stop offset="1" stop-color="#7d6740"/></linearGradient>
+  <pattern id="year-weave" width="23" height="17" patternUnits="userSpaceOnUse"><path d="M3 2L9 3M17 10L21 9M6 15L8 13" stroke="#c7bda2" stroke-opacity=".11" stroke-width=".6"/></pattern>
+  <clipPath id="year-frame"><rect x="14" y="8" width="392" height="138" rx="4"/></clipPath>
 </defs>
-<rect x="4" y="12" width="412" height="102" rx="22" fill="#35483c" stroke="#74785e"/>
-<rect x="1" y="1" width="418" height="104" rx="22" fill="url(#year-surface)" stroke="#74785e"/>
+<rect x="15" y="17" width="390" height="138" rx="7" fill="#35483c" fill-opacity=".8"/>
+<rect x="12" y="8" width="396" height="138" rx="5" fill="url(#year-surface)" stroke="#74785e"/>
 <g clip-path="url(#year-frame)">
-  <g class="scene-lush scene-aurora">
-    <ellipse cx="54.6" cy="13.92" rx="197.39999999999998" ry="110.19999999999999" fill="url(#cyan-aura)" opacity=".65"/>
-    <ellipse cx="336" cy="92.80000000000001" rx="201.6" ry="127.60000000000001" fill="url(#violet-aura)" opacity=".85"/>
-    <ellipse cx="226.8" cy="116" rx="168" ry="104.4" fill="url(#rose-aura)" opacity=".5"/>
+  <svg class="scene-lush" width="420" height="158" viewBox="0 0 840 180" preserveAspectRatio="none" aria-hidden="true">
+<circle cx="675" cy="43" r="25" fill="#c4a56b" fill-opacity=".18" stroke="#c4a56b" stroke-opacity=".35"/>
+<path d="M-25 137Q14 121 43 105T105 63Q128 83 149 101T205 109Q232 84 257 52Q271 75 297 96T359 111Q393 80 420 63Q453 104 483 115T552 99Q590 53 620 29Q639 56 666 78T728 106Q756 78 782 48Q807 85 864 103V180H-25Z" fill="#74785e" fill-opacity=".25"/>
+<path d="M-20 154Q33 140 74 116Q93 109 111 122Q133 146 169 143Q197 130 222 101Q242 107 267 131Q296 147 333 141Q359 121 381 100Q399 112 424 140Q454 158 493 143Q538 108 572 81Q596 109 626 128Q654 137 681 127Q715 92 741 77Q768 105 788 124L864 154V180H-20Z" fill="#88a595" fill-opacity=".32"/>
+<path d="M-20 180V158Q26 146 63 130Q85 133 105 151Q139 165 186 159Q224 148 245 134Q272 150 310 166Q348 174 388 165Q420 153 448 157Q491 175 527 164Q567 145 596 131Q625 147 655 153Q688 156 710 139Q741 110 764 105Q799 126 864 143V180Z" fill="#f3e8cf" fill-opacity=".14"/>
+<g fill="none" stroke="#c7bda2" stroke-width=".85" stroke-opacity=".3" stroke-linecap="round">
+  <path d="M46 112Q78 104 105 70L94 108M116 85L146 116M227 108L256 61L249 100M285 120L273 93M566 100L619 39L603 99M635 68L659 103M724 119L781 57L767 101"/>
+  <path d="M181 160Q291 153 389 164T583 163M226 172Q348 163 435 174M433 150Q509 144 559 153M40 167H115M694 170H802"/>
+</g>
+<g class="scene-extra" transform="translate(684 122)" fill="none" stroke="#f3e8cf" stroke-width="1.6" stroke-linejoin="round" opacity=".5">
+  <path d="M-27-8Q-9-12 0-24Q9-12 27-8L19-5H-19ZM-20-5H20M-14-5V17M14-5V17M-18 18H18M-22 22H22M-7-5V17M7-5V17M-14 4H14"/>
+  <path d="M-4-22L0-27 4-22M-19-9Q0-5 19-9" stroke="#c4a56b"/>
+</g>
+<g class="scene-extra scene-float-slow" fill="none" stroke="#c7bda2" stroke-width="1.4" stroke-linecap="round" opacity=".65">
+  <path d="M523 43Q531 33 539 42Q543 44 548 36M555 28Q561 22 568 28Q571 30 577 25"/>
+</g>
+</svg>
+  <rect width="420" height="158" fill="url(#year-weave)"/>
+  <g class="scene-lush" fill="none" stroke="#c4a56b" stroke-width="1.2" stroke-linecap="round" opacity=".7">
+    <g transform="translate(281.40000000000003 26) scale(.8)"><g class="scene-float-slow"><path d="M-36 10H-16C-28 8-27-5-17-6C-16-20 4-23 10-9C25-15 38-2 30 8H48M-11 10H24M-10 3C-18-3-9-12-3-6C0-2-1 4-5 5"/></g></g>
+    <g transform="translate(105 130) scale(-.7 .7)"><path d="M-36 10H-16C-28 8-27-5-17-6C-16-20 4-23 10-9C25-15 38-2 30 8H48M-11 10H24M-10 3C-18-3-9-12-3-6C0-2-1 4-5 5"/></g>
   </g>
-  <rect width="420" height="116" fill="url(#year-dust)"/>
-  <g class="scene-lush" fill="none" stroke="url(#prism)" stroke-opacity=".5">
-    <path d="M-70 75.4Q71.4 -81.19999999999999 210 9T470 31.32" stroke-width="1.2"/>
-    <path class="scene-ring" d="M-60 87Q84 -63.800000000000004 222.60000000000002 17T470 46.400000000000006" stroke-width="1.6"/>
-    <path d="M210 146Q294 11.600000000000001 490 42.92" stroke-width="18" stroke-opacity=".1"/>
-    <path class="scene-ring" d="M210 146Q294 11.600000000000001 490 42.92" stroke-width="1"/>
+  <g class="scene-lush scene-extra" fill="none" stroke="#c3958f" stroke-linecap="round" opacity=".7">
+    <path d="M425 66Q404 50 398 27T362 7M398 31L408 15M377 13L380 23" stroke-width="2.2"/>
+    <g class="scene-lush" transform="translate(398 27) scale(0.3)"><g class="scene-flutter"><path d="M0 0C-13-8-12-25-2-27C2-22 5-23 8-24C17-16 13-5 0 0Z" transform="rotate(0)" fill="url(#prism)" fill-opacity=".8" stroke="#fff" stroke-opacity=".45" stroke-width=".6"/><path d="M0 0C-13-8-12-25-2-27C2-22 5-23 8-24C17-16 13-5 0 0Z" transform="rotate(72)" fill="url(#prism)" fill-opacity=".8" stroke="#fff" stroke-opacity=".45" stroke-width=".6"/><path d="M0 0C-13-8-12-25-2-27C2-22 5-23 8-24C17-16 13-5 0 0Z" transform="rotate(144)" fill="url(#prism)" fill-opacity=".8" stroke="#fff" stroke-opacity=".45" stroke-width=".6"/><path d="M0 0C-13-8-12-25-2-27C2-22 5-23 8-24C17-16 13-5 0 0Z" transform="rotate(216)" fill="url(#prism)" fill-opacity=".8" stroke="#fff" stroke-opacity=".45" stroke-width=".6"/><path d="M0 0C-13-8-12-25-2-27C2-22 5-23 8-24C17-16 13-5 0 0Z" transform="rotate(288)" fill="url(#prism)" fill-opacity=".8" stroke="#fff" stroke-opacity=".45" stroke-width=".6"/><circle r="3" fill="#fff"/><circle r="1.5" fill="#c99391"/></g></g><g class="scene-lush" transform="translate(374 13) scale(0.22)"><g class="scene-flutter"><path d="M0 0C-13-8-12-25-2-27C2-22 5-23 8-24C17-16 13-5 0 0Z" transform="rotate(0)" fill="url(#prism)" fill-opacity=".8" stroke="#fff" stroke-opacity=".45" stroke-width=".6"/><path d="M0 0C-13-8-12-25-2-27C2-22 5-23 8-24C17-16 13-5 0 0Z" transform="rotate(72)" fill="url(#prism)" fill-opacity=".8" stroke="#fff" stroke-opacity=".45" stroke-width=".6"/><path d="M0 0C-13-8-12-25-2-27C2-22 5-23 8-24C17-16 13-5 0 0Z" transform="rotate(144)" fill="url(#prism)" fill-opacity=".8" stroke="#fff" stroke-opacity=".45" stroke-width=".6"/><path d="M0 0C-13-8-12-25-2-27C2-22 5-23 8-24C17-16 13-5 0 0Z" transform="rotate(216)" fill="url(#prism)" fill-opacity=".8" stroke="#fff" stroke-opacity=".45" stroke-width=".6"/><path d="M0 0C-13-8-12-25-2-27C2-22 5-23 8-24C17-16 13-5 0 0Z" transform="rotate(288)" fill="url(#prism)" fill-opacity=".8" stroke="#fff" stroke-opacity=".45" stroke-width=".6"/><circle r="3" fill="#fff"/><circle r="1.5" fill="#c99391"/></g></g><g class="scene-lush" transform="translate(404 55) scale(0.25)"><g class="scene-flutter"><path d="M0 0C-13-8-12-25-2-27C2-22 5-23 8-24C17-16 13-5 0 0Z" transform="rotate(0)" fill="url(#prism)" fill-opacity=".8" stroke="#fff" stroke-opacity=".45" stroke-width=".6"/><path d="M0 0C-13-8-12-25-2-27C2-22 5-23 8-24C17-16 13-5 0 0Z" transform="rotate(72)" fill="url(#prism)" fill-opacity=".8" stroke="#fff" stroke-opacity=".45" stroke-width=".6"/><path d="M0 0C-13-8-12-25-2-27C2-22 5-23 8-24C17-16 13-5 0 0Z" transform="rotate(144)" fill="url(#prism)" fill-opacity=".8" stroke="#fff" stroke-opacity=".45" stroke-width=".6"/><path d="M0 0C-13-8-12-25-2-27C2-22 5-23 8-24C17-16 13-5 0 0Z" transform="rotate(216)" fill="url(#prism)" fill-opacity=".8" stroke="#fff" stroke-opacity=".45" stroke-width=".6"/><path d="M0 0C-13-8-12-25-2-27C2-22 5-23 8-24C17-16 13-5 0 0Z" transform="rotate(288)" fill="url(#prism)" fill-opacity=".8" stroke="#fff" stroke-opacity=".45" stroke-width=".6"/><circle r="3" fill="#fff"/><circle r="1.5" fill="#c99391"/></g></g>
   </g>
-  <g class="scene-lush scene-extra"><path class="scene-spark" d="M39 22H47M43 18V26" stroke="#c3958f" stroke-width="1.2" style="--delay:-0s"/><path class="scene-spark" d="M177.5 89H182.5M180 86.5V91.5" stroke="#c3958f" stroke-width="1.2" style="--delay:-0.6s"/><path class="scene-spark" d="M314.5 22H319.5M317 19.5V24.5" stroke="#c3958f" stroke-width="1.2" style="--delay:-1.2s"/><path class="scene-spark" d="M54 89H62M58 85V93" stroke="#c3958f" stroke-width="1.2" style="--delay:-1.7999999999999998s"/><path class="scene-spark" d="M192.5 22H197.5M195 19.5V24.5" stroke="#c3958f" stroke-width="1.2" style="--delay:-2.4s"/><path class="scene-spark" d="M329.5 89H334.5M332 86.5V91.5" stroke="#c3958f" stroke-width="1.2" style="--delay:-3s"/><path class="scene-spark" d="M69 22H77M73 18V26" stroke="#c3958f" stroke-width="1.2" style="--delay:-3.5999999999999996s"/><path class="scene-spark" d="M207.5 89H212.5M210 86.5V91.5" stroke="#c3958f" stroke-width="1.2" style="--delay:-4.2s"/><path class="scene-spark" d="M344.5 22H349.5M347 19.5V24.5" stroke="#c3958f" stroke-width="1.2" style="--delay:-4.8s"/><path class="scene-spark" d="M84 89H92M88 85V93" stroke="#c3958f" stroke-width="1.2" style="--delay:-5.3999999999999995s"/><path class="scene-spark" d="M222.5 22H227.5M225 19.5V24.5" stroke="#c3958f" stroke-width="1.2" style="--delay:-6s"/><path class="scene-spark" d="M359.5 89H364.5M362 86.5V91.5" stroke="#c3958f" stroke-width="1.2" style="--delay:-6.6s"/><path class="scene-comet" d="M0 0L-95-27" stroke="url(#prism)" stroke-width="2" filter="url(#bloom)" style="--delay:-5s"/></g>
-  <g class="scene-lush" fill="none" stroke="#c3958f" stroke-opacity=".35">
-    <path d="M324 0Q340 31 395 43T435 83M375 39L367 68M402 47L413 27"/>
-    <path d="M0 79Q32 91 61 59M26 81L26 51"/>
-  </g>
-
-  <g class="scene-lush"><g transform="translate(23 31)" opacity="0.65">
+  <g transform="translate(23 31)" opacity="0.65">
   <g class="scene-petal" style="--duration:17s;--delay:-3.0s">
     <g transform="scale(0.3)">
       <g class="scene-flutter" style="--delay:-0s">
@@ -82,7 +91,7 @@
     </g>
   </g>
 </g>
-<g transform="translate(297 61)" opacity="0.65">
+<g transform="translate(297 19)" opacity="0.65">
   <g class="scene-petal" style="--duration:20.2s;--delay:-7.6s">
     <g transform="scale(0.54)">
       <g class="scene-flutter" style="--delay:-2s">
@@ -92,7 +101,7 @@
     </g>
   </g>
 </g>
-<g transform="translate(434 18)" opacity="0.65">
+<g transform="translate(434 92)" opacity="0.65">
   <g class="scene-petal" style="--duration:21.8s;--delay:-9.9s">
     <g transform="scale(0.6599999999999999)">
       <g class="scene-flutter" style="--delay:-3s">
@@ -102,7 +111,7 @@
     </g>
   </g>
 </g>
-<g transform="translate(81 91)" opacity="0.65">
+<g transform="translate(81 7)" opacity="0.65">
   <g class="scene-petal" style="--duration:23.4s;--delay:-12.2s">
     <g transform="scale(0.3)">
       <g class="scene-flutter" style="--delay:-4s">
@@ -112,7 +121,7 @@
     </g>
   </g>
 </g>
-<g transform="translate(218 48)" opacity="0.65">
+<g transform="translate(218 80)" opacity="0.65">
   <g class="scene-petal" style="--duration:17s;--delay:-14.5s">
     <g transform="scale(0.42)">
       <g class="scene-flutter" style="--delay:-5s">
@@ -122,7 +131,7 @@
     </g>
   </g>
 </g>
-<g transform="translate(355 5)" opacity="0.65">
+<g transform="translate(355 153)" opacity="0.65">
   <g class="scene-petal" style="--duration:18.6s;--delay:-16.8s">
     <g transform="scale(0.54)">
       <g class="scene-flutter" style="--delay:-6s">
@@ -132,7 +141,7 @@
     </g>
   </g>
 </g>
-<g transform="translate(2 78)" opacity="0.65">
+<g transform="translate(2 68)" opacity="0.65">
   <g class="scene-petal" style="--duration:20.2s;--delay:-19.1s">
     <g transform="scale(0.6599999999999999)">
       <g class="scene-flutter" style="--delay:-7s">
@@ -142,7 +151,7 @@
     </g>
   </g>
 </g>
-<g transform="translate(139 35)" opacity="0.65">
+<g transform="translate(139 141)" opacity="0.65">
   <g class="scene-petal" style="--duration:21.8s;--delay:-21.4s">
     <g transform="scale(0.3)">
       <g class="scene-flutter" style="--delay:-8s">
@@ -152,46 +161,32 @@
     </g>
   </g>
 </g>
-<g transform="translate(276 108)" opacity="0.65">
-  <g class="scene-petal" style="--duration:23.4s;--delay:-23.7s">
-    <g transform="scale(0.42)">
-      <g class="scene-flutter" style="--delay:-9s">
-        <path d="M0 0C-16-4-13-19-3-23C8-18 12-7 0 0Z" fill="#88a595"/>
-        <path d="M-3-18Q2-11 0-5" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width=".7"/>
-      </g>
-    </g>
-  </g>
 </g>
-<g transform="translate(413 65)" opacity="0.65">
-  <g class="scene-petal" style="--duration:17s;--delay:-26.0s">
-    <g transform="scale(0.54)">
-      <g class="scene-flutter" style="--delay:-10s">
-        <path d="M0 0C-16-4-13-19-3-23C8-18 12-7 0 0Z" fill="#c99391"/>
-        <path d="M-3-18Q2-11 0-5" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width=".7"/>
-      </g>
-    </g>
-  </g>
+<rect x="23" y="17" width="374" height="120" rx="1" fill="none" stroke="#c4a56b" stroke-opacity=".42" stroke-width=".7"/>
+<g fill="none" stroke="#c4a56b" stroke-width="1.3" opacity=".8">
+  <path transform="translate(23 17)" d="M0 18V0H22V11H10V6H17M0 25H6V17M28 0V6H25"/><path transform="translate(397 17) scale(-1 1)" d="M0 18V0H22V11H10V6H17M0 25H6V17M28 0V6H25"/>
+  <path transform="translate(23 137) scale(1 -1)" d="M0 18V0H22V11H10V6H17M0 25H6V17M28 0V6H25"/><path transform="translate(397 137) scale(-1)" d="M0 18V0H22V11H10V6H17M0 25H6V17M28 0V6H25"/>
 </g>
-<g transform="translate(60 22)" opacity="0.65">
-  <g class="scene-petal" style="--duration:18.6s;--delay:-28.3s">
-    <g transform="scale(0.6599999999999999)">
-      <g class="scene-flutter" style="--delay:-11s">
-        <path d="M0 0C-16-4-13-19-3-23C8-18 12-7 0 0Z" fill="#c99391"/>
-        <path d="M-3-18Q2-11 0-5" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width=".7"/>
-      </g>
-    </g>
-  </g>
-</g></g>
+<g><rect x="6" y="9" width="11" height="136" rx="5" fill="url(#year-roller)"/><path d="M4 13H19M4 141H19" stroke="#7d6740" stroke-width="3" stroke-linecap="round"/></g><g><rect x="403" y="9" width="11" height="136" rx="5" fill="url(#year-roller)"/><path d="M401 13H416M401 141H416" stroke="#7d6740" stroke-width="3" stroke-linecap="round"/></g>
+
+<g class="scene-lush" transform="translate(35 25) rotate(-6) scale(0.6)">
+<rect x="1" y="1" width="38" height="38" rx="3" fill="#9b4f45" fill-opacity=".88"/>
+<rect x="4" y="4" width="32" height="32" rx="1" fill="none" stroke="#fff9ec" stroke-width="1.2"/>
+<g fill="none" stroke="#fff9ec" stroke-width="2" stroke-linecap="square">
+  <path d="M11 11H17V18H12V27H18M23 11H29V16H24V29H29M9 22H18M21 21H30M15 13V16M26 25H29"/>
 </g>
-<rect class="scene-border scene-lush" x="1.5" y="1.5" width="417" height="103" rx="22" fill="none" stroke="url(#prism)" stroke-width="2"/>
-<path d="M25 109H395" stroke="url(#prism)" stroke-opacity=".5" stroke-width="2"/>
-<text x="24" y="34" fill="#f3e8cf" font-size="16" font-weight="600">2026 · 年度进度</text>
-<text x="396" y="34" text-anchor="end" fill="#c3958f" font-size="18" font-weight="600">99.39%</text>
-<rect x="24" y="51" width="372" height="6" rx="3" fill="#35483c"/>
-<rect x="24" y="51" width="369.75" height="6" rx="3" fill="url(#prism)"/>
-<circle class="scene-spark" cx="393.75" cy="54" r="6" fill="#c4a56b" filter="url(#bloom)"/>
-<circle cx="393.75" cy="54" r="3" fill="#fff"/>
-<text x="24" y="83" fill="#c7bda2" font-size="12">1 月</text>
-<text x="210" y="83" text-anchor="middle" fill="#c7bda2" font-size="12">6 月</text>
-<text x="396" y="83" text-anchor="end" fill="#c7bda2" font-size="12">12 月</text>
+</g>
+<text x="70" y="44" fill="#f3e8cf" font-size="18" font-weight="600">2026 · 年度进度</text>
+<text x="368" y="44" text-anchor="end" fill="#c3958f" font-size="20" font-weight="600">99.39%</text>
+<g fill="none" stroke="#c7bda2" stroke-opacity=".65" stroke-width="1"><path d="M68.33333333333333 65V69"/><path d="M96.66666666666666 65V69"/><path d="M125 65V72"/><path d="M153.33333333333331 65V69"/><path d="M181.66666666666666 65V69"/><path d="M210 65V72"/><path d="M238.33333333333334 65V69"/><path d="M266.66666666666663 65V69"/><path d="M295 65V72"/><path d="M323.3333333333333 65V69"/><path d="M351.6666666666667 65V69"/></g>
+<rect x="40" y="76" width="340" height="7" rx="3.5" fill="#35483c" stroke="#74785e" stroke-width=".7"/>
+<rect x="40" y="76" width="337.94" height="7" rx="3.5" fill="url(#prism)"/>
+<g transform="translate(377.94 79.5)">
+  <circle class="scene-spark" r="7" fill="#c4a56b" filter="url(#bloom)"/>
+  <path d="M0 5V15M0 15C-10 10-10 25 0 22C10 25 10 10 0 15ZM0 22V29M-3 28L-5 37M0 28V39M3 28L5 37" fill="none" stroke="#9b4f45" stroke-width="1.4" stroke-linecap="round"/>
+  <circle r="3.5" fill="#20352f" stroke="#c4a56b"/>
+</g>
+<text x="48" y="134" fill="#c7bda2" font-size="12">1 月</text>
+<text x="210" y="134" text-anchor="middle" fill="#c7bda2" font-size="12">6 月</text>
+<text x="372" y="134" text-anchor="end" fill="#c7bda2" font-size="12">12 月</text>
 <style>text{font-family:"Segoe UI","Microsoft YaHei",sans-serif}</style></svg>
