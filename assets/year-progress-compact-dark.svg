@@ -1,12 +1,41 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="420" height="106" viewBox="0 0 420 106" role="img">
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="116" viewBox="0 0 420 116" role="img">
 <title>2026 年已走过 99.37%</title>
 <style>text{font-family:"Segoe UI","Microsoft YaHei",sans-serif}</style>
+<defs>
+  <linearGradient id="prism" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#83efff"/><stop offset=".46" stop-color="#b699ff"/><stop offset="1" stop-color="#ffb4dd"/></linearGradient>
+  <linearGradient id="glass" x2=".8" y2="1"><stop stop-color="#e1f8ff" stop-opacity=".28"/><stop offset=".5" stop-color="#99b8ff" stop-opacity=".08"/><stop offset="1" stop-color="#c296ff" stop-opacity=".24"/></linearGradient>
+  <linearGradient id="reflection"><stop stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#d9f8ff" stop-opacity=".35"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+  <radialGradient id="cyan-aura"><stop stop-color="#5bbcff" stop-opacity=".6"/><stop offset="1" stop-color="#70ccff" stop-opacity="0"/></radialGradient>
+  <radialGradient id="violet-aura"><stop stop-color="#b076fa" stop-opacity=".5"/><stop offset="1" stop-color="#9875ee" stop-opacity="0"/></radialGradient>
+  <filter id="bloom" x="-70%" y="-70%" width="240%" height="240%"><feGaussianBlur stdDeviation="3" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  <filter id="depth-shadow" x="-35%" y="-35%" width="180%" height="200%"><feDropShadow dx="0" dy="13" stdDeviation="11" flood-color="#050a28" flood-opacity=".5"/></filter>
+  <filter id="petal-blur"><feGaussianBlur stdDeviation="1.1"/></filter>
+</defs>
+<style>
+  .scene-float{animation:scene-float 7s ease-in-out infinite}
+  .scene-float-slow{animation:scene-float 9s ease-in-out -3s infinite reverse}
+  .scene-ring{stroke-dasharray:40 13 3 13;animation:scene-orbit 15s linear infinite}
+  .scene-scan{animation:scene-scan 9s ease-in-out -4s infinite}
+  .scene-spark{animation:scene-twinkle 5s ease-in-out var(--delay,0s) infinite}
+  .scene-petal{animation:scene-fall var(--duration,14s) linear var(--delay,0s) infinite}
+  .scene-flutter{transform-box:fill-box;transform-origin:center;animation:scene-flutter 5s ease-in-out var(--delay,0s) infinite}
+  @keyframes scene-float{50%{transform:translate(0,-8px)}}
+  @keyframes scene-orbit{to{stroke-dashoffset:-276}}
+  @keyframes scene-scan{0%,20%{transform:translateX(-260px);opacity:0}35%{opacity:.5}65%,100%{transform:translateX(1050px);opacity:0}}
+  @keyframes scene-twinkle{0%,100%{opacity:.2}50%{opacity:.9}}
+  @keyframes scene-fall{0%{transform:translate(70px,-166px);opacity:0}12%{opacity:.85}85%{opacity:.85}100%{transform:translate(-140px,166px);opacity:0}}
+  @keyframes scene-flutter{0%,100%{transform:rotate(-20deg) scaleX(1)}50%{transform:rotate(145deg) scaleX(.3)}}
+  @media(prefers-reduced-motion:reduce){.scene-float,.scene-float-slow,.scene-ring,.scene-scan,.scene-spark,.scene-petal,.scene-flutter{animation:none!important}.scene-scan{opacity:0}.scene-petal{opacity:.5}}
+</style>
+<rect x="1" y="8" width="418" height="106" rx="15" fill="#222b42" stroke="#3d4a67"/>
 <rect x=".5" y=".5" width="419" height="105" rx="15" fill="#171d2e" stroke="#3d4a67"/>
+<path d="M16 1H404" stroke="url(#prism)" stroke-width="2"/>
 <text x="24" y="34" fill="#e5ebf7" font-size="16" font-weight="600">2026 · 年度进度</text>
 <text x="396" y="34" text-anchor="end" fill="#b6a8da" font-size="18" font-weight="600">99.37%</text>
 <rect x="24" y="51" width="372" height="6" rx="3" fill="#222b42"/>
-<rect x="24" y="51" width="369.66" height="6" rx="3" fill="#b6a8da"/>
-<circle cx="393.66" cy="54" r="5" fill="#1d2539" stroke="#b6a8da" stroke-width="2"/>
+<rect x="24" y="51" width="369.66" height="6" rx="3" fill="url(#prism)"/>
+<circle class="scene-spark" cx="393.66" cy="54" r="6" fill="#bfafff" filter="url(#bloom)"/>
+<circle cx="393.66" cy="54" r="3" fill="#fff"/>
 <text x="24" y="83" fill="#a5b4d0" font-size="12">1 月</text>
 <text x="210" y="83" text-anchor="middle" fill="#a5b4d0" font-size="12">6 月</text>
 <text x="396" y="83" text-anchor="end" fill="#a5b4d0" font-size="12">12 月</text>

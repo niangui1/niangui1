@@ -1,6 +1,6 @@
 <!-- 自动生成。个人文案请修改 profile.json，网站源码在 site/。 -->
 <p align="center">
-  <img src="./assets/profile-header.svg?v=723d26fa3f12" width="100%" alt="原头像与冰蓝色人物、发丝和花瓣元素融合的主页横幅">
+  <img src="./assets/profile-header.svg?v=268cca95e73c" width="100%" alt="冰蓝人物与原头像融合的立体悬浮横幅，含流光、光环与前后景飘花动画">
 </p>
 
 <h2 align="center">念归</h2>
@@ -18,8 +18,8 @@
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/stack-dark.svg?v=1011f0a54144">
-    <img src="./assets/stack.svg?v=0a64ffa6a11c" width="416" alt="常用技术 TypeScript、JavaScript、Git、VS Code">
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/stack-dark.svg?v=4121366dbb7a">
+    <img src="./assets/stack.svg?v=707deee23d6c" width="416" alt="常用技术 TypeScript、JavaScript、Git、VS Code">
   </picture>
 </p>
 
@@ -28,10 +28,10 @@
 <p align="center">
   <a href="https://github.com/niangui1/git-workspace-studio">
     <picture>
-      <source media="(max-width: 630px) and (prefers-color-scheme: dark), (min-width: 768px) and (max-width: 929px) and (prefers-color-scheme: dark)" srcset="./assets/workbench-compact-dark.svg?v=af641b8d62c0">
-      <source media="(max-width: 630px), (min-width: 768px) and (max-width: 929px)" srcset="./assets/workbench-compact.svg?v=676ea93deef9">
-      <source media="(prefers-color-scheme: dark)" srcset="./assets/workbench-dark.svg?v=0a9785a613cf">
-      <img src="./assets/workbench.svg?v=e330c3d882d6" width="100%" alt="git-workspace-studio 项目卡片，展示最新版本、更新时间与功能示意">
+      <source media="(max-width: 630px) and (prefers-color-scheme: dark), (min-width: 768px) and (max-width: 929px) and (prefers-color-scheme: dark)" srcset="./assets/workbench-compact-dark.svg?v=1c7d7bfd47e5">
+      <source media="(max-width: 630px), (min-width: 768px) and (max-width: 929px)" srcset="./assets/workbench-compact.svg?v=31035c402583">
+      <source media="(prefers-color-scheme: dark)" srcset="./assets/workbench-dark.svg?v=1a64cc4493fc">
+      <img src="./assets/workbench.svg?v=cad294b6b8ca" width="100%" alt="git-workspace-studio 项目卡片，展示最新版本、更新时间与功能示意">
     </picture>
   </a>
 </p>
@@ -53,10 +53,10 @@ TypeScript · 更新于 2026-12-29
 
 <p align="center">
   <picture>
-    <source media="(max-width: 630px) and (prefers-color-scheme: dark), (min-width: 768px) and (max-width: 929px) and (prefers-color-scheme: dark)" srcset="./assets/year-progress-compact-dark.svg?v=70f9f4366f6f">
-    <source media="(max-width: 630px), (min-width: 768px) and (max-width: 929px)" srcset="./assets/year-progress-compact.svg?v=a68c85991a2a">
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/year-progress-dark.svg?v=0f6f49a5d6f0">
-    <img src="./assets/year-progress.svg?v=c79ad95564d9" width="100%" alt="本年度进度，按 UTC+8 时间自动更新">
+    <source media="(max-width: 630px) and (prefers-color-scheme: dark), (min-width: 768px) and (max-width: 929px) and (prefers-color-scheme: dark)" srcset="./assets/year-progress-compact-dark.svg?v=73d14b88c9ed">
+    <source media="(max-width: 630px), (min-width: 768px) and (max-width: 929px)" srcset="./assets/year-progress-compact.svg?v=b706439e8d3b">
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/year-progress-dark.svg?v=066f0464ba07">
+    <img src="./assets/year-progress.svg?v=66a26a142010" width="100%" alt="本年度进度，按 UTC+8 时间自动更新">
   </picture>
 </p>
 

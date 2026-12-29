@@ -148,7 +148,7 @@ const otherProjectSection = otherProjects.length
 
 let readme = `<!-- 自动生成。个人文案请修改 profile.json，网站源码在 site/。 -->
 <p align="center">
-  <img src="./assets/profile-header.svg" width="100%" alt="原头像与冰蓝色人物、发丝和花瓣元素融合的主页横幅">
+  <img src="./assets/profile-header.svg" width="100%" alt="冰蓝人物与原头像融合的立体悬浮横幅，含流光、光环与前后景飘花动画">
 </p>
 
 <h2 align="center">${escape(profile.name)}</h2>
