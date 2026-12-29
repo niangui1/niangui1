@@ -3,6 +3,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { createHash } from "node:crypto";
 import { githubJson, decodeFile } from "./github.mjs";
+import { renderProfile } from "./render-profile.mjs";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 const profile = JSON.parse(
@@ -124,11 +125,26 @@ if (featured) {
   revision = commit.sha;
 }
 
+const snapshot = new Date();
+snapshot.setUTCMinutes(0, 0, 0);
+const localSnapshot = new Date(snapshot.getTime() + 8 * 60 * 60 * 1000);
+const year = localSnapshot.getUTCFullYear();
+const yearStart = Date.UTC(year, 0, 1) - 8 * 60 * 60 * 1000;
+const yearEnd = Date.UTC(year + 1, 0, 1) - 8 * 60 * 60 * 1000;
+const yearFraction = (snapshot.getTime() - yearStart) / (yearEnd - yearStart);
+const progressSegments = Math.floor(yearFraction * 20);
+const progressBar =
+  "█".repeat(progressSegments) + "░".repeat(20 - progressSegments);
+const snapshotLabel = localSnapshot
+  .toISOString()
+  .slice(0, 13)
+  .replace("T", " ");
+
 const data = {
   schemaVersion: 1,
+  generatedAt: snapshot.toISOString(),
   rendererVersion: createHash("sha256")
-    .update(await readFile(path.join(root, "scripts/render-cards.mjs")))
-    .update(await readFile(path.join(root, "assets/fonts/ma-shan-zheng.woff2")))
+    .update(await readFile(path.join(root, "scripts/render-profile.mjs")))
     .digest("hex"),
   profile,
   projects,
@@ -141,21 +157,7 @@ const data = {
 };
 
 const dataPath = path.join(root, "data/github.json");
-let previous = null;
-try {
-  previous = JSON.parse(await readFile(dataPath, "utf8"));
-} catch (error) {
-  if (error.code !== "ENOENT") throw error;
-}
-
-if (
-  previous?.rendererVersion !== data.rendererVersion ||
-  JSON.stringify(previous?.profile) !== JSON.stringify(profile) ||
-  JSON.stringify(previous?.featured.banks) !== JSON.stringify(banks)
-) {
-  const { renderCards } = await import("./render-cards.mjs");
-  await renderCards(data, root);
-}
+const generatedImages = await renderProfile(data, root);
 
 const escape = (value) =>
   String(value)
@@ -168,18 +170,15 @@ const bankSummary = banks
   .map((bank) => `${bank.label} ${bank.questions} 题`)
   .join("、");
 const compact = "(max-width: 630px), (min-width: 768px) and (max-width: 929px)";
+const compactDark = compact
+  .split(", ")
+  .map((media) => `${media} and (prefers-color-scheme: dark)`)
+  .join(", ");
 const imageFiles = [
-  "about.webp",
-  "about-compact.webp",
+  ...generatedImages,
   "avatar.jpg",
-  "try.webp",
-  "try-compact.webp",
-  "download.webp",
-  "download-compact.webp",
-  "bank.webp",
-  "bank-compact.webp",
-  "source.webp",
-  "source-compact.webp",
+  "contributions.svg",
+  "contributions-dark.svg",
 ];
 const imageVersions = await Promise.all(
   imageFiles.map(async (file) => [
@@ -205,40 +204,81 @@ const latestProjects = projects
   .join("\n\n");
 
 const projectReadme = featured
-  ? `<p align="center">
-  <a href="${escape(featured.url)}"><picture>
-    <source media="${compact}" srcset="./assets/try-compact.webp">
-    <img src="./assets/try.webp" align="top" width="100%" alt="${escape(featured.name)} · ${escape(profile.featured.subtitle)}。${escape(profile.featured.features.map((item) => item.title + "，" + item.detail).join("。"))}。共 ${banks.length} 科 ${data.featured.totalQuestions} 题，${escape(bankSummary)}。">
-  </picture></a><br>
-  <a href="${escape(featured.url)}/releases/latest"><picture><source
-    media="${compact}" srcset="./assets/download-compact.webp"><img
-    src="./assets/download.webp" align="top" width="33.33%" alt="下载 APK"></picture></a><a
-    href="${escape(featured.url)}/tree/${encodeURIComponent(featured.branch)}/${bankPath}"><picture><source
-    media="${compact}" srcset="./assets/bank-compact.webp"><img
-    src="./assets/bank.webp" align="top" width="33.33%" alt="浏览题库"></picture></a><a
-    href="${escape(featured.url)}/tree/${encodeURIComponent(featured.branch)}/lib"><picture><source
-    media="${compact}" srcset="./assets/source-compact.webp"><img
-    src="./assets/source.webp" align="top" width="33.33%" alt="查看源码"></picture></a>
-</p>`
+  ? `### <a href="${escape(featured.url)}">${escape(featured.name)} · ${escape(profile.featured.subtitle)}</a>
+
+${escape(profile.featured.description)}
+
+${profile.featured.features.map((item) => `- **${escape(item.title)}** ${escape(item.detail)}`).join("\n")}
+
+题库共 **${banks.length} 科 · ${data.featured.totalQuestions} 题 · ${data.featured.totalChapters} 章**。${escape(bankSummary)}。
+
+<a href="${escape(featured.url)}/releases/latest">下载 Android APK ↗</a> · <a href="${escape(featured.url)}/tree/${encodeURIComponent(featured.branch)}/${bankPath}">浏览题库</a> · <a href="${escape(featured.url)}/tree/${encodeURIComponent(featured.branch)}/lib">查看源码</a>`
+  : "";
+const badges = projects
+  .slice(0, 2)
+  .map(
+    (repo, index) =>
+      `<a href="${escape(repo.url)}"><img src="./assets/badge-project-${index}.svg" height="28" alt="${escape(repo.name)} 源码"></a>`,
+  )
+  .join("\n  ");
+const focus = profile.focus
+  ? `## 🌱 正在做的事
+
+${profile.focus.tags.map((tag) => `<code>${escape(tag)}</code>`).join(" · ")}
+
+${escape(profile.focus.description)}
+
+`
   : "";
 
 const readme = `<!-- 自动生成。个人文案请修改 profile.json，项目资料来自 GitHub 公开仓库。 -->
+## Hi there 👋 我是${escape(profile.name)}
+
+⏳ ${year} 年进度 <code>${progressBar}</code> **${(yearFraction * 100).toFixed(2)}%**
+
+<sub>🕰 内容快照 ${snapshotLabel} 时（UTC+8） · 项目与贡献图每小时自动同步</sub>
+
 <p align="center">
-  <a href="./about.md"><picture>
-    <source media="${compact}" srcset="./assets/about-compact.webp">
-    <img src="./assets/about.webp" align="top" width="66.66%" alt="${escape(title)} 常用 ${escape(profile.technologies.join("、"))}。点击阅读文字版介绍。"></picture><img
-    src="./assets/avatar.jpg" align="top" width="33.33%" alt="我的 GitHub 头像"></a>
+  <a href="${escape(profile.website)}"><img src="./assets/badge-website.svg" height="28" alt="访问个人网站"></a>
+  ${badges}
 </p>
 
-<p align="center"><a href="${escape(profile.website)}">访问我的个人网站 ↗</a></p>
+<img src="./assets/avatar.jpg" align="right" width="100" alt="我的 GitHub 原头像">
 
 ${profile.about.map((paragraph) => `<p>${escape(paragraph)}</p>`).join("\n")}
 
-${projectReadme}
+<br clear="right">
+
+${focus}<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/stack-dark.svg">
+    <img src="./assets/stack.svg" width="440" alt="常用技术 ${escape(profile.technologies.join("、"))}">
+  </picture>
+</p>
+
+## 🐍 一点点积累
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/contributions-dark.svg">
+    <img src="./assets/contributions.svg" width="100%" alt="我的 GitHub 贡献记录，朱红色贪吃蛇会沿着真实贡献格子移动">
+  </picture>
+</p>
+
+<p align="center">
+  <picture>
+    <source media="${compactDark}" srcset="./assets/workbench-compact-dark.svg">
+    <source media="${compact}" srcset="./assets/workbench-compact.svg">
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/workbench-dark.svg">
+    <img src="./assets/workbench.svg" width="100%" alt="用米灰、墨色与朱红绘制的动态工作台，展示我的公开项目">
+  </picture>
+</p>
 
 ## 最近更新的项目
 
 ${latestProjects}
+
+${projectReadme ? `<details>\n<summary>📱 ${escape(featured.name)} 的题库与功能</summary>\n\n${projectReadme}\n\n</details>\n` : ""}
 `;
 
 const featuredAbout = featured
@@ -277,7 +317,7 @@ for (const [file, version] of imageVersions) {
     `./assets/${file}?v=${version}`,
   );
 }
-await writeFile(path.join(root, "README.md"), versionedReadme);
+await writeFile(path.join(root, "README.md"), versionedReadme.trimEnd() + "\n");
 await writeFile(path.join(root, "about.md"), about);
 await writeFile(dataPath, JSON.stringify(data, null, 2) + "\n");
 console.log(

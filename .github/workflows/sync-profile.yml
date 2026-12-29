@@ -31,11 +31,13 @@ jobs:
       - uses: actions/setup-node@v7.2.0
         with:
           node-version: "24"
-          cache: npm
-      - run: npm ci
-      - run: npx playwright install --with-deps chromium
-      - name: Install Chinese fonts
-        run: sudo apt-get update && sudo apt-get install -y fonts-noto-cjk
+      - name: Animate the public contribution calendar
+        uses: Platane/snk/svg-only@d8f6715049803e982ee5ff501b6b9b7d5deeb09b # v3
+        with:
+          github_user_name: ${{ github.repository_owner }}
+          outputs: |
+            assets/contributions.svg?color_snake=#ad4b3f&color_dots=#f0ede4,#d4ccbc,#a99e89,#756f60,#42473e
+            assets/contributions-dark.svg?color_snake=#d58a76&color_dots=#2b2f29,#454c3e,#66705a,#9b9c80,#d4cfb7
       - name: Read public projects and regenerate profile
         run: npm run sync
         env:

@@ -1,6 +1,7 @@
 {
   "schemaVersion": 1,
-  "rendererVersion": "d317923ca9a625ca29db2095e5453a3c4083e6c98960a05587987b6554dcdbf6",
+  "generatedAt": "2026-12-29T06:00:00.000Z",
+  "rendererVersion": "1554cbd4a266bd407288a909aa5b9b0d0581922f8819bfd4071149418834d6a2",
   "profile": {
     "login": "niangui1",
     "name": "念归",
@@ -15,13 +16,22 @@
       "把想法写成可以随手打开的工具。"
     ],
     "about": [
-      "我是念归，用 Flutter 和 Dart 写 Android 应用，用 Git 管理代码。",
+      "我是念归，用 Flutter 和 Dart 写 Android 应用，也用 TypeScript 开发 VS Code / Cursor 的 Git 工具。",
       "这里放着我做的小工具，也记录着把日常想法慢慢写成代码的过程。希望你也能找到用得上的东西。"
     ],
+    "focus": {
+      "tags": [
+        "离线学习",
+        "开发工具",
+        "Git 工作流"
+      ],
+      "description": "从手机上的离线刷题，到编辑器里的 Git 工作台，把自己遇到的小需求一点点做成工具。"
+    },
     "technologies": [
       "Flutter",
       "Dart",
       "Android",
+      "TypeScript",
       "Git"
     ],
     "excludeRepositories": [
@@ -63,12 +73,12 @@
       "description": "独立 VS Code / Cursor 扩展：可视化 Git 与团队提交、Gerrit patch set 差异、历史开发和工作现场恢复。",
       "url": "https://github.com/niangui1/git-workspace-studio",
       "branch": "main",
-      "language": "JavaScript",
+      "language": "TypeScript",
       "stars": 0,
-      "pushedAt": "2026-12-29T03:33:24Z",
+      "pushedAt": "2026-12-29T04:33:57Z",
       "release": {
-        "tag": "v0.3.0",
-        "url": "https://github.com/niangui1/git-workspace-studio/releases/tag/v0.3.0"
+        "tag": "v0.4.0",
+        "url": "https://github.com/niangui1/git-workspace-studio/releases/tag/v0.4.0"
       }
     },
     {

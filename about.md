@@ -1,7 +1,7 @@
 <!-- 自动生成。个人文案请修改 profile.json。 -->
 # 做些自己用得上的小工具。
 
-我是念归，用 Flutter 和 Dart 写 Android 应用，用 Git 管理代码。
+我是念归，用 Flutter 和 Dart 写 Android 应用，也用 TypeScript 开发 VS Code / Cursor 的 Git 工具。
 
 这里放着我做的小工具，也记录着把日常想法慢慢写成代码的过程。希望你也能找到用得上的东西。
 
@@ -32,7 +32,7 @@
 
 独立 VS Code / Cursor 扩展：可视化 Git 与团队提交、Gerrit patch set 差异、历史开发和工作现场恢复。
 
-JavaScript · 更新于 2026-12-29 · <a href="https://github.com/niangui1/git-workspace-studio/releases/tag/v0.3.0">v0.3.0</a>
+TypeScript · 更新于 2026-12-29 · <a href="https://github.com/niangui1/git-workspace-studio/releases/tag/v0.4.0">v0.4.0</a>
 
 ### <a href="https://github.com/niangui1/Try">Try</a>
 

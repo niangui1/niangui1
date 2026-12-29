@@ -8,10 +8,14 @@
     "把想法写成可以随手打开的工具。"
   ],
   "about": [
-    "我是念归，用 Flutter 和 Dart 写 Android 应用，用 Git 管理代码。",
+    "我是念归，用 Flutter 和 Dart 写 Android 应用，也用 TypeScript 开发 VS Code / Cursor 的 Git 工具。",
     "这里放着我做的小工具，也记录着把日常想法慢慢写成代码的过程。希望你也能找到用得上的东西。"
   ],
-  "technologies": ["Flutter", "Dart", "Android", "Git"],
+  "focus": {
+    "tags": ["离线学习", "开发工具", "Git 工作流"],
+    "description": "从手机上的离线刷题，到编辑器里的 Git 工作台，把自己遇到的小需求一点点做成工具。"
+  },
+  "technologies": ["Flutter", "Dart", "Android", "TypeScript", "Git"],
   "excludeRepositories": ["niangui1", "niangui1.github.io"],
   "featured": {
     "repository": "Try",
