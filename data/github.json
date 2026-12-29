@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-29T07:00:00.000Z",
-  "rendererVersion": "9e382c70d5289427b0701e881323e5bae568a4c5eac8cde1aaf5cb16b6ef508e",
+  "generatedAt": "2026-12-29T09:00:00.000Z",
+  "rendererVersion": "c6201d19289c98a95560a74a14bafe03c692794f9fe14eaaf5644da3059fb3ba",
   "profile": {
     "login": "niangui1",
     "name": "念归",
@@ -64,11 +64,21 @@
       "branch": "main",
       "language": "JavaScript",
       "stars": 0,
-      "pushedAt": "2026-12-29T07:38:50Z",
+      "pushedAt": "2026-12-29T07:57:02Z",
       "release": {
-        "tag": "v0.4.2",
-        "url": "https://github.com/niangui1/git-workspace-studio/releases/tag/v0.4.2"
+        "tag": "v0.5.1",
+        "url": "https://github.com/niangui1/git-workspace-studio/releases/tag/v0.5.1"
       }
+    },
+    {
+      "name": "daily-workbench",
+      "description": "",
+      "url": "https://github.com/niangui1/daily-workbench",
+      "branch": "main",
+      "language": "TypeScript",
+      "stars": 0,
+      "pushedAt": "2026-12-29T07:53:58Z",
+      "release": null
     }
   ]
 }

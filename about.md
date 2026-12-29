@@ -19,4 +19,8 @@
 
 独立 VS Code / Cursor 扩展：可视化 Git 与团队提交、Gerrit patch set 差异、历史开发和工作现场恢复。
 
-JavaScript · 更新于 2026-12-29 · <a href="https://github.com/niangui1/git-workspace-studio/releases/tag/v0.4.2">v0.4.2</a>
+JavaScript · 更新于 2026-12-29 · <a href="https://github.com/niangui1/git-workspace-studio/releases/tag/v0.5.1">v0.5.1</a>
+
+### <a href="https://github.com/niangui1/daily-workbench">daily-workbench</a>
+
+TypeScript · 更新于 2026-12-29

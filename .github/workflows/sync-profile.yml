@@ -10,6 +10,8 @@ on:
       - package.json
       - package-lock.json
       - assets/avatar.jpg
+      - assets/profile-ice.jpg
+      - assets/profile-petals.jpg
       - .github/workflows/sync-profile.yml
   schedule:
     - cron: "17 * * * *"
@@ -41,8 +43,8 @@ jobs:
         with:
           github_user_name: ${{ github.repository_owner }}
           outputs: |
-            assets/contributions.svg?color_snake=#ad4b3f&color_dots=#f0ede4,#d4ccbc,#a99e89,#756f60,#42473e
-            assets/contributions-dark.svg?color_snake=#d58a76&color_dots=#2b2f29,#454c3e,#66705a,#9b9c80,#d4cfb7
+            assets/contributions.svg?color_snake=#9d81b4&color_dots=#eef2f9,#dae4f2,#b2c9e6,#7d9ecc,#5e74a2
+            assets/contributions-dark.svg?color_snake=#d3a7ca&color_dots=#222a40,#344565,#56769e,#90add1,#c5d9f1
       - name: Read public projects and regenerate profile
         run: npm run sync
         env:

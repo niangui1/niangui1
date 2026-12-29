@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="106" viewBox="0 0 420 106" role="img">
+<title>2026 年已走过 99.37%</title>
+<style>text{font-family:"Segoe UI","Microsoft YaHei",sans-serif}</style>
+<rect x=".5" y=".5" width="419" height="105" rx="15" fill="#f2f6fc" stroke="#ced8e8"/>
+<text x="24" y="34" fill="#30364b" font-size="16" font-weight="600">2026 · 年度进度</text>
+<text x="396" y="34" text-anchor="end" fill="#7386b9" font-size="18" font-weight="600">99.37%</text>
+<rect x="24" y="51" width="372" height="6" rx="3" fill="#e3eaf6"/>
+<rect x="24" y="51" width="369.66" height="6" rx="3" fill="#7386b9"/>
+<circle cx="393.66" cy="54" r="5" fill="#fbfcff" stroke="#7386b9" stroke-width="2"/>
+<text x="24" y="83" fill="#66718c" font-size="12">1 月</text>
+<text x="210" y="83" text-anchor="middle" fill="#66718c" font-size="12">6 月</text>
+<text x="396" y="83" text-anchor="end" fill="#66718c" font-size="12">12 月</text>
+</svg>

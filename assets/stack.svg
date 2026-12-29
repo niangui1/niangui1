@@ -1,20 +1,24 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="328" height="86" viewBox="0 0 328 86" role="img">
+<svg xmlns="http://www.w3.org/2000/svg" width="416" height="98" viewBox="0 0 416 98" role="img">
 <title>TypeScript · JavaScript · Git · VS Code</title>
 <style>text{font-family:"Segoe UI","Microsoft YaHei",sans-serif}</style>
-<g transform="translate(9 0)">
-<rect x="5" y="2" width="54" height="54" rx="14" fill="#f7f3e7" stroke="#cec7b7"/><text x="32" y="36" fill="#353532" font-size="24" font-weight="700" text-anchor="middle">TS</text>
-<text x="32" y="77" text-anchor="middle" fill="#716f65" font-size="12">TypeScript</text>
+<g transform="translate(7 3)">
+<rect x=".5" y=".5" width="89" height="88" rx="16" fill="#f2f6fc" stroke="#ced8e8"/><text x="45" y="38" fill="#30364b" font-size="24" font-weight="700" text-anchor="middle">TS</text>
+<path d="M31 51H59" stroke="#7386b9" stroke-width="2" stroke-linecap="round" opacity=".5"/>
+<text x="45" y="74" text-anchor="middle" fill="#66718c" font-size="12">TypeScript</text>
 </g>
-<g transform="translate(91 0)">
-<rect x="5" y="2" width="54" height="54" rx="14" fill="#f7f3e7" stroke="#cec7b7"/><text x="32" y="36" fill="#353532" font-size="24" font-weight="700" text-anchor="middle">JS</text>
-<text x="32" y="77" text-anchor="middle" fill="#716f65" font-size="12">JavaScript</text>
+<g transform="translate(111 3)">
+<rect x=".5" y=".5" width="89" height="88" rx="16" fill="#f2f6fc" stroke="#ced8e8"/><text x="45" y="38" fill="#30364b" font-size="24" font-weight="700" text-anchor="middle">JS</text>
+<path d="M31 51H59" stroke="#7386b9" stroke-width="2" stroke-linecap="round" opacity=".5"/>
+<text x="45" y="74" text-anchor="middle" fill="#66718c" font-size="12">JavaScript</text>
 </g>
-<g transform="translate(173 0)">
-<rect x="5" y="2" width="54" height="54" rx="14" fill="#f7f3e7" stroke="#cec7b7"/><path transform="translate(17 11) scale(1.25)" d="M13.09 23.549a1.54 1.54 0 0 1-2.18 0L.451 13.089a1.54 1.54 0 0 1 0-2.179l7.191-7.19 2.733 2.733a1.85 1.85 0 0 0 .964 2.326v6.66a1.849 1.849 0 1 0 1.54 0V8.957l2.508 2.508a1.85 1.85 0 1 0 1.09-1.09l-2.634-2.634a1.85 1.85 0 0 0-2.378-2.377L8.73 2.63 10.91.451a1.54 1.54 0 0 1 2.179 0l10.459 10.46a1.54 1.54 0 0 1 0 2.179z" fill="#ad4b3f"/>
-<text x="32" y="77" text-anchor="middle" fill="#716f65" font-size="12">Git</text>
+<g transform="translate(215 3)">
+<rect x=".5" y=".5" width="89" height="88" rx="16" fill="#f2f6fc" stroke="#ced8e8"/><path transform="translate(30 13) scale(1.25)" d="M13.09 23.549a1.54 1.54 0 0 1-2.18 0L.451 13.089a1.54 1.54 0 0 1 0-2.179l7.191-7.19 2.733 2.733a1.85 1.85 0 0 0 .964 2.326v6.66a1.849 1.849 0 1 0 1.54 0V8.957l2.508 2.508a1.85 1.85 0 1 0 1.09-1.09l-2.634-2.634a1.85 1.85 0 0 0-2.378-2.377L8.73 2.63 10.91.451a1.54 1.54 0 0 1 2.179 0l10.459 10.46a1.54 1.54 0 0 1 0 2.179z" fill="#7386b9"/>
+<path d="M31 51H59" stroke="#7386b9" stroke-width="2" stroke-linecap="round" opacity=".5"/>
+<text x="45" y="74" text-anchor="middle" fill="#66718c" font-size="12">Git</text>
 </g>
-<g transform="translate(255 0)">
-<rect x="5" y="2" width="54" height="54" rx="14" fill="#f7f3e7" stroke="#cec7b7"/><text x="32" y="36" fill="#353532" font-size="21" font-weight="700" text-anchor="middle">&lt;/&gt;</text>
-<text x="32" y="77" text-anchor="middle" fill="#716f65" font-size="12">VS Code</text>
+<g transform="translate(319 3)">
+<rect x=".5" y=".5" width="89" height="88" rx="16" fill="#f2f6fc" stroke="#ced8e8"/><text x="45" y="38" fill="#30364b" font-size="21" font-weight="700" text-anchor="middle">&lt;/&gt;</text>
+<path d="M31 51H59" stroke="#7386b9" stroke-width="2" stroke-linecap="round" opacity=".5"/>
+<text x="45" y="74" text-anchor="middle" fill="#66718c" font-size="12">VS Code</text>
 </g>
 </svg>

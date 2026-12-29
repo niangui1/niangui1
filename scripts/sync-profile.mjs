@@ -62,13 +62,6 @@ const projects = await Promise.all(
 const snapshot = new Date();
 snapshot.setUTCMinutes(0, 0, 0);
 const localSnapshot = new Date(snapshot.getTime() + 8 * 60 * 60 * 1000);
-const year = localSnapshot.getUTCFullYear();
-const yearStart = Date.UTC(year, 0, 1) - 8 * 60 * 60 * 1000;
-const yearEnd = Date.UTC(year + 1, 0, 1) - 8 * 60 * 60 * 1000;
-const yearFraction = (snapshot.getTime() - yearStart) / (yearEnd - yearStart);
-const progressSegments = Math.floor(yearFraction * 20);
-const progressBar =
-  "█".repeat(progressSegments) + "░".repeat(20 - progressSegments);
 const snapshotLabel = localSnapshot
   .toISOString()
   .slice(0, 13)
@@ -108,22 +101,19 @@ const compactDark = compact
   .split(", ")
   .map((media) => `${media} and (prefers-color-scheme: dark)`)
   .join(", ");
-const latestProjects = projects
-  .map((repo) => {
-    const description = repo.description
-      ? `\n\n${escape(repo.description)}`
-      : "";
-    const details = [
-      escape(repo.language ?? ""),
-      `更新于 ${escape(repo.pushedAt.slice(0, 10))}`,
-    ];
-    if (repo.release)
-      details.push(
-        `<a href="${escape(repo.release.url)}">${escape(repo.release.tag)}</a>`,
-      );
-    return `### <a href="${escape(repo.url)}">${escape(repo.name)}</a>${description}\n\n${details.filter(Boolean).join(" · ")}`;
-  })
-  .join("\n\n");
+const describeProject = (repo) => {
+  const description = repo.description ? `\n\n${escape(repo.description)}` : "";
+  const details = [
+    escape(repo.language ?? ""),
+    `更新于 ${escape(repo.pushedAt.slice(0, 10))}`,
+  ];
+  if (repo.release)
+    details.push(
+      `<a href="${escape(repo.release.url)}">${escape(repo.release.tag)}</a>`,
+    );
+  return `### <a href="${escape(repo.url)}">${escape(repo.name)}</a>${description}\n\n${details.filter(Boolean).join(" · ")}`;
+};
+const latestProjects = projects.map(describeProject).join("\n\n");
 const badges = projects
   .slice(0, 2)
   .map(
@@ -132,57 +122,76 @@ const badges = projects
   )
   .join("\n  ");
 const focus = profile.focus
-  ? `## 🌱 正在做的事
+  ? `<p align="center">${profile.focus.tags.map((tag) => `<code>${escape(tag)}</code>`).join(" &nbsp; ")}</p>`
+  : "";
+const project =
+  projects.find((repo) => repo.name === profile.featured?.repository) ??
+  projects[0];
+const projectVisual = project
+  ? `<p align="center">
+  <a href="${escape(project.url)}">
+    <picture>
+      <source media="${compactDark}" srcset="./assets/workbench-compact-dark.svg">
+      <source media="${compact}" srcset="./assets/workbench-compact.svg">
+      <source media="(prefers-color-scheme: dark)" srcset="./assets/workbench-dark.svg">
+      <img src="./assets/workbench.svg" width="100%" alt="${escape(project.name)} 项目卡片，展示最新版本、更新时间与功能示意">
+    </picture>
+  </a>
+</p>
 
-${profile.focus.tags.map((tag) => `<code>${escape(tag)}</code>`).join(" · ")}
-
-${escape(profile.focus.description)}
-
-`
+${escape(project.description)}`
+  : "公开项目更新后会显示在这里。";
+const otherProjects = projects.filter((repo) => repo !== project);
+const otherProjectSection = otherProjects.length
+  ? "\n\n" + otherProjects.map(describeProject).join("\n\n")
   : "";
 
 let readme = `<!-- 自动生成。个人文案请修改 profile.json，网站源码在 site/。 -->
-## Hi there 👋 我是${escape(profile.name)}
+<p align="center">
+  <img src="./assets/profile-header.svg" width="100%" alt="原头像与冰蓝色人物、发丝和花瓣元素融合的主页横幅">
+</p>
 
-⏳ ${year} 年进度 <code>${progressBar}</code> **${(yearFraction * 100).toFixed(2)}%**
+<h2 align="center">${escape(profile.name)}</h2>
 
-<sub>🕰 内容快照 ${snapshotLabel} 时（UTC+8） · 主页与个人网站每小时同步发布</sub>
+${profile.about.map((paragraph) => `<p align="center">${escape(paragraph)}</p>`).join("\n")}
+
+${focus}
 
 <p align="center">
   <a href="${escape(profile.website)}"><img src="./assets/badge-website.svg" height="28" alt="访问个人网站"></a>
   ${badges}
 </p>
 
-${profile.about.map((paragraph) => `<p>${escape(paragraph)}</p>`).join("\n")}
-
-${focus}<p align="center">
+<p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="./assets/stack-dark.svg">
-    <img src="./assets/stack.svg" width="360" alt="常用技术 ${escape(profile.technologies.join("、"))}">
+    <img src="./assets/stack.svg" width="416" alt="常用技术 ${escape(profile.technologies.join("、"))}">
   </picture>
 </p>
 
-## 🐍 一点点积累
+## 正在构建
+
+${projectVisual}${otherProjectSection}
+
+## 贡献轨迹
 
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="./assets/contributions-dark.svg">
-    <img src="./assets/contributions.svg" width="100%" alt="我的真实 GitHub 贡献记录与朱红色贪吃蛇动画">
+    <img src="./assets/contributions.svg" width="100%" alt="真实 GitHub 贡献记录与贪吃蛇动画">
   </picture>
 </p>
 
 <p align="center">
   <picture>
-    <source media="${compactDark}" srcset="./assets/workbench-compact-dark.svg">
-    <source media="${compact}" srcset="./assets/workbench-compact.svg">
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/workbench-dark.svg">
-    <img src="./assets/workbench.svg" width="100%" alt="米灰、墨色与朱红配色的 Git 工作台动态示意">
+    <source media="${compactDark}" srcset="./assets/year-progress-compact-dark.svg">
+    <source media="${compact}" srcset="./assets/year-progress-compact.svg">
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/year-progress-dark.svg">
+    <img src="./assets/year-progress.svg" width="100%" alt="本年度进度，按 UTC+8 时间自动更新">
   </picture>
 </p>
 
-## 最近更新的项目
-
-${latestProjects || "公开项目更新后会显示在这里。"}
+<p align="center"><sub>公开项目信息与个人网站每小时同步 · 更新于 ${snapshotLabel} 时（UTC+8）</sub></p>
 `;
 for (const [file, version] of imageVersions) {
   readme = readme.replaceAll(
