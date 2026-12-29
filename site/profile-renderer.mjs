@@ -448,7 +448,9 @@ function styleImage(image, settings) {
     "#ffb4dd": settings.petalColor,
     "#f5a7d8": settings.petalColor,
   };
-  image = image.replace(/#[a-f0-9]{6}/gi, (color) => colors[color.toLowerCase()] ?? color);
+  image = image.replace(/(fill|stroke|stop-color|flood-color)="(#[a-f0-9]{6})"/gi,
+    (attribute, name, color) => `${name}="${colors[color.toLowerCase()] ?? color}"`,
+  );
   const disabled = settings.motion ? "" : '*{animation:none!important}';
   const petals = settings.petals ? "" : '.scene-petal,.petal{display:none}';
   const glow = settings.glow ? "" : '[filter="url(#bloom)"]{filter:none}[fill="url(#cyan-aura)"],[fill="url(#violet-aura)"]{opacity:0}';
