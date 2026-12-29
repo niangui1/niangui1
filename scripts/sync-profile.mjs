@@ -4,6 +4,7 @@ import { fileURLToPath } from "node:url";
 import { createHash } from "node:crypto";
 import { githubJson } from "./github.mjs";
 import { renderProfile } from "./render-profile.mjs";
+import { profileBlocks } from "../site/profile-renderer.mjs";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 const profile = JSON.parse(
@@ -70,7 +71,10 @@ const data = {
   schemaVersion: 2,
   generatedAt: snapshot.toISOString(),
   rendererVersion: createHash("sha256")
-    .update(await readFile(path.join(root, "scripts/render-profile.mjs")))
+    .update(Buffer.concat(await Promise.all(
+      ["scripts/render-profile.mjs", "site/profile-renderer.mjs", "site/profile-config.mjs"]
+        .map((file) => readFile(path.join(root, file))),
+    )))
     .digest("hex"),
   profile,
   projects,
@@ -114,82 +118,29 @@ const describeProject = (repo) => {
   return `### <a href="${escape(repo.url)}">${escape(repo.name)}</a>${description}\n\n${details.filter(Boolean).join(" · ")}`;
 };
 const latestProjects = projects.map(describeProject).join("\n\n");
-const badges = projects
-  .slice(0, 2)
-  .map(
-    (repo, index) =>
-      `<a href="${escape(repo.url)}"><img src="./assets/badge-project-${index}.svg" height="28" alt="${escape(repo.name)} 源码"></a>`,
-  )
-  .join("\n  ");
-const focus = profile.focus
-  ? `<p align="center">${profile.focus.tags.map((tag) => `<code>${escape(tag)}</code>`).join(" &nbsp; ")}</p>`
-  : "";
-const project =
-  projects.find((repo) => repo.name === profile.featured?.repository) ??
-  projects[0];
-const projectVisual = project
-  ? `<p align="center">
-  <a href="${escape(project.url)}">
-    <picture>
-      <source media="${compactDark}" srcset="./assets/workbench-compact-dark.svg">
-      <source media="${compact}" srcset="./assets/workbench-compact.svg">
-      <source media="(prefers-color-scheme: dark)" srcset="./assets/workbench-dark.svg">
-      <img src="./assets/workbench.svg" width="100%" alt="${escape(project.name)} 项目卡片，展示最新版本、更新时间与功能示意">
-    </picture>
-  </a>
-</p>
+function renderBlock(block) {
+  if (block.links) {
+    const links = block.links.map((link) =>
+      `<a href="${escape(link.url)}"><img src="./assets/${link.file}.svg" height="28" alt="${escape(link.alt)}"></a>`,
+    );
+    return `<p align="center">\n  ${links.join("\n  ")}\n</p>`;
+  }
+  const sources = [];
+  if (block.responsive) sources.push(
+    `<source media="${compactDark}" srcset="./assets/${block.file}-compact-dark.svg">`,
+    `<source media="${compact}" srcset="./assets/${block.file}-compact.svg">`,
+  );
+  if (block.responsive || block.dark) sources.push(
+    `<source media="(prefers-color-scheme: dark)" srcset="./assets/${block.file}-dark.svg">`,
+  );
+  let content = `<img src="./assets/${block.file}.svg" width="${block.width ?? "100%"}" alt="${escape(block.alt)}">`;
+  if (sources.length) content = `<picture>\n  ${sources.join("\n  ")}\n  ${content}\n</picture>`;
+  if (block.url) content = `<a href="${escape(block.url)}">\n${content}\n</a>`;
+  return `<p align="center">\n${content}\n</p>`;
+}
 
-${escape(project.description)}`
-  : "公开项目更新后会显示在这里。";
-const otherProjects = projects.filter((repo) => repo !== project);
-const otherProjectSection = otherProjects.length
-  ? "\n\n" + otherProjects.map(describeProject).join("\n\n")
-  : "";
-
-let readme = `<!-- 自动生成。个人文案请修改 profile.json，网站源码在 site/。 -->
-<p align="center">
-  <img src="./assets/profile-header.svg" width="100%" alt="冰蓝人物与原头像融合的立体悬浮横幅，含流光、光环与前后景飘花动画">
-</p>
-
-<h2 align="center">${escape(profile.name)}</h2>
-
-${profile.about.map((paragraph) => `<p align="center">${escape(paragraph)}</p>`).join("\n")}
-
-${focus}
-
-<p align="center">
-  <a href="${escape(profile.website)}"><img src="./assets/badge-website.svg" height="28" alt="访问个人网站"></a>
-  ${badges}
-</p>
-
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/stack-dark.svg">
-    <img src="./assets/stack.svg" width="416" alt="常用技术 ${escape(profile.technologies.join("、"))}">
-  </picture>
-</p>
-
-## 正在构建
-
-${projectVisual}${otherProjectSection}
-
-## 贡献轨迹
-
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/contributions-dark.svg">
-    <img src="./assets/contributions.svg" width="100%" alt="真实 GitHub 贡献记录与贪吃蛇动画">
-  </picture>
-</p>
-
-<p align="center">
-  <picture>
-    <source media="${compactDark}" srcset="./assets/year-progress-compact-dark.svg">
-    <source media="${compact}" srcset="./assets/year-progress-compact.svg">
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/year-progress-dark.svg">
-    <img src="./assets/year-progress.svg" width="100%" alt="本年度进度，按 UTC+8 时间自动更新">
-  </picture>
-</p>
+let readme = `<!-- 自动生成。使用个人网站中的主页编辑器调整 profile.json，网站源码在 site/。 -->
+${profileBlocks(data).map(renderBlock).join("\n\n")}
 
 <p align="center"><sub>公开项目信息与个人网站每小时同步 · 更新于 ${snapshotLabel} 时（UTC+8）</sub></p>
 `;
@@ -205,7 +156,7 @@ const featured = projects.find(
 const featuredAbout = featured
   ? `## [${featured.name} · ${profile.featured.subtitle}](${featured.url})
 
-${profile.featured.description}
+${profile.featured.description || featured.description}
 
 ${profile.featured.features.map((item) => `- **${item.title}** ${item.detail}`).join("\n")}
 `

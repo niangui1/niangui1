@@ -39,7 +39,7 @@ const escape = (value) =>
     .replaceAll('"', "&quot;");
 const assets = new Map(
   await Promise.all(
-    ["avatar.jpg", "workbench-compact.svg"].map(async (file) => {
+    ["avatar.jpg", "profile-ice.jpg", "profile-petals.jpg", "workbench-compact.svg", "contributions.svg", "contributions-dark.svg"].map(async (file) => {
       const content = await readFile(path.join(root, "assets", file));
       return [
         file,
@@ -52,6 +52,13 @@ const assets = new Map(
   ),
 );
 const assetUrl = (file) => `./assets/${file}?v=${assets.get(file).hash}`;
+const editorFiles = ["editor.html", "editor.css", "editor.mjs", "profile-renderer.mjs", "profile-config.mjs"];
+const editorSources = await Promise.all(editorFiles.map((file) => readFile(path.join(site, file), "utf8")));
+const editorVersion = createHash("sha256")
+  .update(editorSources.join("\n"))
+  .update(JSON.stringify(data))
+  .update([...assets.values()].map((asset) => asset.hash).join(""))
+  .digest("hex").slice(0, 12);
 const github = `https://github.com/${encodeURIComponent(profile.login)}`;
 let html = await readFile(path.join(site, "index.html"), "utf8");
 const values = {
@@ -66,6 +73,7 @@ const values = {
   github,
   source: `${github}/${encodeURIComponent(profile.login)}/tree/main/site`,
   appearanceUpload: `${github}/${encodeURIComponent(profile.login)}/upload/main/site`,
+  editor: "./editor.html",
 };
 for (const [key, value] of Object.entries(values))
   html = html.replaceAll(`{{${key}}}`, escape(value));
@@ -117,7 +125,7 @@ replaceContent(
   <div class="project-copy">
     <p class="project-platform">${escape([project.language, profile.featured.platform].filter(Boolean).join(" · "))}</p>
     <h3 id="featured-title"><span class="project-name" lang="en">${escape(project.name)}</span><span class="project-subtitle">${escape(profile.featured.subtitle)}</span></h3>
-    <p class="project-description">${escape(profile.featured.description)}</p>
+    <p class="project-description">${escape(profile.featured.description || project.description)}</p>
     <ul class="project-features">${profile.featured.features.map((item) => `<li><span>${escape(item.title)}</span>${escape(item.detail)}</li>`).join("")}</ul>
     <div class="project-actions">${release}<a class="text-link" href="${escape(project.url)}">查看源码 <span aria-hidden="true">↗</span></a></div>
     <p class="project-release">更新于 <time datetime="${escape(project.pushedAt)}">${escape(project.pushedAt.slice(0, 10))}</time></p>
@@ -163,6 +171,14 @@ for (const file of ["appearance.mjs", ".nojekyll"])
 for (const [file, { content }] of assets)
   await writeFile(path.join(output, "assets", file), content);
 await writeFile(path.join(output, "index.html"), html);
+for (const [index, file] of editorFiles.entries()) {
+  const source = editorSources[index]
+    .replaceAll("__EDITOR_VERSION__", editorVersion)
+    .replaceAll('"./profile-renderer.mjs"', `"./profile-renderer.mjs?v=${editorVersion}"`)
+    .replaceAll('"./profile-config.mjs"', `"./profile-config.mjs?v=${editorVersion}"`);
+  await writeFile(path.join(output, file), source);
+}
+await writeFile(path.join(output, "editor-data.json"), JSON.stringify(data));
 await writeFile(
   path.join(output, "robots.txt"),
   `User-agent: *\nAllow: /\n\nSitemap: ${new URL("sitemap.xml", profile.website).href}\n`,

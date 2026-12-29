@@ -34,6 +34,7 @@
     <nav aria-label="主导航">
       <a href="#projects">作品</a>
       <a href="#about">关于</a>
+      <a href="{{editor}}">编辑主页</a>
       <a class="nav-github" href="{{github}}">GitHub <span aria-hidden="true">↗</span></a>
     </nav>
   </header>
@@ -74,12 +75,13 @@
   </main>
   <footer class="site-footer wrap">
     <a class="footer-signature" href="#top">{{name}} <span>{{login}}</span></a>
-    <div><button class="appearance-open" type="button" aria-controls="appearance-dialog">调整外观</button><a href="{{source}}">本站源码 <span aria-hidden="true">↗</span></a><a href="#top" aria-label="回到顶部">回到顶部 <span aria-hidden="true">↑</span></a></div>
+    <div><a href="{{editor}}">GitHub 主页编辑器</a><button class="appearance-open" type="button" aria-controls="appearance-dialog">调整外观</button><a href="{{source}}">本站源码 <span aria-hidden="true">↗</span></a><a href="#top" aria-label="回到顶部">回到顶部 <span aria-hidden="true">↑</span></a></div>
   </footer>
   <button class="appearance-fab appearance-open" type="button" aria-controls="appearance-dialog" aria-label="调整页面外观"><span aria-hidden="true">◐</span> 外观</button>
   <dialog id="appearance-dialog" class="appearance-dialog" aria-labelledby="appearance-title" aria-describedby="appearance-description">
     <div class="appearance-heading"><h2 id="appearance-title">调整外观</h2><button id="appearance-close" class="icon-button" type="button" aria-label="关闭外观设置">×</button></div>
     <p id="appearance-description" class="appearance-note">在这里预览背景与装饰。配置保存在当前浏览器，上传配置到仓库后会自动发布给所有访客。</p>
+    <p class="appearance-note"><a href="{{editor}}">编辑 GitHub 主页的文案、图片与飘花装饰 ↗</a></p>
     <form id="appearance-form">
       <fieldset class="appearance-fieldset"><legend>背景配色</legend>
         <div class="palette-options">

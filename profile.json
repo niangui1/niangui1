@@ -14,6 +14,21 @@
   },
   "technologies": ["TypeScript", "JavaScript", "Git", "VS Code"],
   "excludeRepositories": ["niangui1", "niangui1.github.io", "Try"],
+  "readme": {
+    "accent": "#b699ff",
+    "secondary": "#83efff",
+    "petalColor": "#f5a7d8",
+    "font": "modern",
+    "bioSize": 16,
+    "alignment": "center",
+    "motion": true,
+    "petals": true,
+    "glow": true,
+    "showContributions": true,
+    "showProgress": true,
+    "sectionTitles": { "projects": "正在构建", "contributions": "贡献轨迹" },
+    "images": { "avatar": "", "banner": "", "card": "" }
+  },
   "featured": {
     "repository": "git-workspace-studio",
     "subtitle": "编辑器里的 Git 工作台",

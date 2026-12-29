@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111325">
+  <meta name="description" content="调整念归的 GitHub 主页文案、配色与装饰，实时预览并导出配置。">
+  <title>GitHub 主页编辑器</title>
+  <link rel="icon" href="./assets/avatar.jpg" type="image/jpeg">
+  <link rel="preload" href="./assets/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./editor.css?v=__EDITOR_VERSION__">
+  <script src="./editor.mjs?v=__EDITOR_VERSION__" type="module"></script>
+</head>
+<body>
+  <a class="skip-link" href="#preview-title">跳到预览</a>
+  <header class="editor-header">
+    <a class="editor-identity" href="./"><img src="./assets/avatar.jpg" width="36" height="36" alt=""><span>念归 <span class="identity-divider">/</span> <strong>主页编辑器</strong></span></a>
+    <div class="header-actions"><a href="https://github.com/niangui1" target="_blank" rel="noopener noreferrer">查看公开主页 ↗</a><button id="publish" class="primary" type="button" disabled>下载配置并打开上传页 ↗</button></div>
+  </header>
+  <main class="editor-layout">
+    <aside class="controls" aria-label="主页设置">
+      <div class="controls-heading"><h1>GitHub 主页编辑器</h1><p>让后续更新沿用你的风格。</p><a class="mobile-preview" href="#preview-title">查看实时预览 ↓</a></div>
+      <form id="editor-form" aria-label="编辑主页内容">
+        <fieldset id="editor-fields" disabled>
+          <details open>
+            <summary>个人介绍</summary>
+            <div class="section-fields">
+              <label for="profile-name">显示名称</label><input id="profile-name" name="name" maxlength="100" autocomplete="off">
+              <label for="profile-about">介绍文案</label><textarea id="profile-about" name="about" rows="5" maxlength="4000" aria-describedby="about-help"></textarea><p id="about-help" class="hint">每行一段，文字会自动换行。</p>
+              <label for="profile-tags">关注方向</label><input id="profile-tags" name="tags" maxlength="500" placeholder="开发工具，Git 工作流，编辑器扩展"><p class="hint">用逗号分隔。</p>
+              <label for="profile-technologies">常用技术</label><input id="profile-technologies" name="technologies" maxlength="500" placeholder="TypeScript，JavaScript，Git，VS Code">
+            </div>
+          </details>
+          <details>
+            <summary>项目展示</summary>
+            <div class="section-fields">
+              <p class="section-note">公开项目、语言、最新正式版本和更新时间由 GitHub 自动同步。所有项目共用这套卡片样式。</p>
+              <label for="featured-repository">置顶项目</label><select id="featured-repository" name="featuredRepository"></select>
+              <label for="featured-subtitle">项目副标题</label><input id="featured-subtitle" name="featuredSubtitle" maxlength="160">
+              <label for="featured-description">项目介绍</label><textarea id="featured-description" name="featuredDescription" rows="4" maxlength="2000"></textarea>
+              <p class="hint">留空时自动使用仓库简介。</p>
+              <div id="feature-fields" class="feature-fields"></div>
+              <label for="projects-title">项目分区标题</label><input id="projects-title" name="projectsTitle" maxlength="32">
+              <label for="contributions-title">贡献分区标题</label><input id="contributions-title" name="contributionsTitle" maxlength="32">
+            </div>
+          </details>
+          <details open>
+            <summary>配色与文字</summary>
+            <div class="section-fields">
+              <div class="color-grid">
+                <label class="color-control" for="accent">主色<input id="accent" name="accent" type="color"></label>
+                <label class="color-control" for="secondary">流光<input id="secondary" name="secondary" type="color"></label>
+                <label class="color-control" for="petal-color">花瓣<input id="petal-color" name="petalColor" type="color"></label>
+              </div>
+              <div class="paired-controls"><div><label for="font">字体</label><select id="font" name="font"><option value="modern">现代黑体</option><option value="serif">宋体</option><option value="mono">等宽字体</option></select></div><div><label for="alignment">介绍对齐</label><select id="alignment" name="alignment"><option value="center">居中</option><option value="left">靠左</option></select></div></div>
+              <label class="range-label" for="bio-size">介绍字号 <output id="bio-size-value" for="bio-size">16</output></label><input id="bio-size" name="bioSize" type="range" min="13" max="22" step="1">
+            </div>
+          </details>
+          <details>
+            <summary>图片与装饰</summary>
+            <div class="section-fields">
+              <p class="section-note">图片会融合进横幅和卡片。支持 PNG、JPG、WebP、AVIF，每张最大 4 MB。</p>
+              <div id="image-controls" class="image-controls"></div>
+              <label class="switch"><span>悬浮与流光动画</span><input name="motion" type="checkbox"></label>
+              <label class="switch"><span>前后景飘花</span><input name="petals" type="checkbox"></label>
+              <label class="switch"><span>柔光与光晕</span><input name="glow" type="checkbox"></label>
+            </div>
+          </details>
+          <details>
+            <summary>显示模块</summary>
+            <div class="section-fields">
+              <label class="switch"><span>贡献轨迹</span><input name="showContributions" type="checkbox"></label>
+              <label class="switch"><span>年度进度</span><input name="showProgress" type="checkbox"></label>
+            </div>
+          </details>
+        </fieldset>
+      </form>
+      <div class="draft-tools"><button id="export" type="button" disabled>导出配置 ↓</button><button id="import" type="button" disabled>导入配置</button><button id="reset" type="button" disabled>恢复公开配置</button><input id="import-file" type="file" accept="application/json,.json" hidden></div>
+      <p id="editor-status" class="status" role="status" aria-live="polite">正在加载公开配置和图片…</p>
+      <p class="publish-help">发布时下载 profile.json，上传至仓库根目录并提交。自动任务随后更新公开主页和个人网页。</p>
+    </aside>
+    <section class="preview-panel" aria-labelledby="preview-title">
+      <div class="preview-toolbar">
+        <h2 id="preview-title" tabindex="-1">实时预览</h2>
+        <div class="preview-options">
+          <div class="segmented" role="group" aria-label="预览主题"><button type="button" data-theme="light" aria-pressed="false">浅色</button><button type="button" data-theme="dark" aria-pressed="true">深色</button></div>
+          <div class="segmented" role="group" aria-label="预览尺寸"><button type="button" data-device="desktop" aria-pressed="true">桌面</button><button type="button" data-device="mobile" aria-pressed="false">手机</button></div>
+        </div>
+      </div>
+      <div class="preview-workspace"><div id="preview-frame" class="preview-frame" data-theme="dark" data-device="desktop"><div class="mock-chrome" aria-hidden="true"><span></span><span></span><span></span><small>github.com / niangui1</small></div><div id="profile-preview" class="profile-preview" aria-label="GitHub 主页内容预览" aria-busy="true"><p class="preview-loading">正在准备主页预览…</p></div></div></div>
+      <p class="preview-note">预览与自动发布使用同一套模板。GitHub 的字体显示会随设备变化。</p>
+    </section>
+  </main>
+  <dialog id="publish-dialog" aria-labelledby="publish-title" aria-describedby="publish-description">
+    <h2 id="publish-title">把这套样式发布到主页</h2>
+    <p id="publish-description">配置已下载。请在打开的 GitHub 页面选择 profile.json，上传到仓库根目录并点击 Commit changes。自动任务完成后，访客就能看到新样式。</p>
+    <div class="dialog-actions"><a id="upload-link" class="primary" href="https://github.com/niangui1/niangui1/upload/main" target="_blank" rel="noopener noreferrer">打开上传页 ↗</a><button id="close-dialog" type="button">知道了</button></div>
+  </dialog>
+</body>
+</html>
