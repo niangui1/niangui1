@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "preset": "paper",
+  "accent": "#a34534",
+  "background": {
+    "image": "",
+    "position": "center",
+    "opacity": 0.28,
+    "blur": 0
+  },
+  "decorations": {
+    "petals": true,
+    "lines": true,
+    "texture": true,
+    "plum": true
+  }
+}

@@ -1,5 +1,5 @@
 <!-- 自动生成。个人文案请修改 profile.json。 -->
-# 做些自己用得上的小工具。
+# 念归
 
 我是念归，正在用 TypeScript 开发 VS Code / Cursor 的 Git 工具。
 

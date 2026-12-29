@@ -1,11 +1,22 @@
-import { readFile, writeFile, mkdir, cp } from "node:fs/promises";
+import { readFile, writeFile, mkdir, cp, rm } from "node:fs/promises";
 import { createHash } from "node:crypto";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { normalizeAppearance } from "../appearance.mjs";
 
 const root = fileURLToPath(new URL("../../", import.meta.url));
 const site = path.join(root, "site");
 const output = path.join(root, "_site");
+const appearanceSource = JSON.parse(
+  await readFile(path.join(site, "appearance.json"), "utf8"),
+);
+if (appearanceSource.schemaVersion !== 1)
+  throw new Error("Unexpected appearance configuration version");
+const appearance = normalizeAppearance(appearanceSource);
+const appearanceVersion = createHash("sha256")
+  .update(JSON.stringify(appearance))
+  .digest("hex")
+  .slice(0, 12);
 const data = JSON.parse(
   await readFile(path.join(root, "data/github.json"), "utf8"),
 );
@@ -54,6 +65,7 @@ const values = {
   ).href,
   github,
   source: `${github}/${encodeURIComponent(profile.login)}/tree/main/site`,
+  appearanceUpload: `${github}/${encodeURIComponent(profile.login)}/upload/main/site`,
 };
 for (const [key, value] of Object.entries(values))
   html = html.replaceAll(`{{${key}}}`, escape(value));
@@ -72,6 +84,10 @@ function replaceContent(name, content) {
 }
 
 replaceContent(
+  "appearance",
+  `<script id="appearance-config" type="application/json" data-version="${appearanceVersion}">${JSON.stringify(appearance).replaceAll("<", "\\u003c")}</script>`,
+);
+replaceContent(
   "hero-title",
   profile.heroLines
     .map((line, index) =>
@@ -84,10 +100,6 @@ replaceContent(
 replaceContent(
   "hero-description",
   profile.heroDescription.map(escape).join("<br>"),
-);
-replaceContent(
-  "hero-technologies",
-  `<span class="ink-dot" aria-hidden="true"></span> ${profile.technologies.slice(0, 3).map(escape).join(" · ")}`,
 );
 replaceContent(
   "about",
@@ -135,11 +147,18 @@ replaceContent(
       : '<p class="empty-state">公开项目更新后会显示在这里。</p>',
 );
 
+await rm(output, { recursive: true, force: true });
 await mkdir(path.join(output, "assets"), { recursive: true });
 await cp(path.join(site, "assets"), path.join(output, "assets"), {
   recursive: true,
 });
-for (const file of ["styles.css", "script.js", ".nojekyll"])
+for (const file of ["styles.css", "appearance.css", "script.js"]) {
+  const content = await readFile(path.join(site, file));
+  const version = createHash("sha256").update(content).digest("hex").slice(0, 12);
+  html = html.replaceAll(`./${file}`, `./${file}?v=${version}`);
+  await writeFile(path.join(output, file), content);
+}
+for (const file of ["appearance.mjs", ".nojekyll"])
   await cp(path.join(site, file), path.join(output, file));
 for (const [file, { content }] of assets)
   await writeFile(path.join(output, "assets", file), content);

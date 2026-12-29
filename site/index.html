@@ -16,12 +16,14 @@
   <title>{{name}} · 个人主页</title>
   <link rel="canonical" href="{{website}}">
   <link rel="icon" href="./assets/avatar.jpg" type="image/jpeg">
-  <link rel="preload" href="./assets/fonts/ma-shan-zheng.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="./assets/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="./styles.css">
-  <script src="./script.js" defer></script>
+  <link rel="stylesheet" href="./appearance.css">
+  <!-- content:appearance:start --><!-- content:appearance:end -->
+  <script src="./script.js" type="module"></script>
 </head>
 <body id="top">
+  <div class="site-background" aria-hidden="true"><img id="background-image" alt="" hidden></div>
   <a class="skip-link" href="#main">跳到正文</a>
   <header class="site-header wrap">
     <a class="identity" href="#top" aria-label="{{name}}，返回顶部">
@@ -38,12 +40,12 @@
   <main id="main">
     <section class="hero wrap" aria-labelledby="hero-title">
       <div class="hero-copy">
-        <p class="hero-intro"><!-- content:hero-technologies:start --><!-- content:hero-technologies:end --></p>
         <h1 id="hero-title"><!-- content:hero-title:start --><!-- content:hero-title:end --></h1>
         <p class="hero-description"><!-- content:hero-description:start --><!-- content:hero-description:end --></p>
         <a class="button button-primary" href="#projects">看看我的作品 <span aria-hidden="true">↓</span></a>
       </div>
       <div class="hero-art" aria-hidden="true">
+        <div class="ambient-lines"></div>
         <div class="portrait-curtain"></div>
         <img class="portrait" src="./assets/avatar.jpg" alt="" width="460" height="460" fetchpriority="high">
         <img class="hero-plum" src="./assets/plum.png" alt="" width="576" height="408">
@@ -51,7 +53,6 @@
         <span class="petal petal-two"></span>
         <span class="petal petal-three"></span>
       </div>
-      <a class="hero-scroll" href="#projects" aria-label="向下查看作品"><span aria-hidden="true">↓</span></a>
     </section>
     <section class="projects-section" id="projects" aria-labelledby="projects-title">
       <div class="wrap">
@@ -73,7 +74,43 @@
   </main>
   <footer class="site-footer wrap">
     <a class="footer-signature" href="#top">{{name}} <span>{{login}}</span></a>
-    <div><a href="{{source}}">本站源码 <span aria-hidden="true">↗</span></a><a href="#top" aria-label="回到顶部">回到顶部 <span aria-hidden="true">↑</span></a></div>
+    <div><button class="appearance-open" type="button" aria-controls="appearance-dialog">调整外观</button><a href="{{source}}">本站源码 <span aria-hidden="true">↗</span></a><a href="#top" aria-label="回到顶部">回到顶部 <span aria-hidden="true">↑</span></a></div>
   </footer>
+  <button class="appearance-fab appearance-open" type="button" aria-controls="appearance-dialog" aria-label="调整页面外观"><span aria-hidden="true">◐</span> 外观</button>
+  <dialog id="appearance-dialog" class="appearance-dialog" aria-labelledby="appearance-title" aria-describedby="appearance-description">
+    <div class="appearance-heading"><h2 id="appearance-title">调整外观</h2><button id="appearance-close" class="icon-button" type="button" aria-label="关闭外观设置">×</button></div>
+    <p id="appearance-description" class="appearance-note">在这里预览背景与装饰。配置保存在当前浏览器，上传配置到仓库后会自动发布给所有访客。</p>
+    <form id="appearance-form">
+      <fieldset class="appearance-fieldset"><legend>背景配色</legend>
+        <div class="palette-options">
+          <label><input type="radio" name="preset" value="paper"><span class="palette-swatch palette-paper"></span>米白</label>
+          <label><input type="radio" name="preset" value="mist"><span class="palette-swatch palette-mist"></span>雾灰</label>
+          <label><input type="radio" name="preset" value="celadon"><span class="palette-swatch palette-celadon"></span>青瓷</label>
+        </div>
+      </fieldset>
+      <fieldset class="appearance-fieldset"><legend>背景图片</legend>
+        <label class="file-button" for="background-file">选择本地图片<input id="background-file" type="file" accept="image/png,image/jpeg,image/webp,image/avif"></label>
+        <p class="appearance-note">支持 PNG、JPG、WebP、AVIF，最大 4 MB。图片随导出的配置保存。</p>
+        <label class="control-label" for="background-url">或使用 HTTPS 图片地址</label>
+        <div class="url-controls"><input id="background-url" type="url" inputmode="url" autocomplete="off"><button id="apply-background-url" type="button">应用</button></div>
+        <button id="remove-background" class="quiet-button" type="button">移除背景图片</button>
+        <div class="appearance-control"><label for="background-position">图片位置</label><select id="background-position"><option value="left">靠左</option><option value="center">居中</option><option value="right">靠右</option></select></div>
+        <div class="appearance-control range-control"><label for="background-opacity">图片浓度 <output id="opacity-value" for="background-opacity"></output></label><input id="background-opacity" type="range" min="0" max="100" step="1"></div>
+        <div class="appearance-control range-control"><label for="background-blur">柔焦 <output id="blur-value" for="background-blur"></output></label><input id="background-blur" type="range" min="0" max="12" step="1"></div>
+      </fieldset>
+      <fieldset class="appearance-fieldset"><legend>视觉装饰</legend>
+        <div class="appearance-control"><label for="accent-color">点缀颜色</label><input id="accent-color" type="color"></div>
+        <div class="decoration-options">
+          <label><input type="checkbox" name="petals">飘落花瓣</label>
+          <label><input type="checkbox" name="lines">线条与竖纹</label>
+          <label><input type="checkbox" name="texture">纸张纹理</label>
+          <label><input type="checkbox" name="plum">梅枝点缀</label>
+        </div>
+      </fieldset>
+      <p id="appearance-status" class="appearance-status" role="status" aria-live="polite"></p>
+      <div class="appearance-actions"><button id="export-appearance" class="button button-primary" type="button">下载外观配置 <span aria-hidden="true">↓</span></button><button id="reset-appearance" class="quiet-button" type="button">恢复公开默认</button></div>
+      <a class="appearance-publish" href="{{appearanceUpload}}" target="_blank" rel="noopener noreferrer">打开仓库，上传 appearance.json 并提交 <span aria-hidden="true">↗</span></a>
+    </form>
+  </dialog>
 </body>
 </html>

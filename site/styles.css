@@ -1,12 +1,4 @@
 @font-face {
-  font-family: "Ma Shan Zheng";
-  src: url("./assets/fonts/ma-shan-zheng.woff2") format("woff2");
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-}
-
-@font-face {
   font-family: "DM Sans";
   src: url("./assets/fonts/dm-sans.woff2") format("woff2");
   font-style: normal;
@@ -18,6 +10,8 @@
   color-scheme: light;
   --paper: #f8f3e8;
   --sheet: #fcf9f2;
+  --section: #f0e9dc;
+  --wash: #eee8db;
   --ink: #36332e;
   --muted: #746b5e;
   --red: #a34534;
@@ -161,68 +155,6 @@ p, h1, h2, h3, h4 {
   margin-left: 9px;
 }
 
-.hero {
-  min-height: 706px;
-  position: relative;
-  padding-top: 57px;
-  padding-bottom: 81px;
-}
-
-.hero-copy {
-  position: relative;
-  z-index: 2;
-  width: 53%;
-}
-
-.hero-intro {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  color: var(--muted);
-  font-size: 12px;
-  letter-spacing: .13em;
-}
-
-.ink-dot {
-  display: inline-block;
-  width: 6px;
-  height: 6px;
-  background: var(--red);
-  border-radius: 45% 55% 36% 44%;
-  transform: rotate(-22deg);
-}
-
-h1 {
-  font: 400 clamp(72px, 7.1vw, 98px)/1.07 "Ma Shan Zheng", var(--serif);
-  letter-spacing: -.025em;
-  margin: 27px 0 24px -4px;
-}
-
-h1 em {
-  position: relative;
-  font-style: normal;
-  color: var(--red);
-}
-
-h1 em::after {
-  content: "";
-  position: absolute;
-  left: 2%;
-  right: 11%;
-  bottom: -7%;
-  height: 3px;
-  background: var(--red);
-  opacity: .57;
-  border-radius: 60% 25%;
-  transform: rotate(-1.4deg);
-}
-
-.hero-description {
-  color: #675f53;
-  line-height: 1.95;
-  font-size: 15px;
-}
-
 .button {
   display: inline-flex;
   align-items: center;
@@ -249,98 +181,9 @@ h1 em::after {
   transform: translateY(-2px);
 }
 
-.hero-copy .button {
-  margin-top: 30px;
-}
-
 .button span {
   font-size: 20px;
   line-height: 1;
-}
-
-.hero-art {
-  position: absolute;
-  width: 54%;
-  aspect-ratio: 1;
-  top: 71px;
-  right: -23px;
-  pointer-events: none;
-}
-
-.portrait-curtain {
-  position: absolute;
-  inset: -7% 0 100%;
-  background: repeating-linear-gradient(90deg, transparent 0 17px, #fff9e29e 17px 18px), linear-gradient(90deg, #c8b9a7, #a9a7a2 57%, #c7b8a7);
-  opacity: .62;
-  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 93%, transparent);
-}
-
-.portrait {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  mix-blend-mode: multiply;
-  mask-image: linear-gradient(90deg, transparent 0, #000 9%, #000 91%, transparent), linear-gradient(#000 0 76%, transparent 99%);
-  mask-composite: intersect;
-}
-
-.hero-plum {
-  position: absolute;
-  top: -7%;
-  right: -1%;
-  width: 46%;
-  transform: rotate(-3deg);
-  opacity: .93;
-}
-
-.hero-scroll {
-  position: absolute;
-  left: 0;
-  bottom: 28px;
-  height: 39px;
-  width: 39px;
-  display: grid;
-  place-items: center;
-  border: 1px solid #c7bca9;
-  border-radius: 50%;
-  color: var(--muted);
-  transition: border-color 180ms, color 180ms;
-}
-
-.hero-scroll:hover {
-  border-color: var(--red);
-  color: var(--red);
-}
-
-.petal {
-  position: absolute;
-  width: 6px;
-  height: 11px;
-  border-radius: 70% 24% 70% 40%;
-  background: #b65b45;
-  opacity: 0;
-  animation: drift 15s linear infinite;
-}
-
-.petal-one {
-  top: 4%;
-  right: 25%;
-}
-
-.petal-two {
-  top: 8%;
-  right: 9%;
-  animation-delay: -6s;
-  width: 5px;
-  height: 8px;
-}
-
-.petal-three {
-  top: 12%;
-  right: 34%;
-  animation-delay: -11s;
-  width: 4px;
-  height: 9px;
 }
 
 @keyframes drift {
@@ -367,7 +210,7 @@ h1 em::after {
   padding: 78px 0 88px;
   border-top: 1px solid var(--line);
   border-bottom: 1px solid var(--line);
-  background: #f0e9dc;
+  background: color-mix(in srgb, var(--section) 88%, transparent);
 }
 
 .section-heading {
@@ -496,7 +339,7 @@ h2 {
   min-width: 0;
   padding: 28px;
   border-left: 1px solid var(--line);
-  background: #eee8db;
+  background: var(--wash);
 }
 
 .project-visual img {
@@ -588,31 +431,9 @@ h2 {
   margin-left: 6px;
 }
 
-@media (min-width: 1500px) {
-  .hero {
-    min-height: 736px;
-    padding-top: 65px;
-  }
-  .hero-art {
-    top: 84px;
-  }
-}
-
 @media (max-width: 1100px) {
   .wrap {
     width: calc(100% - 80px);
-  }
-  .hero {
-    min-height: 670px;
-    padding-top: 59px;
-  }
-  h1 {
-    font-size: 80px;
-  }
-  .hero-art {
-    top: 94px;
-    width: 57%;
-    right: -21px;
   }
   .project-copy {
     padding: 33px 27px;
@@ -663,65 +484,6 @@ h2 {
   }
   .nav-github span {
     margin-left: 3px;
-  }
-  .hero {
-    min-height: 610px;
-    padding-top: 42px;
-    padding-bottom: 80px;
-  }
-  .hero-copy {
-    width: 62%;
-  }
-  .hero-intro {
-    font-size: 9px;
-    gap: 7px;
-    letter-spacing: .07em;
-    white-space: nowrap;
-  }
-  .ink-dot {
-    width: 4px;
-    height: 4px;
-  }
-  h1 {
-    font-size: clamp(59px, 10vw, 76px);
-    line-height: 1.08;
-    margin-top: 30px;
-    margin-bottom: 28px;
-  }
-  .hero-description {
-    font-size: 12px;
-  }
-  .hero-copy .button {
-    font-size: 12px;
-    padding-inline: 17px;
-    min-height: 44px;
-    gap: 24px;
-    margin-top: 25px;
-  }
-  .hero-art {
-    width: 67%;
-    top: 127px;
-    right: -8px;
-  }
-  .hero-plum {
-    width: 48%;
-    top: -7%;
-    right: 1%;
-  }
-  .portrait-curtain {
-    inset: -7% 0 100%;
-  }
-  .portrait {
-    mask-image: linear-gradient(90deg, transparent 0, #000 17%, #000 89%, transparent), linear-gradient(#000 0 77%, transparent 99%);
-    opacity: .88;
-  }
-  .hero-scroll {
-    width: 34px;
-    height: 34px;
-    bottom: 26px;
-  }
-  .petal {
-    display: none;
   }
   .projects-section {
     padding: 48px 0 46px;
@@ -832,37 +594,6 @@ h2 {
 }
 
 @media (max-width: 420px) {
-  .hero {
-    min-height: 566px;
-  }
-  .hero-copy {
-    width: 70%;
-  }
-  h1 {
-    font-size: clamp(48px, 15.2vw, 61px);
-  }
-  .hero-art {
-    width: 80%;
-    top: 200px;
-    right: -8px;
-  }
-  .hero-plum {
-    top: -7%;
-    width: 47%;
-    right: 3%;
-  }
-  .portrait {
-    opacity: .9;
-    mask-image: linear-gradient(90deg, transparent 0 28%, #000 60%, #000 88%, transparent), linear-gradient(#000 0 78%, transparent 100%);
-  }
-  .hero-copy .button {
-    position: relative;
-    margin-top: 24px;
-  }
-  .hero-description {
-    font-size: 11px;
-    text-shadow: 0 0 10px var(--paper), 0 0 15px var(--paper);
-  }
   .site-header nav {
     gap: 19px;
   }
@@ -899,9 +630,6 @@ h2 {
   *, *::before, *::after {
     animation: none !important;
     transition: none !important;
-  }
-  .petal {
-    display: none;
   }
 }
 

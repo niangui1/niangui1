@@ -2,11 +2,8 @@
   "login": "niangui1",
   "name": "念归",
   "website": "https://niangui1.github.io/niangui1/",
-  "heroLines": ["做些自己", "用得上的", "小工具。"],
-  "heroDescription": [
-    "从编辑器里的 Git 工作流出发，",
-    "把重复的操作整理成顺手的工具。"
-  ],
+  "heroLines": ["念归"],
+  "heroDescription": ["Git 工具、编辑器扩展与日常记录。"],
   "about": [
     "我是念归，正在用 TypeScript 开发 VS Code / Cursor 的 Git 工具。",
     "从自己遇到的小需求开始，把日常想法慢慢写成顺手的小工具。"
