@@ -80,13 +80,8 @@ const data = {
   projects,
 };
 const generatedImages = await renderProfile(data, root);
-const imageFiles = [
-  ...generatedImages,
-  "contributions.svg",
-  "contributions-dark.svg",
-];
 const imageVersions = await Promise.all(
-  imageFiles.map(async (file) => [
+  generatedImages.map(async (file) => [
     file,
     createHash("sha256")
       .update(await readFile(path.join(root, "assets", file)))

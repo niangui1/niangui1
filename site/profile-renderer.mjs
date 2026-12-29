@@ -10,24 +10,24 @@ const shorten = (value, length) =>
   value.length <= length ? value : value.slice(0, length - 1) + "…";
 const palettes = {
   light: {
-    paper: "#f0edff",
-    wash: "#ded8fa",
-    card: "#faf5ff",
-    ink: "#302448",
-    muted: "#65537e",
-    rule: "#c4b4eb",
-    stripe: "#b7a4e6",
-    accent: "#7386b9",
+    paper: "#f6f0e1",
+    wash: "#e4d7b9",
+    card: "#fff9ec",
+    ink: "#303e36",
+    muted: "#6c6c56",
+    rule: "#c5b68e",
+    stripe: "#d1c3a0",
+    accent: "#9b4f45",
   },
   dark: {
-    paper: "#191331",
-    wash: "#342451",
-    card: "#20183b",
-    ink: "#f4edff",
-    muted: "#c1b0dc",
-    rule: "#6b518d",
-    stripe: "#8358ae",
-    accent: "#b6a8da",
+    paper: "#182d29",
+    wash: "#35483c",
+    card: "#20352f",
+    ink: "#f3e8cf",
+    muted: "#c7bda2",
+    rule: "#74785e",
+    stripe: "#58634d",
+    accent: "#c39389",
   },
 };
 const gitPath =
@@ -44,14 +44,14 @@ ${content}
 
 function sceneEffects(height) {
   return `<defs>
-  <linearGradient id="prism" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#83efff"/><stop offset=".46" stop-color="#b699ff"/><stop offset="1" stop-color="#ffb4dd"/></linearGradient>
-  <linearGradient id="glass" x2=".8" y2="1"><stop stop-color="#e1f8ff" stop-opacity=".28"/><stop offset=".5" stop-color="#99b8ff" stop-opacity=".08"/><stop offset="1" stop-color="#c296ff" stop-opacity=".24"/></linearGradient>
-  <linearGradient id="reflection"><stop stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#d9f8ff" stop-opacity=".35"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+  <linearGradient id="prism" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#83efff"/><stop offset=".42" stop-color="#b699ff"/><stop offset=".72" stop-color="#c4a56b"/><stop offset="1" stop-color="#ffb4dd"/></linearGradient>
+  <linearGradient id="glass" x2=".8" y2="1"><stop stop-color="#faf0d4" stop-opacity=".28"/><stop offset=".5" stop-color="#b2c3aa" stop-opacity=".08"/><stop offset="1" stop-color="#c4a56b" stop-opacity=".24"/></linearGradient>
+  <linearGradient id="reflection"><stop stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff4d8" stop-opacity=".35"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
   <radialGradient id="cyan-aura"><stop stop-color="#5bbcff" stop-opacity=".6"/><stop offset="1" stop-color="#70ccff" stop-opacity="0"/></radialGradient>
-  <radialGradient id="violet-aura"><stop stop-color="#b076fa" stop-opacity=".5"/><stop offset="1" stop-color="#9875ee" stop-opacity="0"/></radialGradient>
+  <radialGradient id="violet-aura"><stop stop-color="#c4a56b" stop-opacity=".32"/><stop offset="1" stop-color="#c4a56b" stop-opacity="0"/></radialGradient>
   <radialGradient id="rose-aura"><stop stop-color="#f5a7d8" stop-opacity=".6"/><stop offset="1" stop-color="#f5a7d8" stop-opacity="0"/></radialGradient>
   <filter id="bloom" x="-70%" y="-70%" width="240%" height="240%"><feGaussianBlur stdDeviation="3" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-  <filter id="depth-shadow" x="-35%" y="-35%" width="180%" height="200%"><feDropShadow dx="0" dy="13" stdDeviation="11" flood-color="#050a28" flood-opacity=".5"/></filter>
+  <filter id="depth-shadow" x="-35%" y="-35%" width="180%" height="200%"><feDropShadow dx="0" dy="13" stdDeviation="11" flood-color="#14251f" flood-opacity=".5"/></filter>
   <filter id="petal-blur"><feGaussianBlur stdDeviation="1.1"/></filter>
 </defs>
 <style>
@@ -160,7 +160,7 @@ function badge(label, width, color) {
     width,
     28,
     label,
-    `<defs><linearGradient id="badge-glass" x2="1" y2="1"><stop stop-color="${color}"/><stop offset="1" stop-color="#78619e"/></linearGradient></defs><rect x=".5" y="2.5" width="${width - 1}" height="25" rx="9" fill="#3b2457"/><rect x=".5" y=".5" width="${width - 1}" height="24" rx="8" fill="url(#badge-glass)" stroke="#b699ff" stroke-width="1"/>
+    `<defs><linearGradient id="badge-glass" x2="1" y2="1"><stop stop-color="${color}"/><stop offset="1" stop-color="#6f6b48"/></linearGradient></defs><rect x=".5" y="2.5" width="${width - 1}" height="25" rx="9" fill="#2c3e33"/><rect x=".5" y=".5" width="${width - 1}" height="24" rx="8" fill="url(#badge-glass)" stroke="#c4a56b" stroke-width="1"/>
 <text x="${width / 2}" y="18.5" fill="#fffdf5" font-size="12" font-weight="600" text-anchor="middle">${escape(label)}</text>`,
   );
 }
@@ -184,7 +184,7 @@ ${ornamentPanel(width, 116, colors, "year")}
 <text x="${width - 24}" y="34" text-anchor="end" fill="${colors.accent}" font-size="18" font-weight="600">${(fraction * 100).toFixed(2)}%</text>
 <rect x="24" y="51" width="${trackWidth}" height="6" rx="3" fill="${colors.wash}"/>
 <rect x="24" y="51" width="${(trackWidth * fraction).toFixed(2)}" height="6" rx="3" fill="url(#prism)"/>
-<circle class="scene-spark" cx="${(24 + trackWidth * fraction).toFixed(2)}" cy="54" r="6" fill="#bfafff" filter="url(#bloom)"/>
+<circle class="scene-spark" cx="${(24 + trackWidth * fraction).toFixed(2)}" cy="54" r="6" fill="#c4a56b" filter="url(#bloom)"/>
 <circle cx="${(24 + trackWidth * fraction).toFixed(2)}" cy="54" r="3" fill="#fff"/>
 <text x="24" y="83" fill="${colors.muted}" font-size="12">1 月</text>
 <text x="${width / 2}" y="83" text-anchor="middle" fill="${colors.muted}" font-size="12">6 月</text>
@@ -205,9 +205,9 @@ function profileHeader(avatar, ice) {
   <clipPath id="avatar-frame"><circle cx="158" cy="168" r="65"/></clipPath>
   <linearGradient id="ice-fade"><stop stop-color="black"/><stop offset=".42" stop-color="white"/></linearGradient>
   <mask id="ice-mask"><rect x="240" width="600" height="340" fill="url(#ice-fade)"/></mask>
-  <linearGradient id="header-night" x2="1" y2="1"><stop stop-color="#0c1436"/><stop offset=".5" stop-color="#28275c"/><stop offset="1" stop-color="#224d78"/></linearGradient>
-  <linearGradient id="floor-fade" x2="0" y2="1"><stop stop-color="#9d97ff" stop-opacity="0"/><stop offset="1" stop-color="#a8bdff" stop-opacity=".3"/></linearGradient>
-  <pattern id="header-grid" width="34" height="34" patternUnits="userSpaceOnUse"><path d="M34 0H0V34" fill="none" stroke="#bdcfff" stroke-opacity=".1"/></pattern>
+  <linearGradient id="header-night" x2="1" y2="1"><stop stop-color="#172f2e"/><stop offset=".5" stop-color="#34463c"/><stop offset="1" stop-color="#5a6451"/></linearGradient>
+  <linearGradient id="floor-fade" x2="0" y2="1"><stop stop-color="#c4a56b" stop-opacity="0"/><stop offset="1" stop-color="#d2c6a5" stop-opacity=".3"/></linearGradient>
+  <pattern id="header-grid" width="34" height="34" patternUnits="userSpaceOnUse"><path d="M34 0H0V34" fill="none" stroke="#d9d0b4" stroke-opacity=".1"/></pattern>
 </defs>
 <g clip-path="url(#header-frame)">
   <rect width="840" height="340" fill="url(#header-night)"/>
@@ -216,7 +216,7 @@ function profileHeader(avatar, ice) {
   <image x="240" width="600" height="340" preserveAspectRatio="xMaxYMid slice" href="${ice}" opacity=".9" mask="url(#ice-mask)"/>
   <rect width="420" height="340" fill="url(#header-grid)"/>
   <path d="M-140 340L176 225H418L733 340Z" fill="url(#floor-fade)"/>
-  <g fill="none" stroke="#c6ddff" stroke-opacity=".18">
+  <g fill="none" stroke="#ded4b3" stroke-opacity=".18">
     <path d="M-50 340L204 232M120 340L228 232M300 340L254 232M480 340L280 232M650 340L306 232M0 281H480M0 310H565"/>
   </g>
   ${fallingPetals(width, height, 24)}
@@ -225,27 +225,27 @@ function profileHeader(avatar, ice) {
     <path d="M-60 302Q178 45 408 217T910 125" stroke-width="1" stroke-opacity=".45"/>
     <path class="scene-ring" d="M-60 314Q178 57 408 229T910 137" stroke-width="1.5" stroke-opacity=".5"/>
   </g>
-  <g fill="#d9eeff">
+  <g fill="#f5e5bd">
     ${Array.from({ length: 20 }, (_, index) => `<circle class="scene-spark" cx="${25 + (index * 113) % 780}" cy="${20 + (index * 67) % 290}" r="${index % 3 === 0 ? 1.7 : 0.8}" style="--delay:-${index * 0.7}s"/>`).join("")}
   </g>
-  <ellipse cx="165" cy="283" rx="118" ry="15" fill="#030c29" opacity=".45"/>
+  <ellipse cx="165" cy="283" rx="118" ry="15" fill="#101e19" opacity=".45"/>
   <ellipse cx="165" cy="280" rx="102" ry="11" fill="none" stroke="url(#prism)" opacity=".5" filter="url(#bloom)"/>
   <g class="scene-float-slow" opacity=".6">
-    <path d="M68 100L222 61L277 226L123 266Z" fill="url(#glass)" stroke="#aebcff" stroke-opacity=".5"/>
-    <path d="M30 143L146 92L249 224L133 275Z" fill="url(#glass)" stroke="#9feaff" stroke-opacity=".3"/>
+    <path d="M68 100L222 61L277 226L123 266Z" fill="url(#glass)" stroke="#c4a56b" stroke-opacity=".5"/>
+    <path d="M30 143L146 92L249 224L133 275Z" fill="url(#glass)" stroke="#a7c1b0" stroke-opacity=".3"/>
   </g>
   <g class="scene-float">
     <g transform="rotate(-8 158 170)" filter="url(#depth-shadow)">
-      <rect x="69" y="89" width="181" height="185" rx="26" fill="#1c285b" stroke="#7275d0"/>
+      <rect x="69" y="89" width="181" height="185" rx="26" fill="#293c31" stroke="#aa9768"/>
       <rect x="64" y="77" width="181" height="185" rx="26" fill="url(#glass)" stroke="url(#prism)" stroke-width="1.5"/>
-      <path d="M82 82H223Q240 82 240 99" fill="none" stroke="#effaff" stroke-opacity=".7"/>
+      <path d="M82 82H223Q240 82 240 99" fill="none" stroke="#fff4d8" stroke-opacity=".7"/>
     </g>
-    <circle cx="158" cy="168" r="74" fill="#131d46" fill-opacity=".7" stroke="url(#prism)" stroke-width="2" filter="url(#bloom)"/>
+    <circle cx="158" cy="168" r="74" fill="#20372f" fill-opacity=".7" stroke="url(#prism)" stroke-width="2" filter="url(#bloom)"/>
     <image x="93" y="103" width="130" height="130" href="${avatar}" clip-path="url(#avatar-frame)"/>
     <circle class="scene-ring" cx="158" cy="168" r="81" fill="none" stroke="url(#prism)" stroke-width="1.4"/>
     <ellipse class="scene-ring" cx="158" cy="175" rx="125" ry="40" transform="rotate(-24 158 175)" fill="none" stroke="url(#prism)" opacity=".85"/>
-    <path d="M48 218Q157 278 281 167" fill="none" stroke="#adceff" stroke-width="2" stroke-opacity=".7" filter="url(#bloom)"/>
-    <circle cx="272" cy="175" r="4" fill="#f7c1f0" filter="url(#bloom)"/>
+    <path d="M48 218Q157 278 281 167" fill="none" stroke="#d2c6a5" stroke-width="2" stroke-opacity=".7" filter="url(#bloom)"/>
+    <circle cx="272" cy="175" r="4" fill="#e2b9ac" filter="url(#bloom)"/>
   </g>
   <g fill="none" stroke="url(#prism)" filter="url(#bloom)">
     <path d="M-30 308Q165 226 352 283T902 246" stroke-width="1.3" opacity=".7"/>
@@ -473,6 +473,36 @@ ${ornamentPanel(width, height, colors, "heading")}
 ${blossom(width - 36, 37, .42)}`);
 }
 
+function contributionCard(source, colors, compact, settings) {
+  const calendar = source.match(/<svg\b[^>]*\bviewBox="([^"]+)"[^>]*>([\s\S]*)<\/svg>\s*$/);
+  if (!calendar) throw new Error("贡献日历 SVG 格式无效。");
+  const [originX, , calendarWidth] = calendar[1].split(/\s+/).map(Number);
+  const rows = [...calendar[2].matchAll(/<rect\b[^>]*\bclass="c(?: [^"]*)?"[^>]*\by="([^"]+)"/g)]
+    .map((match) => Number(match[1]));
+  if (!rows.length || !(calendarWidth > 0)) throw new Error("贡献日历缺少格子或尺寸。");
+  const snakeRows = [...calendar[2].matchAll(/translate\(-?[\d.]+px,\s*(-?[\d.]+)px\)/g)]
+    .map((match) => Number(match[1]));
+  // Include every animated snake position, with room for its largest segment.
+  const top = Math.min(0, ...snakeRows) - 4;
+  const bottom = Math.max(Math.max(...rows) + 12, ...snakeRows.map((y) => y + 16)) + 4;
+  const calendarHeight = bottom - top;
+  const width = compact ? 420 : 840;
+  const lines = wrapText(settings.sectionTitles.contributions, width - 100, 22);
+  const calendarY = 35 + Math.max(0, lines.length - 1) * 22 * 1.65;
+  const displayHeight = (width - 48) * calendarHeight / calendarWidth;
+  const height = Math.ceil(calendarY + displayHeight + 13);
+  // Remove the animation's separate accumulation strip from the displayed card.
+  const content = calendar[2].replace(/<rect\b[^>]*\bclass="u(?: [^"]*)?"[^>]*\/>/g, "");
+  return svg(width, height, `${settings.sectionTitles.contributions} · 真实 GitHub 贡献日历`, `
+${sceneEffects(height)}
+${ornamentPanel(width, height, colors, "contributions")}
+<path d="M26 15L37 26 26 37 15 26Z" fill="url(#glass)" stroke="url(#prism)" stroke-width="1.5"/>
+<path class="scene-spark" d="M21 26h10m-5-5v10" stroke="${colors.accent}" stroke-width="1.5"/>
+<g font-weight="750">${textLines(lines, 48, 33, 22, "url(#contributions-ink)")}</g>
+<svg x="24" y="${calendarY}" width="${width - 48}" height="${displayHeight}" viewBox="${originX} ${top} ${calendarWidth} ${calendarHeight}">${content}</svg>
+<style>:root{--cb:${colors.rule}60;--cs:${settings.petalColor};--ce:${colors.card};--c0:${colors.card};--c1:${colors.rule};--c2:${settings.secondary};--c3:${settings.accent};--c4:${settings.petalColor}}@media(prefers-reduced-motion:reduce){.c,.s{animation:none!important}}</style>`);
+}
+
 function repositoryCard(repo, colors, compact, image, rotateCard) {
   const width = compact ? 420 : 840;
   const size = compact ? 18 : 15;
@@ -545,7 +575,7 @@ export function renderProfileImages(data, resources) {
   const card = settings.images.card || resources.card;
   const rotateCard = !settings.images.card;
   const images = {
-    "badge-website.svg": badge("个人网站 ↗", 104, "#50688e"),
+    "badge-website.svg": badge("个人网站 ↗", 104, "#476356"),
     "profile-header.svg": profileHeader(avatar, banner),
   };
   const featured = data.projects.find((repo) => repo.name === data.profile.featured?.repository) ?? data.projects[0];
@@ -563,7 +593,8 @@ export function renderProfileImages(data, resources) {
       const suffix = `${compact ? "-compact" : ""}${dark}`;
       images[`introduction${suffix}.svg`] = introduction(data.profile, colors, compact, settings);
       images[`section-projects${suffix}.svg`] = sectionHeading(settings.sectionTitles.projects, colors, compact);
-      images[`section-contributions${suffix}.svg`] = sectionHeading(settings.sectionTitles.contributions, colors, compact);
+      if (resources.contributions?.[theme])
+        images[`contributions${suffix}.svg`] = contributionCard(resources.contributions[theme], colors, compact, settings);
       images[`year-progress${suffix}.svg`] = yearProgress(data.generatedAt, colors, compact);
       if (data.projects.length)
         images[`project-showcase${suffix}.svg`] = projectShowcase(data, colors, compact, card, rotateCard);
@@ -596,8 +627,7 @@ export function profileBlocks(data) {
       if (repo !== featured) blocks.push({ file: `repository-${index}`, responsive: true, url: repo.url, alt: [repo.name, repo.description, repo.language, repo.release?.tag, repo.pushedAt?.slice(0, 10)].filter(Boolean).join(" · ") });
   }
   if (settings.showContributions) blocks.push(
-    { file: "section-contributions", responsive: true, alt: settings.sectionTitles.contributions },
-    { file: "contributions", dark: true, alt: "真实 GitHub 贡献轨迹与贪吃蛇动画" },
+    { file: "contributions", responsive: true, alt: `${settings.sectionTitles.contributions} · 真实 GitHub 贡献轨迹与贪吃蛇动画` },
   );
   if (settings.showProgress) blocks.push({ file: "year-progress", responsive: true, alt: "本年度进度" });
   return blocks;

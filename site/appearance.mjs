@@ -25,7 +25,7 @@ export const palettes = {
 export const defaults = {
   schemaVersion: 1,
   preset: "paper",
-  accent: "#a34534",
+  accent: "#9b4f45",
   background: { image: "", position: "center", opacity: 0.28, blur: 0 },
   decorations: { petals: true, lines: true, texture: true, plum: true },
 };

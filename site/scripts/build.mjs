@@ -39,7 +39,18 @@ const escape = (value) =>
     .replaceAll('"', "&quot;");
 const assets = new Map(
   await Promise.all(
-    ["avatar.jpg", "profile-ice.jpg", "profile-petals.jpg", "workbench-compact.svg", "contributions.svg", "contributions-dark.svg"].map(async (file) => {
+    [
+      "avatar.jpg",
+      "profile-ice.jpg",
+      "profile-petals.jpg",
+      "workbench-compact.svg",
+      "contributions.svg",
+      "contributions-dark.svg",
+      "contributions-compact.svg",
+      "contributions-compact-dark.svg",
+      "contribution-calendar.svg",
+      "contribution-calendar-dark.svg",
+    ].map(async (file) => {
       const content = await readFile(path.join(root, "assets", file));
       return [
         file,

@@ -2,14 +2,14 @@
 <title>TypeScript · JavaScript · Git · VS Code</title>
 <style>text{font-family:"Segoe UI","Microsoft YaHei",sans-serif}</style>
 <defs>
-  <linearGradient id="prism" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#5ee9ff"/><stop offset=".46" stop-color="#b77bff"/><stop offset="1" stop-color="#ff7fc8"/></linearGradient>
-  <linearGradient id="glass" x2=".8" y2="1"><stop stop-color="#e1f8ff" stop-opacity=".28"/><stop offset=".5" stop-color="#99b8ff" stop-opacity=".08"/><stop offset="1" stop-color="#c296ff" stop-opacity=".24"/></linearGradient>
-  <linearGradient id="reflection"><stop stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#d9f8ff" stop-opacity=".35"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
-  <radialGradient id="cyan-aura"><stop stop-color="#5ee9ff" stop-opacity=".6"/><stop offset="1" stop-color="#5ee9ff" stop-opacity="0"/></radialGradient>
-  <radialGradient id="violet-aura"><stop stop-color="#b77bff" stop-opacity=".5"/><stop offset="1" stop-color="#b77bff" stop-opacity="0"/></radialGradient>
-  <radialGradient id="rose-aura"><stop stop-color="#ff7fc8" stop-opacity=".6"/><stop offset="1" stop-color="#ff7fc8" stop-opacity="0"/></radialGradient>
+  <linearGradient id="prism" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#88a595"/><stop offset=".42" stop-color="#9b4f45"/><stop offset=".72" stop-color="#c4a56b"/><stop offset="1" stop-color="#c99391"/></linearGradient>
+  <linearGradient id="glass" x2=".8" y2="1"><stop stop-color="#faf0d4" stop-opacity=".28"/><stop offset=".5" stop-color="#b2c3aa" stop-opacity=".08"/><stop offset="1" stop-color="#c4a56b" stop-opacity=".24"/></linearGradient>
+  <linearGradient id="reflection"><stop stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff4d8" stop-opacity=".35"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+  <radialGradient id="cyan-aura"><stop stop-color="#88a595" stop-opacity=".6"/><stop offset="1" stop-color="#88a595" stop-opacity="0"/></radialGradient>
+  <radialGradient id="violet-aura"><stop stop-color="#c4a56b" stop-opacity=".32"/><stop offset="1" stop-color="#c4a56b" stop-opacity="0"/></radialGradient>
+  <radialGradient id="rose-aura"><stop stop-color="#c99391" stop-opacity=".6"/><stop offset="1" stop-color="#c99391" stop-opacity="0"/></radialGradient>
   <filter id="bloom" x="-70%" y="-70%" width="240%" height="240%"><feGaussianBlur stdDeviation="3" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-  <filter id="depth-shadow" x="-35%" y="-35%" width="180%" height="200%"><feDropShadow dx="0" dy="13" stdDeviation="11" flood-color="#050a28" flood-opacity=".5"/></filter>
+  <filter id="depth-shadow" x="-35%" y="-35%" width="180%" height="200%"><feDropShadow dx="0" dy="13" stdDeviation="11" flood-color="#14251f" flood-opacity=".5"/></filter>
   <filter id="petal-blur"><feGaussianBlur stdDeviation="1.1"/></filter>
 </defs>
 <style>
@@ -34,40 +34,40 @@
   @keyframes scene-comet{0%,18%{transform:translate(-380px,-80px);opacity:0}30%{opacity:.8}70%,100%{transform:translate(700px,120px);opacity:0}}
   @keyframes scene-butterfly{0%,100%{transform:scaleX(1) rotate(-10deg)}50%{transform:scaleX(.35) rotate(18deg)}}
   @media(prefers-reduced-motion:reduce){.scene-float,.scene-float-slow,.scene-ring,.scene-scan,.scene-spark,.scene-petal,.scene-flutter,.scene-aurora,.scene-comet,.scene-border,.scene-butterfly{animation:none!important}.scene-scan,.scene-comet{opacity:0}.scene-petal{opacity:.5}}
-</style><defs><linearGradient id="stack-ink" x2="1" y2="1"><stop stop-color="#f4edff"/><stop offset="1" stop-color="#d4b0ff"/></linearGradient></defs><g transform="translate(7 3)">
-<rect x="1" y="8" width="89" height="88" rx="16" fill="#342451" stroke="#6b518d"/>
-<rect x=".5" y=".5" width="89" height="88" rx="16" fill="#191331" stroke="url(#prism)" stroke-width="1.4"/>
+</style><defs><linearGradient id="stack-ink" x2="1" y2="1"><stop stop-color="#f3e8cf"/><stop offset="1" stop-color="#c3958f"/></linearGradient></defs><g transform="translate(7 3)">
+<rect x="1" y="8" width="89" height="88" rx="16" fill="#35483c" stroke="#74785e"/>
+<rect x=".5" y=".5" width="89" height="88" rx="16" fill="#182d29" stroke="url(#prism)" stroke-width="1.4"/>
 <ellipse class="scene-lush" cx="50" cy="37" rx="42" ry="36" fill="url(#violet-aura)" opacity=".4"/>
-<path class="scene-spark scene-lush" d="M70 15h8m-4-4v8" stroke="#d4b0ff" stroke-width="1" style="--delay:-0s"/>
+<path class="scene-spark scene-lush" d="M70 15h8m-4-4v8" stroke="#c3958f" stroke-width="1" style="--delay:-0s"/>
 <path d="M16 1H74" stroke="url(#prism)" stroke-width="2"/><text x="45" y="38" fill="url(#stack-ink)" font-size="24" font-weight="750" text-anchor="middle">TS</text>
-<path d="M31 51H59" stroke="#d4b0ff" stroke-width="2" stroke-linecap="round" opacity=".5"/>
-<text x="45" y="74" font-size="11" fill="#c1b0dc" text-anchor="middle">TypeScript</text>
+<path d="M31 51H59" stroke="#c3958f" stroke-width="2" stroke-linecap="round" opacity=".5"/>
+<text x="45" y="74" font-size="11" fill="#c7bda2" text-anchor="middle">TypeScript</text>
 </g>
 <g transform="translate(111 3)">
-<rect x="1" y="8" width="89" height="88" rx="16" fill="#342451" stroke="#6b518d"/>
-<rect x=".5" y=".5" width="89" height="88" rx="16" fill="#191331" stroke="url(#prism)" stroke-width="1.4"/>
+<rect x="1" y="8" width="89" height="88" rx="16" fill="#35483c" stroke="#74785e"/>
+<rect x=".5" y=".5" width="89" height="88" rx="16" fill="#182d29" stroke="url(#prism)" stroke-width="1.4"/>
 <ellipse class="scene-lush" cx="50" cy="37" rx="42" ry="36" fill="url(#violet-aura)" opacity=".4"/>
-<path class="scene-spark scene-lush" d="M70 15h8m-4-4v8" stroke="#d4b0ff" stroke-width="1" style="--delay:-1s"/>
+<path class="scene-spark scene-lush" d="M70 15h8m-4-4v8" stroke="#c3958f" stroke-width="1" style="--delay:-1s"/>
 <path d="M16 1H74" stroke="url(#prism)" stroke-width="2"/><text x="45" y="38" fill="url(#stack-ink)" font-size="24" font-weight="750" text-anchor="middle">JS</text>
-<path d="M31 51H59" stroke="#d4b0ff" stroke-width="2" stroke-linecap="round" opacity=".5"/>
-<text x="45" y="74" font-size="11" fill="#c1b0dc" text-anchor="middle">JavaScript</text>
+<path d="M31 51H59" stroke="#c3958f" stroke-width="2" stroke-linecap="round" opacity=".5"/>
+<text x="45" y="74" font-size="11" fill="#c7bda2" text-anchor="middle">JavaScript</text>
 </g>
 <g transform="translate(215 3)">
-<rect x="1" y="8" width="89" height="88" rx="16" fill="#342451" stroke="#6b518d"/>
-<rect x=".5" y=".5" width="89" height="88" rx="16" fill="#191331" stroke="url(#prism)" stroke-width="1.4"/>
+<rect x="1" y="8" width="89" height="88" rx="16" fill="#35483c" stroke="#74785e"/>
+<rect x=".5" y=".5" width="89" height="88" rx="16" fill="#182d29" stroke="url(#prism)" stroke-width="1.4"/>
 <ellipse class="scene-lush" cx="50" cy="37" rx="42" ry="36" fill="url(#violet-aura)" opacity=".4"/>
-<path class="scene-spark scene-lush" d="M70 15h8m-4-4v8" stroke="#d4b0ff" stroke-width="1" style="--delay:-2s"/>
-<path d="M16 1H74" stroke="url(#prism)" stroke-width="2"/><path transform="translate(30 13) scale(1.25)" d="M13.09 23.549a1.54 1.54 0 0 1-2.18 0L.451 13.089a1.54 1.54 0 0 1 0-2.179l7.191-7.19 2.733 2.733a1.85 1.85 0 0 0 .964 2.326v6.66a1.849 1.849 0 1 0 1.54 0V8.957l2.508 2.508a1.85 1.85 0 1 0 1.09-1.09l-2.634-2.634a1.85 1.85 0 0 0-2.378-2.377L8.73 2.63 10.91.451a1.54 1.54 0 0 1 2.179 0l10.459 10.46a1.54 1.54 0 0 1 0 2.179z" fill="#d4b0ff"/>
-<path d="M31 51H59" stroke="#d4b0ff" stroke-width="2" stroke-linecap="round" opacity=".5"/>
-<text x="45" y="74" font-size="11" fill="#c1b0dc" text-anchor="middle">Git</text>
+<path class="scene-spark scene-lush" d="M70 15h8m-4-4v8" stroke="#c3958f" stroke-width="1" style="--delay:-2s"/>
+<path d="M16 1H74" stroke="url(#prism)" stroke-width="2"/><path transform="translate(30 13) scale(1.25)" d="M13.09 23.549a1.54 1.54 0 0 1-2.18 0L.451 13.089a1.54 1.54 0 0 1 0-2.179l7.191-7.19 2.733 2.733a1.85 1.85 0 0 0 .964 2.326v6.66a1.849 1.849 0 1 0 1.54 0V8.957l2.508 2.508a1.85 1.85 0 1 0 1.09-1.09l-2.634-2.634a1.85 1.85 0 0 0-2.378-2.377L8.73 2.63 10.91.451a1.54 1.54 0 0 1 2.179 0l10.459 10.46a1.54 1.54 0 0 1 0 2.179z" fill="#c3958f"/>
+<path d="M31 51H59" stroke="#c3958f" stroke-width="2" stroke-linecap="round" opacity=".5"/>
+<text x="45" y="74" font-size="11" fill="#c7bda2" text-anchor="middle">Git</text>
 </g>
 <g transform="translate(319 3)">
-<rect x="1" y="8" width="89" height="88" rx="16" fill="#342451" stroke="#6b518d"/>
-<rect x=".5" y=".5" width="89" height="88" rx="16" fill="#191331" stroke="url(#prism)" stroke-width="1.4"/>
+<rect x="1" y="8" width="89" height="88" rx="16" fill="#35483c" stroke="#74785e"/>
+<rect x=".5" y=".5" width="89" height="88" rx="16" fill="#182d29" stroke="url(#prism)" stroke-width="1.4"/>
 <ellipse class="scene-lush" cx="50" cy="37" rx="42" ry="36" fill="url(#violet-aura)" opacity=".4"/>
-<path class="scene-spark scene-lush" d="M70 15h8m-4-4v8" stroke="#d4b0ff" stroke-width="1" style="--delay:-3s"/>
+<path class="scene-spark scene-lush" d="M70 15h8m-4-4v8" stroke="#c3958f" stroke-width="1" style="--delay:-3s"/>
 <path d="M16 1H74" stroke="url(#prism)" stroke-width="2"/><text x="45" y="38" fill="url(#stack-ink)" font-size="21" font-weight="750" text-anchor="middle">&lt;/&gt;</text>
-<path d="M31 51H59" stroke="#d4b0ff" stroke-width="2" stroke-linecap="round" opacity=".5"/>
-<text x="45" y="74" font-size="11" fill="#c1b0dc" text-anchor="middle">VS Code</text>
+<path d="M31 51H59" stroke="#c3958f" stroke-width="2" stroke-linecap="round" opacity=".5"/>
+<text x="45" y="74" font-size="11" fill="#c7bda2" text-anchor="middle">VS Code</text>
 </g>
 <style>text{font-family:"Segoe UI","Microsoft YaHei",sans-serif}</style></svg>

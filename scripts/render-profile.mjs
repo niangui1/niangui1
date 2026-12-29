@@ -8,10 +8,15 @@ export async function renderProfile(data, root) {
       (await readFile(path.join(root, "assets", file))).toString("base64"),
     ),
   );
+  const contributions = Object.fromEntries(await Promise.all(
+    Object.entries({ light: "contribution-calendar.svg", dark: "contribution-calendar-dark.svg" })
+      .map(async ([theme, file]) => [theme, await readFile(path.join(root, "assets", file), "utf8")]),
+  ));
   const images = renderProfileImages(data, {
     avatar: "data:image/jpeg;base64," + avatar,
     banner: "data:image/jpeg;base64," + ice,
     card: "data:image/jpeg;base64," + petals,
+    contributions,
   });
   const assets = path.join(root, "assets");
   await mkdir(assets, { recursive: true });
@@ -21,7 +26,7 @@ export async function renderProfile(data, root) {
     ),
   );
   for (const file of await readdir(assets)) {
-    if (/^(badge-editor|badge-project-\d+|repository-\d+(?:-compact)?(?:-dark)?|project-showcase(?:-compact)?(?:-dark)?)\.svg$/.test(file) && !Object.hasOwn(images, file))
+    if (/^(badge-editor|badge-project-\d+|section-contributions(?:-compact)?(?:-dark)?|repository-\d+(?:-compact)?(?:-dark)?|project-showcase(?:-compact)?(?:-dark)?)\.svg$/.test(file) && !Object.hasOwn(images, file))
       await rm(path.join(assets, file));
   }
   return Object.keys(images);

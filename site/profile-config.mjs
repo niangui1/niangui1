@@ -1,7 +1,7 @@
 export const readmeDefaults = {
-  accent: "#b77bff",
-  secondary: "#5ee9ff",
-  petalColor: "#ff7fc8",
+  accent: "#9b4f45",
+  secondary: "#88a595",
+  petalColor: "#c99391",
   font: "modern",
   bioSize: 16,
   alignment: "center",

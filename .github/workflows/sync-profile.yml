@@ -43,8 +43,8 @@ jobs:
         with:
           github_user_name: ${{ github.repository_owner }}
           outputs: |
-            assets/contributions.svg?color_snake=#9d81b4&color_dots=#eef2f9,#dae4f2,#b2c9e6,#7d9ecc,#5e74a2
-            assets/contributions-dark.svg?color_snake=#d3a7ca&color_dots=#222a40,#344565,#56769e,#90add1,#c5d9f1
+            assets/contribution-calendar.svg?color_snake=#9d81b4&color_dots=#eef2f9,#dae4f2,#b2c9e6,#7d9ecc,#5e74a2
+            assets/contribution-calendar-dark.svg?color_snake=#d3a7ca&color_dots=#222a40,#344565,#56769e,#90add1,#c5d9f1
       - name: Read public projects and regenerate profile
         run: npm run sync
         env:

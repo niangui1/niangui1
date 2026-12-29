@@ -411,6 +411,14 @@ async function initialize() {
   published = await response.json();
   draft = normalizeProfile(published.profile);
   resources = Object.fromEntries(await Promise.all(Object.entries(imageFiles).map(async ([key, file]) => [key, await loadResource(file)])));
+  resources.contributions = Object.fromEntries(await Promise.all(
+    Object.entries({ light: "contribution-calendar.svg", dark: "contribution-calendar-dark.svg" })
+      .map(async ([theme, file]) => {
+        const response = await fetch(`./assets/${file}?v=${version}`);
+        if (!response.ok) throw new Error("贡献日历暂时无法加载，请刷新后重试。");
+        return [theme, await response.text()];
+      }),
+  ));
   const hash = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(JSON.stringify(published.profile)));
   draftKey = Array.from(new Uint8Array(hash), (value) => value.toString(16).padStart(2, "0")).join("");
   let restored = false;
