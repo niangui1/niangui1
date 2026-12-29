@@ -1,0 +1,35 @@
+{
+  "login": "niangui1",
+  "name": "念归",
+  "website": "https://niangui1.github.io/",
+  "heroLines": ["做些自己", "用得上的", "小工具。"],
+  "heroDescription": [
+    "从日常里的小需求出发，",
+    "把想法写成可以随手打开的工具。"
+  ],
+  "about": [
+    "我是念归，用 Flutter 和 Dart 写 Android 应用，用 Git 管理代码。",
+    "这里放着我做的小工具，也记录着把日常想法慢慢写成代码的过程。希望你也能找到用得上的东西。"
+  ],
+  "technologies": ["Flutter", "Dart", "Android", "Git"],
+  "excludeRepositories": ["niangui1", "niangui1.github.io"],
+  "featured": {
+    "repository": "Try",
+    "subtitle": "考研政治刷题",
+    "description": "想在没网的时候也能随手刷几道题，我就把题库装进了手机。",
+    "features": [
+      { "title": "离线练习", "detail": "答题记录与进度保存在本机" },
+      { "title": "随机 50 题", "detail": "优先练没做过的题" },
+      { "title": "错题重练", "detail": "答对后自动移出错题本" }
+    ],
+    "bankPath": "assets/bank",
+    "subjectLabels": {
+      "marx": "马原",
+      "mao": "毛中特",
+      "xi": "习思想",
+      "history": "史纲",
+      "morality": "思法",
+      "current": "时政"
+    }
+  }
+}

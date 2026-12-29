@@ -1,14 +1,17 @@
+<!-- 自动生成。个人文案请修改 profile.json。 -->
 # 做些自己用得上的小工具。
 
-我用 Flutter 和 Dart 写 Android 应用，用 Git 管理代码。
+我是念归，用 Flutter 和 Dart 写 Android 应用，用 Git 管理代码。
+
+这里放着我做的小工具，也记录着把日常想法慢慢写成代码的过程。希望你也能找到用得上的东西。
 
 ## [Try · 考研政治刷题](https://github.com/niangui1/Try)
 
-想在没网的时候也能随手刷几道题，我就把题库装进了手机。Try 可以离线练习，答题记录和错题本都保存在本机。
+想在没网的时候也能随手刷几道题，我就把题库装进了手机。
 
-- **随机练习**每次抽 50 题，优先挑没做过的题。新题不够时，再从练过的题里补齐。
-- **错题本**会自动收录答错的题。在错题本里重练并答对，这道题就会移出。
-- **按章练习**可以从下面 6 个科目里挑一章，作答后查看答案和解析。
+- **离线练习** 答题记录与进度保存在本机
+- **随机 50 题** 优先练没做过的题
+- **错题重练** 答对后自动移出错题本
 
 [下载 Android 版 APK](https://github.com/niangui1/Try/releases/latest) · [查看源码](https://github.com/niangui1/Try/tree/main/lib)
 
@@ -22,3 +25,17 @@
 | [中国近现代史纲要](https://github.com/niangui1/Try/blob/main/assets/bank/history.json) | 10 | 95 |
 | [思想道德与法治](https://github.com/niangui1/Try/blob/main/assets/bank/morality.json) | 6 | 76 |
 | [形势与政策及当代世界经济与政治](https://github.com/niangui1/Try/blob/main/assets/bank/current.json) | 3 | 49 |
+
+## 最近更新的项目
+
+### <a href="https://github.com/niangui1/git-workspace-studio">git-workspace-studio</a>
+
+独立 VS Code / Cursor 扩展：可视化 Git 与团队提交、Gerrit patch set 差异、历史开发和工作现场恢复。
+
+JavaScript · 更新于 2026-12-29 · <a href="https://github.com/niangui1/git-workspace-studio/releases/tag/v0.3.0">v0.3.0</a>
+
+### <a href="https://github.com/niangui1/Try">Try</a>
+
+对于一些题目的尝试
+
+Dart · 更新于 2026-07-09 · <a href="https://github.com/niangui1/Try/releases/tag/v1.1.0">v1.1.0</a>

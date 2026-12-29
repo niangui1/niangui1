@@ -1,0 +1,53 @@
+name: Sync public profile
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - profile.json
+      - scripts/**
+      - package.json
+      - package-lock.json
+      - assets/avatar.jpg
+      - assets/fonts/**
+      - .github/workflows/sync-profile.yml
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: profile-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-node@v7.2.0
+        with:
+          node-version: "24"
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - name: Install Chinese fonts
+        run: sudo apt-get update && sudo apt-get install -y fonts-noto-cjk
+      - name: Read public projects and regenerate profile
+        run: npm run sync
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+      - name: Publish changed content
+        run: |
+          git add README.md about.md data/github.json assets/
+          if git diff --cached --quiet; then
+            echo "Public profile is already current."
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Update public profile content'
+          git push origin HEAD:main

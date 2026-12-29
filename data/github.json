@@ -1,0 +1,143 @@
+{
+  "schemaVersion": 1,
+  "rendererVersion": "d317923ca9a625ca29db2095e5453a3c4083e6c98960a05587987b6554dcdbf6",
+  "profile": {
+    "login": "niangui1",
+    "name": "念归",
+    "website": "https://niangui1.github.io/",
+    "heroLines": [
+      "做些自己",
+      "用得上的",
+      "小工具。"
+    ],
+    "heroDescription": [
+      "从日常里的小需求出发，",
+      "把想法写成可以随手打开的工具。"
+    ],
+    "about": [
+      "我是念归，用 Flutter 和 Dart 写 Android 应用，用 Git 管理代码。",
+      "这里放着我做的小工具，也记录着把日常想法慢慢写成代码的过程。希望你也能找到用得上的东西。"
+    ],
+    "technologies": [
+      "Flutter",
+      "Dart",
+      "Android",
+      "Git"
+    ],
+    "excludeRepositories": [
+      "niangui1",
+      "niangui1.github.io"
+    ],
+    "featured": {
+      "repository": "Try",
+      "subtitle": "考研政治刷题",
+      "description": "想在没网的时候也能随手刷几道题，我就把题库装进了手机。",
+      "features": [
+        {
+          "title": "离线练习",
+          "detail": "答题记录与进度保存在本机"
+        },
+        {
+          "title": "随机 50 题",
+          "detail": "优先练没做过的题"
+        },
+        {
+          "title": "错题重练",
+          "detail": "答对后自动移出错题本"
+        }
+      ],
+      "bankPath": "assets/bank",
+      "subjectLabels": {
+        "marx": "马原",
+        "mao": "毛中特",
+        "xi": "习思想",
+        "history": "史纲",
+        "morality": "思法",
+        "current": "时政"
+      }
+    }
+  },
+  "projects": [
+    {
+      "name": "git-workspace-studio",
+      "description": "独立 VS Code / Cursor 扩展：可视化 Git 与团队提交、Gerrit patch set 差异、历史开发和工作现场恢复。",
+      "url": "https://github.com/niangui1/git-workspace-studio",
+      "branch": "main",
+      "language": "JavaScript",
+      "stars": 0,
+      "pushedAt": "2026-12-29T03:33:24Z",
+      "release": {
+        "tag": "v0.3.0",
+        "url": "https://github.com/niangui1/git-workspace-studio/releases/tag/v0.3.0"
+      }
+    },
+    {
+      "name": "Try",
+      "description": "对于一些题目的尝试",
+      "url": "https://github.com/niangui1/Try",
+      "branch": "main",
+      "language": "Dart",
+      "stars": 0,
+      "pushedAt": "2026-07-09T13:43:12Z",
+      "release": {
+        "tag": "v1.1.0",
+        "url": "https://github.com/niangui1/Try/releases/tag/v1.1.0"
+      }
+    }
+  ],
+  "featured": {
+    "revision": "8289ce875c9ea60bfcd5ea685ccba293b67d781b",
+    "banks": [
+      {
+        "file": "marx.json",
+        "title": "马克思主义基本原理",
+        "label": "马原",
+        "chapters": 8,
+        "questions": 108,
+        "url": "https://github.com/niangui1/Try/blob/main/assets/bank/marx.json"
+      },
+      {
+        "file": "mao.json",
+        "title": "毛泽东思想和中国特色社会主义理论体系概论",
+        "label": "毛中特",
+        "chapters": 7,
+        "questions": 82,
+        "url": "https://github.com/niangui1/Try/blob/main/assets/bank/mao.json"
+      },
+      {
+        "file": "xi.json",
+        "title": "习近平新时代中国特色社会主义思想概论",
+        "label": "习思想",
+        "chapters": 12,
+        "questions": 110,
+        "url": "https://github.com/niangui1/Try/blob/main/assets/bank/xi.json"
+      },
+      {
+        "file": "history.json",
+        "title": "中国近现代史纲要",
+        "label": "史纲",
+        "chapters": 10,
+        "questions": 95,
+        "url": "https://github.com/niangui1/Try/blob/main/assets/bank/history.json"
+      },
+      {
+        "file": "morality.json",
+        "title": "思想道德与法治",
+        "label": "思法",
+        "chapters": 6,
+        "questions": 76,
+        "url": "https://github.com/niangui1/Try/blob/main/assets/bank/morality.json"
+      },
+      {
+        "file": "current.json",
+        "title": "形势与政策及当代世界经济与政治",
+        "label": "时政",
+        "chapters": 3,
+        "questions": 49,
+        "url": "https://github.com/niangui1/Try/blob/main/assets/bank/current.json"
+      }
+    ],
+    "totalQuestions": 520,
+    "totalChapters": 46
+  }
+}
