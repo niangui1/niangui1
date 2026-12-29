@@ -46,8 +46,8 @@ TypeScript · 更新于 2026-12-29
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/contributions-dark.svg?v=f10b7948c189">
-    <img src="./assets/contributions.svg?v=ee2083542329" width="100%" alt="真实 GitHub 贡献记录与贪吃蛇动画">
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/contributions-dark.svg?v=602211890a1a">
+    <img src="./assets/contributions.svg?v=0beafc0fb268" width="100%" alt="真实 GitHub 贡献记录与贪吃蛇动画">
   </picture>
 </p>
 
