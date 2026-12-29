@@ -38,19 +38,19 @@
 <text x="24" y="165" fill="#66718c" font-size="12">2026-12-29</text>
 <line x1="202" y1="51" x2="202" y2="184" stroke="#ced8e8"/>
 <text x="247" y="80" fill="#30364b" font-size="25" font-weight="600">编辑器里的 Git 工作台</text>
-<g transform="translate(250 132)">
-  <path d="M0 0 H476 M80.92 0 Q109.48 0 128.52 -25 H347.48 Q366.52 -25 395.08 0" fill="none" stroke="#66718c" stroke-width="2"/>
-  <path class="flow" d="M0 0 H476 M80.92 0 Q109.48 0 128.52 -25 H347.48 Q366.52 -25 395.08 0" fill="none" stroke="#7386b9" stroke-width="2.5"/>
+<g transform="translate(266 132)">
+  <path d="M0 0 H450 M76.5 0 Q103.5 0 121.50000000000001 -25 H328.5 Q346.5 -25 373.5 0" fill="none" stroke="#66718c" stroke-width="2"/>
+  <path class="flow" d="M0 0 H450 M76.5 0 Q103.5 0 121.50000000000001 -25 H328.5 Q346.5 -25 373.5 0" fill="none" stroke="#7386b9" stroke-width="2.5"/>
   <circle cx="0" r="5" fill="#fbfcff" stroke="#30364b" stroke-width="2"/>
 <text x="0" y="32" text-anchor="middle" fill="#30364b" font-size="14" font-weight="600">提交可视化</text>
-<text x="0" y="51" text-anchor="middle" fill="#66718c" font-size="10">梳理 Git 分支与团队提交</text>
-<circle cx="238" r="5" fill="#fbfcff" stroke="#30364b" stroke-width="2"/>
-<text x="238" y="32" text-anchor="middle" fill="#30364b" font-size="14" font-weight="600">差异对比</text>
-<text x="238" y="51" text-anchor="middle" fill="#66718c" font-size="10">查看 Gerrit patch s…</text>
-<circle cx="476" r="5" fill="#fbfcff" stroke="#30364b" stroke-width="2"/>
-<text x="476" y="32" text-anchor="middle" fill="#30364b" font-size="14" font-weight="600">工作现场</text>
-<text x="476" y="51" text-anchor="middle" fill="#66718c" font-size="10">管理历史开发与现场恢复</text>
-  <circle class="pulse" cx="238" cy="-25" r="5" fill="#7386b9"/>
+<text x="0" y="51" text-anchor="middle" fill="#66718c" font-size="10">梳理 Git 分支与…</text>
+<circle cx="225" r="5" fill="#fbfcff" stroke="#30364b" stroke-width="2"/>
+<text x="225" y="32" text-anchor="middle" fill="#30364b" font-size="14" font-weight="600">差异对比</text>
+<text x="225" y="51" text-anchor="middle" fill="#66718c" font-size="10">查看 Gerrit …</text>
+<circle cx="450" r="5" fill="#fbfcff" stroke="#30364b" stroke-width="2"/>
+<text x="450" y="32" text-anchor="middle" fill="#30364b" font-size="14" font-weight="600">工作现场</text>
+<text x="450" y="51" text-anchor="middle" fill="#66718c" font-size="10">管理历史开发与现场恢复</text>
+  <circle class="pulse" cx="225" cy="-25" r="5" fill="#7386b9"/>
 </g>
 </g>
 <path d="M692 0 Q742 33 799 11 M749 20 L760 42" stroke="#30364b" stroke-width="2" fill="none" opacity=".45"/>

@@ -28,10 +28,10 @@
 <p align="center">
   <a href="https://github.com/niangui1/git-workspace-studio">
     <picture>
-      <source media="(max-width: 630px) and (prefers-color-scheme: dark), (min-width: 768px) and (max-width: 929px) and (prefers-color-scheme: dark)" srcset="./assets/workbench-compact-dark.svg?v=3feb3964780d">
-      <source media="(max-width: 630px), (min-width: 768px) and (max-width: 929px)" srcset="./assets/workbench-compact.svg?v=3a987ef12acf">
-      <source media="(prefers-color-scheme: dark)" srcset="./assets/workbench-dark.svg?v=4a3345263b68">
-      <img src="./assets/workbench.svg?v=b55f9a2f3f27" width="100%" alt="git-workspace-studio 项目卡片，展示最新版本、更新时间与功能示意">
+      <source media="(max-width: 630px) and (prefers-color-scheme: dark), (min-width: 768px) and (max-width: 929px) and (prefers-color-scheme: dark)" srcset="./assets/workbench-compact-dark.svg?v=af641b8d62c0">
+      <source media="(max-width: 630px), (min-width: 768px) and (max-width: 929px)" srcset="./assets/workbench-compact.svg?v=676ea93deef9">
+      <source media="(prefers-color-scheme: dark)" srcset="./assets/workbench-dark.svg?v=0a9785a613cf">
+      <img src="./assets/workbench.svg?v=e330c3d882d6" width="100%" alt="git-workspace-studio 项目卡片，展示最新版本、更新时间与功能示意">
     </picture>
   </a>
 </p>
