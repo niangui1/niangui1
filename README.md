@@ -73,11 +73,11 @@
 
 <p align="center">
 <picture>
-  <source media="(max-width: 630px) and (prefers-color-scheme: dark), (min-width: 768px) and (max-width: 929px) and (prefers-color-scheme: dark)" srcset="./assets/year-progress-compact-dark.svg?v=e8eafd186f24">
-  <source media="(max-width: 630px), (min-width: 768px) and (max-width: 929px)" srcset="./assets/year-progress-compact.svg?v=1c2d6431cb0d">
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/year-progress-dark.svg?v=8576e63d3b6d">
-  <img src="./assets/year-progress.svg?v=b761a31edbc1" width="100%" alt="本年度进度">
+  <source media="(max-width: 630px) and (prefers-color-scheme: dark), (min-width: 768px) and (max-width: 929px) and (prefers-color-scheme: dark)" srcset="./assets/year-progress-compact-dark.svg?v=7eaef4a8ec43">
+  <source media="(max-width: 630px), (min-width: 768px) and (max-width: 929px)" srcset="./assets/year-progress-compact.svg?v=e6eace7a533c">
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/year-progress-dark.svg?v=0613906729ad">
+  <img src="./assets/year-progress.svg?v=585d19657477" width="100%" alt="本年度进度">
 </picture>
 </p>
 
-<p align="center"><sub>公开项目信息与个人网站每小时同步 · 更新于 2026-12-29 17 时（UTC+8）</sub></p>
+<p align="center"><sub>公开项目信息与个人网站每小时同步 · 更新于 2026-12-29 18 时（UTC+8）</sub></p>

@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="420" height="116" viewBox="0 0 420 116" role="img">
-<title>2026 年已走过 99.37%</title>
+<title>2026 年已走过 99.38%</title>
 <style>text{font-family:"Segoe UI","Microsoft YaHei",sans-serif}</style>
 <defs>
   <linearGradient id="prism" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#83efff"/><stop offset=".46" stop-color="#b699ff"/><stop offset="1" stop-color="#f5a7d8"/></linearGradient>
@@ -31,11 +31,11 @@
 <rect x=".5" y=".5" width="419" height="105" rx="15" fill="#f2f6fc" stroke="#ced8e8"/>
 <path d="M16 1H404" stroke="url(#prism)" stroke-width="2"/>
 <text x="24" y="34" fill="#30364b" font-size="16" font-weight="600">2026 · 年度进度</text>
-<text x="396" y="34" text-anchor="end" fill="#6d5c99" font-size="18" font-weight="600">99.37%</text>
+<text x="396" y="34" text-anchor="end" fill="#6d5c99" font-size="18" font-weight="600">99.38%</text>
 <rect x="24" y="51" width="372" height="6" rx="3" fill="#e3eaf6"/>
-<rect x="24" y="51" width="369.66" height="6" rx="3" fill="url(#prism)"/>
-<circle class="scene-spark" cx="393.66" cy="54" r="6" fill="#bfafff" filter="url(#bloom)"/>
-<circle cx="393.66" cy="54" r="3" fill="#fff"/>
+<rect x="24" y="51" width="369.71" height="6" rx="3" fill="url(#prism)"/>
+<circle class="scene-spark" cx="393.71" cy="54" r="6" fill="#bfafff" filter="url(#bloom)"/>
+<circle cx="393.71" cy="54" r="3" fill="#fff"/>
 <text x="24" y="83" fill="#66718c" font-size="12">1 月</text>
 <text x="210" y="83" text-anchor="middle" fill="#66718c" font-size="12">6 月</text>
 <text x="396" y="83" text-anchor="end" fill="#66718c" font-size="12">12 月</text>
