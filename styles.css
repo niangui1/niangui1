@@ -569,7 +569,7 @@ h2 {
 
 .bank-chart {
   display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-template-columns: repeat(var(--bank-columns, 6), minmax(0, 1fr));
   gap: 12px;
   margin-top: 44px;
 }
@@ -590,7 +590,7 @@ h2 {
 
 .bar {
   width: 65%;
-  height: calc(var(--count) / 110 * 149px);
+  height: calc(var(--count) / var(--bank-max, 110) * 149px);
   background: repeating-linear-gradient(89deg, #fff3dc14 0 1px, transparent 1px 3px, #221b130d 3px 4px), linear-gradient(0deg, #fff1d22b, transparent), var(--bar-color);
   position: relative;
   transform-origin: bottom;
@@ -775,7 +775,7 @@ h2 {
     height: 154px;
   }
   .bar {
-    height: calc(var(--count) / 110 * 126px);
+    height: calc(var(--count) / var(--bank-max, 110) * 126px);
   }
   .bank-link {
     margin-top: 28px;
@@ -977,7 +977,7 @@ h2 {
   }
   .bar {
     width: 67%;
-    height: calc(var(--count) / 110 * 135px);
+    height: calc(var(--count) / var(--bank-max, 110) * 135px);
   }
   .bar-value {
     font-size: 13px;
@@ -1124,5 +1124,68 @@ h2 {
   }
   .bar {
     background: CanvasText;
+  }
+}
+
+
+.project-release {
+  margin-top: 23px;
+  font-size: 12px;
+  line-height: 1.8;
+  color: var(--muted);
+}
+
+.project-release a:hover {
+  color: var(--red);
+}
+
+.repository-list {
+  margin-top: 35px;
+}
+
+.repository-item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 20px;
+  padding: 27px 0;
+  border-top: 1px solid var(--line);
+}
+
+.repository-item h3 {
+  font: 500 23px/1.4 "DM Sans", sans-serif;
+  overflow-wrap: anywhere;
+}
+
+.repository-item h3 a:hover {
+  color: var(--red);
+}
+
+.repository-item h3 span {
+  color: var(--red);
+  font-size: 17px;
+}
+
+.repository-item p {
+  margin-top: 10px;
+  font-size: 13px;
+  line-height: 1.9;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
+.repository-item .repository-meta {
+  margin-top: 5px;
+  font-size: 11px;
+  text-align: right;
+}
+
+@media (max-width: 640px) {
+  .repository-item {
+    display: block;
+  }
+
+  .repository-item .repository-meta {
+    margin-top: 15px;
+    text-align: left;
   }
 }
