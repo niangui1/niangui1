@@ -1,13 +1,14 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="840" height="179.4" viewBox="0 0 840 179.4" role="img">
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="208.4" viewBox="0 0 840 208.4" role="img">
 <title>我是念归，正在用 TypeScript 开发 VS Code / Cursor 的 Git 工具。 从自己遇到的小需求开始，把日常想法慢慢写成顺手的小工具。</title>
 <style>text{font-family:"Segoe UI","Microsoft YaHei",sans-serif}</style>
 
 <defs>
-  <linearGradient id="prism" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#83efff"/><stop offset=".46" stop-color="#b699ff"/><stop offset="1" stop-color="#f5a7d8"/></linearGradient>
+  <linearGradient id="prism" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#5ee9ff"/><stop offset=".46" stop-color="#b77bff"/><stop offset="1" stop-color="#ff7fc8"/></linearGradient>
   <linearGradient id="glass" x2=".8" y2="1"><stop stop-color="#e1f8ff" stop-opacity=".28"/><stop offset=".5" stop-color="#99b8ff" stop-opacity=".08"/><stop offset="1" stop-color="#c296ff" stop-opacity=".24"/></linearGradient>
   <linearGradient id="reflection"><stop stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#d9f8ff" stop-opacity=".35"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
-  <radialGradient id="cyan-aura"><stop stop-color="#83efff" stop-opacity=".6"/><stop offset="1" stop-color="#83efff" stop-opacity="0"/></radialGradient>
-  <radialGradient id="violet-aura"><stop stop-color="#b699ff" stop-opacity=".5"/><stop offset="1" stop-color="#b699ff" stop-opacity="0"/></radialGradient>
+  <radialGradient id="cyan-aura"><stop stop-color="#5ee9ff" stop-opacity=".6"/><stop offset="1" stop-color="#5ee9ff" stop-opacity="0"/></radialGradient>
+  <radialGradient id="violet-aura"><stop stop-color="#b77bff" stop-opacity=".5"/><stop offset="1" stop-color="#b77bff" stop-opacity="0"/></radialGradient>
+  <radialGradient id="rose-aura"><stop stop-color="#ff7fc8" stop-opacity=".6"/><stop offset="1" stop-color="#ff7fc8" stop-opacity="0"/></radialGradient>
   <filter id="bloom" x="-70%" y="-70%" width="240%" height="240%"><feGaussianBlur stdDeviation="3" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
   <filter id="depth-shadow" x="-35%" y="-35%" width="180%" height="200%"><feDropShadow dx="0" dy="13" stdDeviation="11" flood-color="#050a28" flood-opacity=".5"/></filter>
   <filter id="petal-blur"><feGaussianBlur stdDeviation="1.1"/></filter>
@@ -20,20 +21,177 @@
   .scene-spark{animation:scene-twinkle 5s ease-in-out var(--delay,0s) infinite}
   .scene-petal{animation:scene-fall var(--duration,14s) linear var(--delay,0s) infinite}
   .scene-flutter{transform-box:fill-box;transform-origin:center;animation:scene-flutter 5s ease-in-out var(--delay,0s) infinite}
+  .scene-aurora{transform-box:fill-box;transform-origin:center;animation:scene-aurora 16s ease-in-out infinite alternate}
+  .scene-comet{animation:scene-comet 12s ease-in-out var(--delay,0s) infinite}
+  .scene-border{stroke-dasharray:170 360;animation:scene-orbit 20s linear infinite}
+  .scene-butterfly{transform-box:fill-box;transform-origin:center;animation:scene-butterfly 4s ease-in-out var(--delay,0s) infinite}
   @keyframes scene-float{50%{transform:translate(0,-8px)}}
   @keyframes scene-orbit{to{stroke-dashoffset:-276}}
   @keyframes scene-scan{0%,20%{transform:translateX(-260px);opacity:0}35%{opacity:.5}65%,100%{transform:translateX(1050px);opacity:0}}
   @keyframes scene-twinkle{0%,100%{opacity:.2}50%{opacity:.9}}
-  @keyframes scene-fall{0%{transform:translate(70px,-229.4px);opacity:0}12%{opacity:.85}85%{opacity:.85}100%{transform:translate(-140px,229.4px);opacity:0}}
+  @keyframes scene-fall{0%{transform:translate(70px,-258.4px);opacity:0}12%{opacity:.85}85%{opacity:.85}100%{transform:translate(-140px,258.4px);opacity:0}}
   @keyframes scene-flutter{0%,100%{transform:rotate(-20deg) scaleX(1)}50%{transform:rotate(145deg) scaleX(.3)}}
-  @media(prefers-reduced-motion:reduce){.scene-float,.scene-float-slow,.scene-ring,.scene-scan,.scene-spark,.scene-petal,.scene-flutter{animation:none!important}.scene-scan{opacity:0}.scene-petal{opacity:.5}}
+  @keyframes scene-aurora{to{transform:translate(40px,-15px) rotate(12deg) scale(1.12)}}
+  @keyframes scene-comet{0%,18%{transform:translate(-380px,-80px);opacity:0}30%{opacity:.8}70%,100%{transform:translate(700px,120px);opacity:0}}
+  @keyframes scene-butterfly{0%,100%{transform:scaleX(1) rotate(-10deg)}50%{transform:scaleX(.35) rotate(18deg)}}
+  @media(prefers-reduced-motion:reduce){.scene-float,.scene-float-slow,.scene-ring,.scene-scan,.scene-spark,.scene-petal,.scene-flutter,.scene-aurora,.scene-comet,.scene-border,.scene-butterfly{animation:none!important}.scene-scan,.scene-comet{opacity:0}.scene-petal{opacity:.5}}
 </style>
-<rect x="1" y="7" width="838" height="171.4" rx="20" fill="#e3eaf6"/>
-<rect x=".5" y=".5" width="839" height="170.4" rx="20" fill="#f2f6fc" stroke="#ced8e8"/>
-<path d="M24 1H816" stroke="url(#prism)" stroke-width="2"/>
-<path d="M770 27h30v30M40 147.4H23v-18" fill="none" stroke="#6d5c99" stroke-opacity=".4"/>
-<g font-weight="650"><text x="420" y="48" font-size="32" fill="#30364b" text-anchor="middle">念归</text></g>
-<text x="420" y="86" font-size="16" fill="#30364b" text-anchor="middle">我是念归，正在用 TypeScript 开发 VS Code / Cursor 的 Git 工具。</text>
-<text x="420" y="112.4" font-size="16" fill="#30364b" text-anchor="middle">从自己遇到的小需求开始，把日常想法慢慢写成顺手的小工具。</text>
-<text x="420" y="147.4" font-size="13" fill="#6d5c99" text-anchor="middle">开发工具   ·   Git 工作流   ·   编辑器扩展</text>
+<defs>
+  <linearGradient id="introduction-surface" x2="1" y2="1"><stop stop-color="#faf5ff"/><stop offset=".48" stop-color="#f0edff"/><stop offset="1" stop-color="#ded8fa"/></linearGradient>
+  <linearGradient id="introduction-ink" x2="1" y2=".3"><stop stop-color="#302448"/><stop offset=".55" stop-color="#6e4a99"/><stop offset="1" stop-color="#302448"/></linearGradient>
+  <pattern id="introduction-dust" width="39" height="39" patternUnits="userSpaceOnUse"><circle cx="19" cy="19" r=".8" fill="#6e4a99" fill-opacity=".16"/></pattern>
+  <clipPath id="introduction-frame"><rect x="1" y="1" width="838" height="196.4" rx="22"/></clipPath>
+</defs>
+<rect x="4" y="12" width="832" height="194.4" rx="22" fill="#ded8fa" stroke="#c4b4eb"/>
+<rect x="1" y="1" width="838" height="196.4" rx="22" fill="url(#introduction-surface)" stroke="#c4b4eb"/>
+<g clip-path="url(#introduction-frame)">
+  <g class="scene-lush scene-aurora">
+    <ellipse cx="109.2" cy="25.008" rx="394.79999999999995" ry="197.98" fill="url(#cyan-aura)" opacity=".65"/>
+    <ellipse cx="672" cy="166.72000000000003" rx="403.2" ry="229.24000000000004" fill="url(#violet-aura)" opacity=".85"/>
+    <ellipse cx="453.6" cy="208.4" rx="336" ry="187.56" fill="url(#rose-aura)" opacity=".5"/>
+  </g>
+  <rect width="840" height="208.4" fill="url(#introduction-dust)"/>
+  <g class="scene-lush" fill="none" stroke="url(#prism)" stroke-opacity=".5">
+    <path d="M-70 135.46Q142.8 -145.88 420 9T890 56.26800000000001" stroke-width="1.2"/>
+    <path class="scene-ring" d="M-60 156.3Q168 -114.62000000000002 445.20000000000005 17T890 83.36000000000001" stroke-width="1.6"/>
+    <path d="M420 238.4Q588 20.840000000000003 910 77.108" stroke-width="18" stroke-opacity=".1"/>
+    <path class="scene-ring" d="M420 238.4Q588 20.840000000000003 910 77.108" stroke-width="1"/>
+  </g>
+  <g class="scene-lush scene-extra"><path class="scene-spark" d="M39 22H47M43 18V26" stroke="#6e4a99" stroke-width="1.2" style="--delay:-0s"/><path class="scene-spark" d="M177.5 181.4H182.5M180 178.9V183.9" stroke="#6e4a99" stroke-width="1.2" style="--delay:-0.6s"/><path class="scene-spark" d="M314.5 22H319.5M317 19.5V24.5" stroke="#6e4a99" stroke-width="1.2" style="--delay:-1.2s"/><path class="scene-spark" d="M450 181.4H458M454 177.4V185.4" stroke="#6e4a99" stroke-width="1.2" style="--delay:-1.7999999999999998s"/><path class="scene-spark" d="M588.5 22H593.5M591 19.5V24.5" stroke="#6e4a99" stroke-width="1.2" style="--delay:-2.4s"/><path class="scene-spark" d="M725.5 181.4H730.5M728 178.9V183.9" stroke="#6e4a99" stroke-width="1.2" style="--delay:-3s"/><path class="scene-spark" d="M45 22H53M49 18V26" stroke="#6e4a99" stroke-width="1.2" style="--delay:-3.5999999999999996s"/><path class="scene-spark" d="M183.5 181.4H188.5M186 178.9V183.9" stroke="#6e4a99" stroke-width="1.2" style="--delay:-4.2s"/><path class="scene-spark" d="M320.5 22H325.5M323 19.5V24.5" stroke="#6e4a99" stroke-width="1.2" style="--delay:-4.8s"/><path class="scene-spark" d="M456 181.4H464M460 177.4V185.4" stroke="#6e4a99" stroke-width="1.2" style="--delay:-5.3999999999999995s"/><path class="scene-spark" d="M594.5 22H599.5M597 19.5V24.5" stroke="#6e4a99" stroke-width="1.2" style="--delay:-6s"/><path class="scene-spark" d="M731.5 181.4H736.5M734 178.9V183.9" stroke="#6e4a99" stroke-width="1.2" style="--delay:-6.6s"/><path class="scene-comet" d="M0 0L-95-27" stroke="url(#prism)" stroke-width="2" filter="url(#bloom)" style="--delay:-5s"/></g>
+  <g class="scene-lush" fill="none" stroke="#6e4a99" stroke-opacity=".35">
+    <path d="M744 0Q760 31 815 43T855 83M795 39L787 68M822 47L833 27"/>
+    <path d="M0 171.4Q32 183.4 61 151.4M26 173.4L26 143.4"/>
+  </g>
+<g class="scene-lush" transform="translate(788 39) scale(0.52)"><g class="scene-flutter"><path d="M0 0C-13-8-12-25-2-27C2-22 5-23 8-24C17-16 13-5 0 0Z" transform="rotate(0)" fill="url(#prism)" fill-opacity=".8" stroke="#fff" stroke-opacity=".45" stroke-width=".6"/><path d="M0 0C-13-8-12-25-2-27C2-22 5-23 8-24C17-16 13-5 0 0Z" transform="rotate(72)" fill="url(#prism)" fill-opacity=".8" stroke="#fff" stroke-opacity=".45" stroke-width=".6"/><path d="M0 0C-13-8-12-25-2-27C2-22 5-23 8-24C17-16 13-5 0 0Z" transform="rotate(144)" fill="url(#prism)" fill-opacity=".8" stroke="#fff" stroke-opacity=".45" stroke-width=".6"/><path d="M0 0C-13-8-12-25-2-27C2-22 5-23 8-24C17-16 13-5 0 0Z" transform="rotate(216)" fill="url(#prism)" fill-opacity=".8" stroke="#fff" stroke-opacity=".45" stroke-width=".6"/><path d="M0 0C-13-8-12-25-2-27C2-22 5-23 8-24C17-16 13-5 0 0Z" transform="rotate(288)" fill="url(#prism)" fill-opacity=".8" stroke="#fff" stroke-opacity=".45" stroke-width=".6"/><circle r="3" fill="#fff"/><circle r="1.5" fill="#ff7fc8"/></g></g><g class="scene-lush" transform="translate(9 162.4) scale(0.35)"><g class="scene-flutter"><path d="M0 0C-13-8-12-25-2-27C2-22 5-23 8-24C17-16 13-5 0 0Z" transform="rotate(0)" fill="url(#prism)" fill-opacity=".8" stroke="#fff" stroke-opacity=".45" stroke-width=".6"/><path d="M0 0C-13-8-12-25-2-27C2-22 5-23 8-24C17-16 13-5 0 0Z" transform="rotate(72)" fill="url(#prism)" fill-opacity=".8" stroke="#fff" stroke-opacity=".45" stroke-width=".6"/><path d="M0 0C-13-8-12-25-2-27C2-22 5-23 8-24C17-16 13-5 0 0Z" transform="rotate(144)" fill="url(#prism)" fill-opacity=".8" stroke="#fff" stroke-opacity=".45" stroke-width=".6"/><path d="M0 0C-13-8-12-25-2-27C2-22 5-23 8-24C17-16 13-5 0 0Z" transform="rotate(216)" fill="url(#prism)" fill-opacity=".8" stroke="#fff" stroke-opacity=".45" stroke-width=".6"/><path d="M0 0C-13-8-12-25-2-27C2-22 5-23 8-24C17-16 13-5 0 0Z" transform="rotate(288)" fill="url(#prism)" fill-opacity=".8" stroke="#fff" stroke-opacity=".45" stroke-width=".6"/><circle r="3" fill="#fff"/><circle r="1.5" fill="#ff7fc8"/></g></g><g class="scene-lush scene-extra" transform="translate(744 165.4) scale(0.55)"><g class="scene-butterfly" fill="url(#prism)" stroke="#fff" stroke-opacity=".55" stroke-width=".8">
+  <path d="M0 0C-38-39-45-6-11 4C-34 3-25 29 0 7C25 29 34 3 11 4C45-6 38-39 0 0Z"/>
+  <path d="M0-2V10M0-2Q-3-9-7-9M0-2Q3-9 7-9" fill="none" stroke="#fff"/>
+</g></g>
+  <g class="scene-lush"><g transform="translate(23 31)" opacity="0.65">
+  <g class="scene-petal" style="--duration:17s;--delay:-3.0s">
+    <g transform="scale(0.3)">
+      <g class="scene-flutter" style="--delay:-0s">
+        <path d="M0 0C-16-4-13-19-3-23C8-18 12-7 0 0Z" fill="#5ee9ff"/>
+        <path d="M-3-18Q2-11 0-5" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width=".7"/>
+      </g>
+    </g>
+  </g>
+</g>
+<g transform="translate(160 104)" opacity="0.65">
+  <g class="scene-petal" style="--duration:18.6s;--delay:-5.3s">
+    <g transform="scale(0.42)">
+      <g class="scene-flutter" style="--delay:-1s">
+        <path d="M0 0C-16-4-13-19-3-23C8-18 12-7 0 0Z" fill="#ff7fc8"/>
+        <path d="M-3-18Q2-11 0-5" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width=".7"/>
+      </g>
+    </g>
+  </g>
+</g>
+<g transform="translate(297 177)" opacity="0.65">
+  <g class="scene-petal" style="--duration:20.2s;--delay:-7.6s">
+    <g transform="scale(0.54)">
+      <g class="scene-flutter" style="--delay:-2s">
+        <path d="M0 0C-16-4-13-19-3-23C8-18 12-7 0 0Z" fill="#ff7fc8"/>
+        <path d="M-3-18Q2-11 0-5" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width=".7"/>
+      </g>
+    </g>
+  </g>
+</g>
+<g transform="translate(434 41.599999999999994)" opacity="0.65">
+  <g class="scene-petal" style="--duration:21.8s;--delay:-9.9s">
+    <g transform="scale(0.6599999999999999)">
+      <g class="scene-flutter" style="--delay:-3s">
+        <path d="M0 0C-16-4-13-19-3-23C8-18 12-7 0 0Z" fill="#5ee9ff"/>
+        <path d="M-3-18Q2-11 0-5" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width=".7"/>
+      </g>
+    </g>
+  </g>
+</g>
+<g transform="translate(571 114.6)" opacity="0.65">
+  <g class="scene-petal" style="--duration:23.4s;--delay:-12.2s">
+    <g transform="scale(0.3)">
+      <g class="scene-flutter" style="--delay:-4s">
+        <path d="M0 0C-16-4-13-19-3-23C8-18 12-7 0 0Z" fill="#ff7fc8"/>
+        <path d="M-3-18Q2-11 0-5" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width=".7"/>
+      </g>
+    </g>
+  </g>
+</g>
+<g transform="translate(708 187.6)" opacity="0.65">
+  <g class="scene-petal" style="--duration:17s;--delay:-14.5s">
+    <g transform="scale(0.42)">
+      <g class="scene-flutter" style="--delay:-5s">
+        <path d="M0 0C-16-4-13-19-3-23C8-18 12-7 0 0Z" fill="#ff7fc8"/>
+        <path d="M-3-18Q2-11 0-5" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width=".7"/>
+      </g>
+    </g>
+  </g>
+</g>
+<g transform="translate(845 52.19999999999999)" opacity="0.65">
+  <g class="scene-petal" style="--duration:18.6s;--delay:-16.8s">
+    <g transform="scale(0.54)">
+      <g class="scene-flutter" style="--delay:-6s">
+        <path d="M0 0C-16-4-13-19-3-23C8-18 12-7 0 0Z" fill="#5ee9ff"/>
+        <path d="M-3-18Q2-11 0-5" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width=".7"/>
+      </g>
+    </g>
+  </g>
+</g>
+<g transform="translate(72 125.19999999999999)" opacity="0.65">
+  <g class="scene-petal" style="--duration:20.2s;--delay:-19.1s">
+    <g transform="scale(0.6599999999999999)">
+      <g class="scene-flutter" style="--delay:-7s">
+        <path d="M0 0C-16-4-13-19-3-23C8-18 12-7 0 0Z" fill="#ff7fc8"/>
+        <path d="M-3-18Q2-11 0-5" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width=".7"/>
+      </g>
+    </g>
+  </g>
+</g>
+<g transform="translate(209 198.2)" opacity="0.65">
+  <g class="scene-petal" style="--duration:21.8s;--delay:-21.4s">
+    <g transform="scale(0.3)">
+      <g class="scene-flutter" style="--delay:-8s">
+        <path d="M0 0C-16-4-13-19-3-23C8-18 12-7 0 0Z" fill="#ff7fc8"/>
+        <path d="M-3-18Q2-11 0-5" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width=".7"/>
+      </g>
+    </g>
+  </g>
+</g>
+<g transform="translate(346 62.79999999999998)" opacity="0.65">
+  <g class="scene-petal" style="--duration:23.4s;--delay:-23.7s">
+    <g transform="scale(0.42)">
+      <g class="scene-flutter" style="--delay:-9s">
+        <path d="M0 0C-16-4-13-19-3-23C8-18 12-7 0 0Z" fill="#5ee9ff"/>
+        <path d="M-3-18Q2-11 0-5" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width=".7"/>
+      </g>
+    </g>
+  </g>
+</g>
+<g transform="translate(483 135.79999999999998)" opacity="0.65">
+  <g class="scene-petal" style="--duration:17s;--delay:-26.0s">
+    <g transform="scale(0.54)">
+      <g class="scene-flutter" style="--delay:-10s">
+        <path d="M0 0C-16-4-13-19-3-23C8-18 12-7 0 0Z" fill="#ff7fc8"/>
+        <path d="M-3-18Q2-11 0-5" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width=".7"/>
+      </g>
+    </g>
+  </g>
+</g>
+<g transform="translate(620 0.39999999999997726)" opacity="0.65">
+  <g class="scene-petal" style="--duration:18.6s;--delay:-28.3s">
+    <g transform="scale(0.6599999999999999)">
+      <g class="scene-flutter" style="--delay:-11s">
+        <path d="M0 0C-16-4-13-19-3-23C8-18 12-7 0 0Z" fill="#ff7fc8"/>
+        <path d="M-3-18Q2-11 0-5" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width=".7"/>
+      </g>
+    </g>
+  </g>
+</g></g>
+</g>
+<rect class="scene-border scene-lush" x="1.5" y="1.5" width="837" height="195.4" rx="22" fill="none" stroke="url(#prism)" stroke-width="2"/>
+<path d="M25 201.4H815" stroke="url(#prism)" stroke-opacity=".5" stroke-width="2"/>
+<g font-weight="750" opacity=".18" transform="translate(0 3)"><text x="420" y="58" font-size="38" fill="#6e4a99" text-anchor="middle">念归</text></g>
+<g font-weight="750"><text x="420" y="58" font-size="38" fill="url(#introduction-ink)" text-anchor="middle">念归</text></g>
+<text x="420" y="96" font-size="16" fill="#302448" text-anchor="middle">我是念归，正在用 TypeScript 开发 VS Code / Cursor 的 Git 工具。</text>
+<text x="420" y="122.4" font-size="16" fill="#302448" text-anchor="middle">从自己遇到的小需求开始，把日常想法慢慢写成顺手的小工具。</text>
+<rect x="244.15" y="145.4" width="351.7" height="26" rx="13" fill="#faf5ff" fill-opacity=".7" stroke="url(#prism)" stroke-opacity=".65"/><text x="420" y="162.4" font-size="13" fill="#6e4a99" text-anchor="middle">开发工具   ·   Git 工作流   ·   编辑器扩展</text>
 <style>text{font-family:"Segoe UI","Microsoft YaHei",sans-serif}</style></svg>

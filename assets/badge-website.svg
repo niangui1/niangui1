@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="104" height="28" viewBox="0 0 104 28" role="img">
 <title>个人网站 ↗</title>
 <style>text{font-family:"Segoe UI","Microsoft YaHei",sans-serif}</style>
-<rect width="104" height="28" rx="6" fill="#50688e"/>
+<defs><linearGradient id="badge-glass" x2="1" y2="1"><stop stop-color="#50688e"/><stop offset="1" stop-color="#78619e"/></linearGradient></defs><rect x=".5" y="2.5" width="103" height="25" rx="9" fill="#3b2457"/><rect x=".5" y=".5" width="103" height="24" rx="8" fill="url(#badge-glass)" stroke="#b77bff" stroke-width="1"/>
 <text x="52" y="18.5" fill="#fffdf5" font-size="12" font-weight="600" text-anchor="middle">个人网站 ↗</text>
 <style>text{font-family:"Segoe UI","Microsoft YaHei",sans-serif}</style></svg>

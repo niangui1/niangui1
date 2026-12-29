@@ -21,7 +21,7 @@ export async function renderProfile(data, root) {
     ),
   );
   for (const file of await readdir(assets)) {
-    if (/^(badge-project-\d+|repository-\d+(?:-compact)?(?:-dark)?|project-showcase(?:-compact)?(?:-dark)?)\.svg$/.test(file) && !Object.hasOwn(images, file))
+    if (/^(badge-editor|badge-project-\d+|repository-\d+(?:-compact)?(?:-dark)?|project-showcase(?:-compact)?(?:-dark)?)\.svg$/.test(file) && !Object.hasOwn(images, file))
       await rm(path.join(assets, file));
   }
   return Object.keys(images);

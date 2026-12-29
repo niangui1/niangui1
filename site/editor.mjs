@@ -145,7 +145,7 @@ function populateForm() {
   const settings = draft.readme;
   field("projectsTitle").value = settings.sectionTitles.projects;
   field("contributionsTitle").value = settings.sectionTitles.contributions;
-  for (const key of ["accent", "secondary", "petalColor", "font", "alignment", "bioSize"]) field(key).value = settings[key];
+  for (const key of ["accent", "secondary", "petalColor", "font", "alignment", "bioSize", "ornamentIntensity"]) field(key).value = settings[key];
   for (const key of booleanFields) field(key).checked = settings[key];
   document.querySelector("#bio-size-value").value = settings.bioSize;
   updateImageControls();
@@ -175,6 +175,7 @@ function readForm() {
   }
   for (const key of ["accent", "secondary", "petalColor", "font", "alignment"]) draft.readme[key] = field(key).value;
   draft.readme.bioSize = Number(field("bioSize").value);
+  draft.readme.ornamentIntensity = Number(field("ornamentIntensity").value);
   for (const key of booleanFields) draft.readme[key] = field(key).checked;
   draft.readme.sectionTitles = {
     projects: field("projectsTitle").value,

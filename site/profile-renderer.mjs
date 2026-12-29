@@ -10,23 +10,23 @@ const shorten = (value, length) =>
   value.length <= length ? value : value.slice(0, length - 1) + "…";
 const palettes = {
   light: {
-    paper: "#f2f6fc",
-    wash: "#e3eaf6",
-    card: "#fbfcff",
-    ink: "#30364b",
-    muted: "#66718c",
-    rule: "#ced8e8",
-    stripe: "#b3c2d9",
+    paper: "#f0edff",
+    wash: "#ded8fa",
+    card: "#faf5ff",
+    ink: "#302448",
+    muted: "#65537e",
+    rule: "#c4b4eb",
+    stripe: "#b7a4e6",
     accent: "#7386b9",
   },
   dark: {
-    paper: "#171d2e",
-    wash: "#222b42",
-    card: "#1d2539",
-    ink: "#e5ebf7",
-    muted: "#a5b4d0",
-    rule: "#3d4a67",
-    stripe: "#526585",
+    paper: "#191331",
+    wash: "#342451",
+    card: "#20183b",
+    ink: "#f4edff",
+    muted: "#c1b0dc",
+    rule: "#6b518d",
+    stripe: "#8358ae",
     accent: "#b6a8da",
   },
 };
@@ -49,6 +49,7 @@ function sceneEffects(height) {
   <linearGradient id="reflection"><stop stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#d9f8ff" stop-opacity=".35"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
   <radialGradient id="cyan-aura"><stop stop-color="#5bbcff" stop-opacity=".6"/><stop offset="1" stop-color="#70ccff" stop-opacity="0"/></radialGradient>
   <radialGradient id="violet-aura"><stop stop-color="#b076fa" stop-opacity=".5"/><stop offset="1" stop-color="#9875ee" stop-opacity="0"/></radialGradient>
+  <radialGradient id="rose-aura"><stop stop-color="#f5a7d8" stop-opacity=".6"/><stop offset="1" stop-color="#f5a7d8" stop-opacity="0"/></radialGradient>
   <filter id="bloom" x="-70%" y="-70%" width="240%" height="240%"><feGaussianBlur stdDeviation="3" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
   <filter id="depth-shadow" x="-35%" y="-35%" width="180%" height="200%"><feDropShadow dx="0" dy="13" stdDeviation="11" flood-color="#050a28" flood-opacity=".5"/></filter>
   <filter id="petal-blur"><feGaussianBlur stdDeviation="1.1"/></filter>
@@ -61,13 +62,20 @@ function sceneEffects(height) {
   .scene-spark{animation:scene-twinkle 5s ease-in-out var(--delay,0s) infinite}
   .scene-petal{animation:scene-fall var(--duration,14s) linear var(--delay,0s) infinite}
   .scene-flutter{transform-box:fill-box;transform-origin:center;animation:scene-flutter 5s ease-in-out var(--delay,0s) infinite}
+  .scene-aurora{transform-box:fill-box;transform-origin:center;animation:scene-aurora 16s ease-in-out infinite alternate}
+  .scene-comet{animation:scene-comet 12s ease-in-out var(--delay,0s) infinite}
+  .scene-border{stroke-dasharray:170 360;animation:scene-orbit 20s linear infinite}
+  .scene-butterfly{transform-box:fill-box;transform-origin:center;animation:scene-butterfly 4s ease-in-out var(--delay,0s) infinite}
   @keyframes scene-float{50%{transform:translate(0,-8px)}}
   @keyframes scene-orbit{to{stroke-dashoffset:-276}}
   @keyframes scene-scan{0%,20%{transform:translateX(-260px);opacity:0}35%{opacity:.5}65%,100%{transform:translateX(1050px);opacity:0}}
   @keyframes scene-twinkle{0%,100%{opacity:.2}50%{opacity:.9}}
   @keyframes scene-fall{0%{transform:translate(70px,-${height + 50}px);opacity:0}12%{opacity:.85}85%{opacity:.85}100%{transform:translate(-140px,${height + 50}px);opacity:0}}
   @keyframes scene-flutter{0%,100%{transform:rotate(-20deg) scaleX(1)}50%{transform:rotate(145deg) scaleX(.3)}}
-  @media(prefers-reduced-motion:reduce){.scene-float,.scene-float-slow,.scene-ring,.scene-scan,.scene-spark,.scene-petal,.scene-flutter{animation:none!important}.scene-scan{opacity:0}.scene-petal{opacity:.5}}
+  @keyframes scene-aurora{to{transform:translate(40px,-15px) rotate(12deg) scale(1.12)}}
+  @keyframes scene-comet{0%,18%{transform:translate(-380px,-80px);opacity:0}30%{opacity:.8}70%,100%{transform:translate(700px,120px);opacity:0}}
+  @keyframes scene-butterfly{0%,100%{transform:scaleX(1) rotate(-10deg)}50%{transform:scaleX(.35) rotate(18deg)}}
+  @media(prefers-reduced-motion:reduce){.scene-float,.scene-float-slow,.scene-ring,.scene-scan,.scene-spark,.scene-petal,.scene-flutter,.scene-aurora,.scene-comet,.scene-border,.scene-butterfly{animation:none!important}.scene-scan,.scene-comet{opacity:0}.scene-petal{opacity:.5}}
 </style>`;
 }
 
@@ -93,12 +101,66 @@ function fallingPetals(width, height, count, foreground = false) {
   }).join("\n");
 }
 
+function blossom(x, y, scale = 1) {
+  const petals = Array.from({ length: 5 }, (_, index) =>
+    `<path d="M0 0C-13-8-12-25-2-27C2-22 5-23 8-24C17-16 13-5 0 0Z" transform="rotate(${index * 72})" fill="url(#prism)" fill-opacity=".8" stroke="#fff" stroke-opacity=".45" stroke-width=".6"/>`,
+  ).join("");
+  return `<g class="scene-lush" transform="translate(${x} ${y}) scale(${scale})"><g class="scene-flutter">${petals}<circle r="3" fill="#fff"/><circle r="1.5" fill="#f5a7d8"/></g></g>`;
+}
+
+function butterfly(x, y, scale = 1) {
+  return `<g class="scene-lush scene-extra" transform="translate(${x} ${y}) scale(${scale})"><g class="scene-butterfly" fill="url(#prism)" stroke="#fff" stroke-opacity=".55" stroke-width=".8">
+  <path d="M0 0C-38-39-45-6-11 4C-34 3-25 29 0 7C25 29 34 3 11 4C45-6 38-39 0 0Z"/>
+  <path d="M0-2V10M0-2Q-3-9-7-9M0-2Q3-9 7-9" fill="none" stroke="#fff"/>
+</g></g>`;
+}
+
+function ornamentPanel(width, height, colors, id) {
+  const stars = Array.from({ length: 12 }, (_, index) => {
+    const x = 12 + (index * 137 + 31) % (width - 24);
+    const y = index % 2 ? height - 27 : 22;
+    const radius = index % 3 ? 2.5 : 4;
+    return `<path class="scene-spark" d="M${x - radius} ${y}H${x + radius}M${x} ${y - radius}V${y + radius}" stroke="${colors.accent}" stroke-width="1.2" style="--delay:-${index * .6}s"/>`;
+  }).join("");
+  return `<defs>
+  <linearGradient id="${id}-surface" x2="1" y2="1"><stop stop-color="${colors.card}"/><stop offset=".48" stop-color="${colors.paper}"/><stop offset="1" stop-color="${colors.wash}"/></linearGradient>
+  <linearGradient id="${id}-ink" x2="1" y2=".3"><stop stop-color="${colors.ink}"/><stop offset=".55" stop-color="${colors.accent}"/><stop offset="1" stop-color="${colors.ink}"/></linearGradient>
+  <pattern id="${id}-dust" width="39" height="39" patternUnits="userSpaceOnUse"><circle cx="19" cy="19" r=".8" fill="${colors.accent}" fill-opacity=".16"/></pattern>
+  <clipPath id="${id}-frame"><rect x="1" y="1" width="${width - 2}" height="${height - 12}" rx="22"/></clipPath>
+</defs>
+<rect x="4" y="12" width="${width - 8}" height="${height - 14}" rx="22" fill="${colors.wash}" stroke="${colors.rule}"/>
+<rect x="1" y="1" width="${width - 2}" height="${height - 12}" rx="22" fill="url(#${id}-surface)" stroke="${colors.rule}"/>
+<g clip-path="url(#${id}-frame)">
+  <g class="scene-lush scene-aurora">
+    <ellipse cx="${width * .13}" cy="${height * .12}" rx="${width * .47}" ry="${height * .95}" fill="url(#cyan-aura)" opacity=".65"/>
+    <ellipse cx="${width * .8}" cy="${height * .8}" rx="${width * .48}" ry="${height * 1.1}" fill="url(#violet-aura)" opacity=".85"/>
+    <ellipse cx="${width * .54}" cy="${height}" rx="${width * .4}" ry="${height * .9}" fill="url(#rose-aura)" opacity=".5"/>
+  </g>
+  <rect width="${width}" height="${height}" fill="url(#${id}-dust)"/>
+  <g class="scene-lush" fill="none" stroke="url(#prism)" stroke-opacity=".5">
+    <path d="M-70 ${height * .65}Q${width * .17} ${-height * .7} ${width * .5} 9T${width + 50} ${height * .27}" stroke-width="1.2"/>
+    <path class="scene-ring" d="M-60 ${height * .75}Q${width * .2} ${-height * .55} ${width * .53} 17T${width + 50} ${height * .4}" stroke-width="1.6"/>
+    <path d="M${width * .5} ${height + 30}Q${width * .7} ${height * .1} ${width + 70} ${height * .37}" stroke-width="18" stroke-opacity=".1"/>
+    <path class="scene-ring" d="M${width * .5} ${height + 30}Q${width * .7} ${height * .1} ${width + 70} ${height * .37}" stroke-width="1"/>
+  </g>
+  <g class="scene-lush scene-extra">${stars}<path class="scene-comet" d="M0 0L-95-27" stroke="url(#prism)" stroke-width="2" filter="url(#bloom)" style="--delay:-5s"/></g>
+  <g class="scene-lush" fill="none" stroke="${colors.accent}" stroke-opacity=".35">
+    <path d="M${width - 96} 0Q${width - 80} 31 ${width - 25} 43T${width + 15} 83M${width - 45} 39L${width - 53} 68M${width - 18} 47L${width - 7} 27"/>
+    <path d="M0 ${height - 37}Q32 ${height - 25} 61 ${height - 57}M26 ${height - 35}L26 ${height - 65}"/>
+  </g>
+${height >= 160 ? blossom(width - 52, 39, .52) + blossom(9, height - 46, .35) + butterfly(width - 96, height - 43, .55) : ""}
+  <g class="scene-lush">${fallingPetals(width, height, 12)}</g>
+</g>
+<rect class="scene-border scene-lush" x="1.5" y="1.5" width="${width - 3}" height="${height - 13}" rx="22" fill="none" stroke="url(#prism)" stroke-width="2"/>
+<path d="M25 ${height - 7}H${width - 25}" stroke="url(#prism)" stroke-opacity=".5" stroke-width="2"/>`;
+}
+
 function badge(label, width, color) {
   return svg(
     width,
     28,
     label,
-    `<rect width="${width}" height="28" rx="6" fill="${color}"/>
+    `<defs><linearGradient id="badge-glass" x2="1" y2="1"><stop stop-color="${color}"/><stop offset="1" stop-color="#78619e"/></linearGradient></defs><rect x=".5" y="2.5" width="${width - 1}" height="25" rx="9" fill="#3b2457"/><rect x=".5" y=".5" width="${width - 1}" height="24" rx="8" fill="url(#badge-glass)" stroke="#b699ff" stroke-width="1"/>
 <text x="${width / 2}" y="18.5" fill="#fffdf5" font-size="12" font-weight="600" text-anchor="middle">${escape(label)}</text>`,
   );
 }
@@ -117,9 +179,7 @@ function yearProgress(generatedAt, colors, compact) {
     116,
     `${year} 年已走过 ${(fraction * 100).toFixed(2)}%`,
     `${sceneEffects(116)}
-<rect x="1" y="8" width="${width - 2}" height="106" rx="15" fill="${colors.wash}" stroke="${colors.rule}"/>
-<rect x=".5" y=".5" width="${width - 1}" height="105" rx="15" fill="${colors.paper}" stroke="${colors.rule}"/>
-<path d="M16 1H${width - 16}" stroke="url(#prism)" stroke-width="2"/>
+${ornamentPanel(width, 116, colors, "year")}
 <text x="24" y="34" fill="${colors.ink}" font-size="16" font-weight="600">${year} · 年度进度</text>
 <text x="${width - 24}" y="34" text-anchor="end" fill="${colors.accent}" font-size="18" font-weight="600">${(fraction * 100).toFixed(2)}%</text>
 <rect x="24" y="51" width="${trackWidth}" height="6" rx="3" fill="${colors.wash}"/>
@@ -160,6 +220,11 @@ function profileHeader(avatar, ice) {
     <path d="M-50 340L204 232M120 340L228 232M300 340L254 232M480 340L280 232M650 340L306 232M0 281H480M0 310H565"/>
   </g>
   ${fallingPetals(width, height, 24)}
+  <g class="scene-lush scene-aurora" fill="none" stroke="url(#prism)">
+    <path d="M-60 302Q178 45 408 217T910 125" stroke-width="28" stroke-opacity=".1" filter="url(#bloom)"/>
+    <path d="M-60 302Q178 45 408 217T910 125" stroke-width="1" stroke-opacity=".45"/>
+    <path class="scene-ring" d="M-60 314Q178 57 408 229T910 137" stroke-width="1.5" stroke-opacity=".5"/>
+  </g>
   <g fill="#d9eeff">
     ${Array.from({ length: 20 }, (_, index) => `<circle class="scene-spark" cx="${25 + (index * 113) % 780}" cy="${20 + (index * 67) % 290}" r="${index % 3 === 0 ? 1.7 : 0.8}" style="--delay:-${index * 0.7}s"/>`).join("")}
   </g>
@@ -188,7 +253,18 @@ function profileHeader(avatar, ice) {
   </g>
   <rect class="scene-scan" x="-100" y="0" width="150" height="340" fill="url(#reflection)" transform="skewX(-18)"/>
   ${fallingPetals(width, height, 14, true)}
+  ${blossom(57, 43, .8)}
+  ${blossom(817, 281, .9)}
+  ${blossom(792, 316, .46)}
+  ${butterfly(364, 258, 1)}
+  ${butterfly(729, 66, .7)}
+  <g class="scene-lush scene-extra" fill="none" stroke="url(#prism)" stroke-width="1.3">
+    <path d="M5 90Q42 69 57 43T113 8M761 340Q804 304 817 281T851 241"/>
+    <path class="scene-comet" d="M160 32L40 3" style="--delay:-7s" filter="url(#bloom)"/>
+    <path d="M379 53l8 16-8 16-8-16Z" fill="url(#glass)"/><path d="M667 263l7 14-7 14-7-14Z" fill="url(#glass)"/>
+  </g>
   <rect x="1" y="1" width="838" height="338" rx="25" fill="none" stroke="url(#prism)" stroke-opacity=".8" stroke-width="1.5"/>
+  <rect class="scene-border scene-lush" x="5" y="5" width="830" height="330" rx="22" fill="none" stroke="url(#prism)" stroke-width="1.3"/>
 </g>`,
   );
 }
@@ -201,16 +277,18 @@ function stack(technologies, colors) {
     columns * 104,
     height,
     technologies.join(" · "),
-    sceneEffects(height) + technologies
+    sceneEffects(height) + `<defs><linearGradient id="stack-ink" x2="1" y2="1"><stop stop-color="${colors.ink}"/><stop offset="1" stop-color="${colors.accent}"/></linearGradient></defs>` + technologies
       .map((name, index) => {
         const mark =
           name === "Git"
             ? `<path transform="translate(30 13) scale(1.25)" d="${gitPath}" fill="${colors.accent}"/>`
-            : `<text x="45" y="38" fill="${colors.ink}" font-size="${name === "VS Code" ? 21 : 24}" font-weight="700" text-anchor="middle">${marks[name] ?? escape(name.slice(0, 2))}</text>`;
+            : `<text x="45" y="38" fill="url(#stack-ink)" font-size="${name === "VS Code" ? 21 : 24}" font-weight="750" text-anchor="middle">${marks[name] ?? escape(name.slice(0, 2))}</text>`;
         const labelLines = wrapText(name, 79, 11).slice(0, 2);
         return `<g transform="translate(${index % columns * 104 + 7} ${Math.floor(index / columns) * 105 + 3})">
 <rect x="1" y="8" width="89" height="88" rx="16" fill="${colors.wash}" stroke="${colors.rule}"/>
-<rect x=".5" y=".5" width="89" height="88" rx="16" fill="${colors.paper}" stroke="${colors.rule}"/>
+<rect x=".5" y=".5" width="89" height="88" rx="16" fill="${colors.paper}" stroke="url(#prism)" stroke-width="1.4"/>
+<ellipse class="scene-lush" cx="50" cy="37" rx="42" ry="36" fill="url(#violet-aura)" opacity=".4"/>
+<path class="scene-spark scene-lush" d="M70 15h8m-4-4v8" stroke="${colors.accent}" stroke-width="1" style="--delay:-${index}s"/>
 <path d="M16 1H74" stroke="url(#prism)" stroke-width="2"/>${mark}
 <path d="M31 51H59" stroke="${colors.accent}" stroke-width="2" stroke-linecap="round" opacity=".5"/>
 ${textLines(labelLines, 45, labelLines.length > 1 ? 65 : 74, 11, colors.muted, "middle")}
@@ -254,7 +332,6 @@ function workbench(data, colors, compact, petals, rotateCard = true) {
     `${project?.name ?? profile.name} · Git 工作台动态示意`,
     `${sceneEffects(height)}
 <defs>
-  <linearGradient id="paper" x2="1" y2="1"><stop stop-color="${colors.paper}"/><stop offset="1" stop-color="${colors.wash}"/></linearGradient>
   <pattern id="stripes" width="24" height="64" patternUnits="userSpaceOnUse"><rect width="23" height="64" fill="${colors.stripe}" opacity=".2"/></pattern>
   <clipPath id="frame"><rect width="${width}" height="${height}" rx="18"/></clipPath>
 </defs>
@@ -268,16 +345,14 @@ function workbench(data, colors, compact, petals, rotateCard = true) {
   @media(prefers-reduced-motion:reduce){.flow,.pulse,.petal{animation:none}.petal{opacity:.4}}
 </style>
 <g clip-path="url(#frame)">
-<rect width="${width}" height="${height}" fill="url(#paper)"/>
-<ellipse cx="${width * 0.8}" cy="${height * 0.7}" rx="${width * 0.45}" ry="${height * 0.7}" fill="url(#violet-aura)" opacity=".5"/>
-<ellipse cx="${width * 0.15}" cy="${height * 0.4}" rx="${width * 0.4}" ry="${height * 0.7}" fill="url(#cyan-aura)" opacity=".4"/>
+${ornamentPanel(width, height, colors, "workbench")}
 <rect width="${width}" height="62" fill="url(#stripes)"/>
 <rect x="${windowX + 3}" y="${windowY + 9}" width="${windowWidth}" height="${windowHeight}" rx="14" fill="url(#glass)" stroke="${colors.accent}" stroke-opacity=".4"/>
 <g class="scene-float">
 <g transform="translate(${windowX} ${windowY})">
 <rect y="6" width="${windowWidth}" height="${windowHeight}" rx="12" fill="${colors.wash}" stroke="${colors.rule}"/>
 <rect width="${windowWidth}" height="${windowHeight}" rx="12" fill="${colors.card}" stroke="url(#prism)" filter="url(#depth-shadow)"/>
-<svg x="${compact ? 1 : 203}" y="${compact ? 128 : 35}" width="${compact ? windowWidth - 2 : windowWidth - 204}" height="${compact ? windowHeight - 141 : windowHeight - 48}" viewBox="0 0 1896 1080" preserveAspectRatio="xMidYMid slice" opacity=".14">
+<svg x="${compact ? 1 : 203}" y="${compact ? 128 : 35}" width="${compact ? windowWidth - 2 : windowWidth - 204}" height="${compact ? windowHeight - 141 : windowHeight - 48}" viewBox="0 0 1896 1080" preserveAspectRatio="xMidYMid slice" opacity=".24">
   <defs>
     <linearGradient id="petals-fade"><stop stop-color="black"/><stop offset=".35" stop-color="white"/></linearGradient>
     <mask id="petals-mask"><rect width="1896" height="1080" fill="url(#petals-fade)"/></mask>
@@ -289,11 +364,11 @@ function workbench(data, colors, compact, petals, rotateCard = true) {
 ${[17, 29, 41].map((x, index) => `<circle cx="${x}" cy="17" r="3" fill="${index ? colors.stripe : colors.accent}"/>`).join("")}
 <text x="59" y="22" fill="${colors.muted}" font-size="12">${escape(shorten(project?.name ?? "GitHub", compact ? 36 : 60))}</text>
 <text x="24" y="67" fill="${colors.muted}" font-size="12">${project?.release ? "最新版本" : "项目入口"}</text>
-<text x="24" y="100" fill="${colors.accent}" font-size="27" font-weight="650">${escape(shorten(version, 13))}</text>
+<text x="24" y="100" fill="url(#workbench-ink)" font-size="29" font-weight="750">${escape(shorten(version, 13))}</text>
 <text x="${compact ? 208 : 24}" y="${compact ? 72 : 142}" fill="${colors.ink}" font-size="14">${escape(project?.language ?? "Git")}</text>
 <text x="${compact ? 208 : 24}" y="${compact ? 96 : 165}" fill="${colors.muted}" font-size="12">${escape(project?.pushedAt?.slice(0, 10) ?? "GitHub")}</text>
 <line x1="${compact ? 22 : 202}" y1="${compact ? 126 : 51}" x2="${compact ? windowWidth - 22 : 202}" y2="${compact ? 126 : windowHeight - 22}" stroke="${colors.rule}"/>
-<text x="${compact ? 24 : 247}" y="${compact ? 165 : 80}" fill="${colors.ink}" font-size="${compact ? 21 : 25}" font-weight="600">${escape(shorten(subtitle, compact ? 17 : 21))}</text>
+<text x="${compact ? 24 : 247}" y="${compact ? 165 : 80}" fill="url(#workbench-ink)" font-size="${compact ? 21 : 25}" font-weight="750">${escape(shorten(subtitle, compact ? 17 : 21))}</text>
 <g transform="translate(${graphX} ${graphY})">
   <path d="${branch}" fill="none" stroke="${colors.muted}" stroke-width="2"/>
   <path class="flow" d="${branch}" fill="none" stroke="url(#prism)" stroke-width="2.5" filter="url(#bloom)"/>
@@ -359,63 +434,66 @@ function introduction(profile, colors, compact, settings) {
   const lines = (profile.about ?? []).flatMap((paragraph) =>
     wrapText(paragraph, width - 80, size),
   );
-  const nameSize = compact ? 30 : 32;
+  const nameSize = compact ? 34 : 38;
   const nameLines = wrapText(profile.name, width - 80, nameSize);
-  const nameBottom = 48 + Math.max(0, nameLines.length - 1) * nameSize * 1.65;
+  const nameBottom = 58 + Math.max(0, nameLines.length - 1) * nameSize * 1.65;
   const tags = (profile.focus?.tags ?? []).join("   ·   ");
   const tagLines = wrapText(tags, width - 80, compact ? 16 : 13);
   const textBottom = nameBottom + 38 + Math.max(0, lines.length - 1) * size * 1.65;
   const tagSize = compact ? 16 : 13;
-  const height = textBottom + (tagLines.length ? 35 + Math.max(0, tagLines.length - 1) * tagSize * 1.65 : 0) + 32;
+  const tagRowHeight = tagSize + 20;
+  const height = textBottom + (tagLines.length ? 40 + Math.max(0, tagLines.length - 1) * tagRowHeight : 0) + 46;
   const centered = settings.alignment === "center";
   const x = centered ? width / 2 : 36;
   const anchor = centered ? "middle" : "start";
   return svg(width, height, profile.about.join(" "), `
 ${sceneEffects(height)}
-<rect x="1" y="7" width="${width - 2}" height="${height - 8}" rx="20" fill="${colors.wash}"/>
-<rect x=".5" y=".5" width="${width - 1}" height="${height - 9}" rx="20" fill="${colors.paper}" stroke="${colors.rule}"/>
-<path d="M24 1H${width - 24}" stroke="url(#prism)" stroke-width="2"/>
-<path d="M${width - 70} 27h30v30M40 ${height - 32}H23v-18" fill="none" stroke="${colors.accent}" stroke-opacity=".4"/>
-<g font-weight="650">${textLines(nameLines, x, 48, compact ? 30 : 32, colors.ink, anchor)}</g>
+${ornamentPanel(width, height, colors, "introduction")}
+<g font-weight="750" opacity=".18" transform="translate(0 3)">${textLines(nameLines, x, 58, nameSize, colors.accent, anchor)}</g>
+<g font-weight="750">${textLines(nameLines, x, 58, nameSize, "url(#introduction-ink)", anchor)}</g>
 ${textLines(lines, x, nameBottom + 38, size, colors.ink, anchor)}
-${textLines(tagLines, x, textBottom + 35, tagSize, colors.accent, anchor)}`);
+${tagLines.map((line, index) => {
+  const labelWidth = Math.min(width - 64, Array.from(line).reduce((total, character) => total + (/[^\u0000-\u00ff]/u.test(character) ? 1.1 : .65) * tagSize, 0) + 28);
+  const labelX = centered ? (width - labelWidth) / 2 : 25;
+  const baseline = textBottom + 40 + index * tagRowHeight;
+  return `<rect x="${labelX}" y="${baseline - tagSize - 4}" width="${labelWidth}" height="${tagSize + 13}" rx="${(tagSize + 13) / 2}" fill="${colors.card}" fill-opacity=".7" stroke="url(#prism)" stroke-opacity=".65"/>${textLines([line], x, baseline, tagSize, colors.accent, anchor)}`;
+}).join("")}`);
 }
 
 function sectionHeading(title, colors, compact) {
   const width = compact ? 420 : 840;
-  const lines = wrapText(title, width - 44, 22);
-  const height = 58 + Math.max(0, lines.length - 1) * 22 * 1.65;
+  const lines = wrapText(title, width - 120, 23);
+  const height = 78 + Math.max(0, lines.length - 1) * 23 * 1.65;
   return svg(width, height, title, `
 ${sceneEffects(height)}
-<rect x="2" y="18" width="4" height="23" rx="2" fill="url(#prism)"/>
-<g font-weight="650">${textLines(lines, 20, 36, 22, colors.ink)}</g>
-<path d="M20 ${height - 7}H${width - 4}" stroke="${colors.rule}"/>
-<path d="M20 ${height - 7}H146" stroke="url(#prism)" stroke-width="2"/>`);
+${ornamentPanel(width, height, colors, "heading")}
+<path d="M28 20L44 36 28 52 12 36Z" fill="url(#glass)" stroke="url(#prism)" stroke-width="1.5"/>
+<path class="scene-spark" d="M20 36h16m-8-8v16" stroke="${colors.accent}" stroke-width="1.5"/>
+<g font-weight="750">${textLines(lines, 60, 44, 23, "url(#heading-ink)")}</g>
+${blossom(width - 36, 37, .42)}`);
 }
 
-function repositoryCard(repo, colors, compact) {
+function repositoryCard(repo, colors, compact, image, rotateCard) {
   const width = compact ? 420 : 840;
   const size = compact ? 18 : 15;
-  const titleSize = compact ? 23 : 24;
+  const titleSize = compact ? 24 : 26;
   const title = wrapText(repo.name, width - 100, titleSize);
   const description = wrapText(repo.description ?? "", width - 76, size);
-  const titleBottom = 40 + Math.max(0, title.length - 1) * titleSize * 1.65;
-  const metaY = titleBottom + 32 + description.length * size * 1.65;
+  const titleBottom = 49 + Math.max(0, title.length - 1) * titleSize * 1.65;
+  const metaY = titleBottom + 53 + description.length * size * 1.65;
   const meta = [repo.language, repo.release?.tag, repo.pushedAt ? `更新于 ${repo.pushedAt.slice(0, 10)}` : ""].filter(Boolean).join(" · ");
   const metaLines = wrapText(meta, width - 76, compact ? 15 : 13);
-  const height = metaY + metaLines.length * (compact ? 15 : 13) * 1.65 + 20;
+  const height = Math.max(compact ? 190 : 168, metaY + metaLines.length * (compact ? 15 : 13) * 1.65 + 33);
   return svg(width, height, `${repo.name} ${repo.description ?? ""} ${meta}`, `
 ${sceneEffects(height)}
-<rect x="2" y="7" width="${width - 4}" height="${height - 9}" rx="18" fill="${colors.wash}"/>
-<rect x=".5" y=".5" width="${width - 1}" height="${height - 9}" rx="18" fill="${colors.card}" stroke="${colors.rule}"/>
-<svg x="1" y="1" width="${width - 2}" height="${height - 10}" viewBox="0 0 ${width} ${height}" preserveAspectRatio="none">
-  <ellipse cx="${width - 70}" cy="${height - 10}" rx="${compact ? 160 : 260}" ry="${height}" fill="url(#violet-aura)" opacity=".12"/>
-  <path class="scene-ring" d="M${width - 200} ${height + 20}Q${width - 40} -30 ${width + 50} 40" fill="none" stroke="url(#prism)" stroke-opacity=".35"/>
-  ${fallingPetals(width, height, 3)}
+${ornamentPanel(width, height, colors, "repository")}
+<defs><linearGradient id="repository-photo-fade"><stop stop-color="black"/><stop offset="1" stop-color="white"/></linearGradient><mask id="repository-photo-mask"><rect width="1896" height="1080" fill="url(#repository-photo-fade)"/></mask></defs>
+<svg x="${width * .5}" y="4" width="${width * .5 - 8}" height="${height - 24}" viewBox="0 0 1896 1080" preserveAspectRatio="xMaxYMid slice" opacity=".15">
+  <g mask="url(#repository-photo-mask)"><image width="${rotateCard ? 1080 : 1896}" height="${rotateCard ? 1896 : 1080}" transform="${rotateCard ? "translate(0 1080) rotate(-90)" : ""}" preserveAspectRatio="xMidYMid slice" href="${image}"/></g>
 </svg>
-<path d="M20 1H${width - 20}" stroke="url(#prism)" stroke-width="2"/>
-<g font-weight="650">${textLines(title, 32, 40, compact ? 23 : 24, colors.ink)}</g>
+<g font-weight="750">${textLines(title, 32, 49, titleSize, "url(#repository-ink)")}</g>
 ${textLines(description, 32, titleBottom + 31, size, colors.muted)}
+<rect x="24" y="${metaY - 13}" width="${width - 48}" height="${metaLines.length * (compact ? 15 : 13) * 1.65 + 11}" rx="12" fill="${colors.card}" fill-opacity=".7" stroke="url(#prism)" stroke-opacity=".4"/>
 ${textLines(metaLines, 32, metaY + 5, compact ? 15 : 13, colors.accent)}
 <path d="M${width - 43} 27h13v13m-13 0 13-13" fill="none" stroke="${colors.accent}" stroke-width="1.7"/>`);
 }
@@ -429,11 +507,11 @@ function projectShowcase(data, colors, compact, image, rotateCard) {
   const baseHeight = compact ? 358 : 262;
   const size = compact ? 18 : 15;
   const lines = wrapText(description ?? "", width - 64, size);
-  const height = baseHeight + lines.length * size * 1.65 + 30;
+  const height = baseHeight + lines.length * size * 1.65 + 52;
   return svg(width, height, `${repo?.name ?? ""} ${description ?? ""}`, `
-<rect x=".5" y=".5" width="${width - 1}" height="${height - 1}" rx="18" fill="${colors.paper}" stroke="${colors.rule}"/>
+${ornamentPanel(width, height, colors, "showcase")}
 ${workbench(data, colors, compact, image, rotateCard)}
-${textLines(lines, 32, baseHeight + 14, size, colors.muted)}`);
+${textLines(lines, 32, baseHeight + 24, size, colors.ink)}`);
 }
 
 function styleImage(image, settings) {
@@ -453,8 +531,11 @@ function styleImage(image, settings) {
   );
   const disabled = settings.motion ? "" : '*{animation:none!important}';
   const petals = settings.petals ? "" : '.scene-petal,.petal{display:none}';
-  const glow = settings.glow ? "" : '[filter="url(#bloom)"]{filter:none}[fill="url(#cyan-aura)"],[fill="url(#violet-aura)"]{opacity:0}';
-  return image.replace(/<\/svg>\s*$/, `<style>text{font-family:${fonts[settings.font]}}${disabled}${petals}${glow}</style></svg>\n`);
+  const glow = settings.glow ? "" : '[filter="url(#bloom)"]{filter:none}[fill="url(#cyan-aura)"],[fill="url(#violet-aura)"],[fill="url(#rose-aura)"]{opacity:0}';
+  const intensity = settings.ornamentIntensity === 1
+    ? ".scene-lush{opacity:.25}.scene-extra{display:none}"
+    : settings.ornamentIntensity === 2 ? ".scene-lush{opacity:.65}" : "";
+  return image.replace(/<\/svg>\s*$/, `<style>text{font-family:${fonts[settings.font]}}${disabled}${petals}${glow}${intensity}</style></svg>\n`);
 }
 
 export function renderProfileImages(data, resources) {
@@ -465,7 +546,6 @@ export function renderProfileImages(data, resources) {
   const rotateCard = !settings.images.card;
   const images = {
     "badge-website.svg": badge("个人网站 ↗", 104, "#50688e"),
-    "badge-editor.svg": badge("编辑主页 ↗", 104, "#78619e"),
     "profile-header.svg": profileHeader(avatar, banner),
   };
   const featured = data.projects.find((repo) => repo.name === data.profile.featured?.repository) ?? data.projects[0];
@@ -488,7 +568,7 @@ export function renderProfileImages(data, resources) {
       if (data.projects.length)
         images[`project-showcase${suffix}.svg`] = projectShowcase(data, colors, compact, card, rotateCard);
       for (const [index, repo] of data.projects.entries())
-        if (repo !== featured) images[`repository-${index}${suffix}.svg`] = repositoryCard(repo, colors, compact);
+        if (repo !== featured) images[`repository-${index}${suffix}.svg`] = repositoryCard(repo, colors, compact, card, rotateCard);
     }
   }
   return Object.fromEntries(Object.entries(images).map(([name, image]) => [name, styleImage(image, settings)]));
@@ -503,7 +583,6 @@ export function profileBlocks(data) {
     { file: "introduction", responsive: true, alt: [profile.name, ...profile.about, ...(profile.focus?.tags ?? [])].join(" · ") },
     { links: [
       { file: "badge-website", url: profile.website, alt: "个人网站" },
-      { file: "badge-editor", url: new URL("editor.html", profile.website).href, alt: "可视化编辑 GitHub 主页" },
     ] },
   ];
   if (profile.technologies.length) blocks.push({ file: "stack", dark: true, width: 416, alt: profile.technologies.join(" · ") });

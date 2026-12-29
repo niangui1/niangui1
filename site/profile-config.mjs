@@ -1,13 +1,14 @@
 export const readmeDefaults = {
-  accent: "#b699ff",
-  secondary: "#83efff",
-  petalColor: "#f5a7d8",
+  accent: "#b77bff",
+  secondary: "#5ee9ff",
+  petalColor: "#ff7fc8",
   font: "modern",
   bioSize: 16,
   alignment: "center",
   motion: true,
   petals: true,
   glow: true,
+  ornamentIntensity: 3,
   showContributions: true,
   showProgress: true,
   sectionTitles: { projects: "正在构建", contributions: "贡献轨迹" },
@@ -33,6 +34,8 @@ export function normalizeReadme(value = {}) {
     result.bioSize = Math.max(13, Math.min(22, value.bioSize));
   if (["left", "center"].includes(value?.alignment))
     result.alignment = value.alignment;
+  if ([1, 2, 3].includes(value?.ornamentIntensity))
+    result.ornamentIntensity = value.ornamentIntensity;
   for (const key of ["motion", "petals", "glow", "showContributions", "showProgress"])
     if (typeof value?.[key] === "boolean") result[key] = value[key];
   for (const key of Object.keys(result.images)) {

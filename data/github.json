@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "generatedAt": "2026-12-29T10:00:00.000Z",
-  "rendererVersion": "2950831ce88d2c215499603b0812a6568220ced0005ab3051b21091f37c49680",
+  "rendererVersion": "ac30dad71799a708c76e3adcf8416f8dd5bb895f8dee773d6188499043aef6a2",
   "profile": {
     "login": "niangui1",
     "name": "念归",
@@ -36,15 +36,16 @@
       "Try"
     ],
     "readme": {
-      "accent": "#b699ff",
-      "secondary": "#83efff",
-      "petalColor": "#f5a7d8",
+      "accent": "#b77bff",
+      "secondary": "#5ee9ff",
+      "petalColor": "#ff7fc8",
       "font": "modern",
       "bioSize": 16,
       "alignment": "center",
       "motion": true,
       "petals": true,
       "glow": true,
+      "ornamentIntensity": 3,
       "showContributions": true,
       "showProgress": true,
       "sectionTitles": {
