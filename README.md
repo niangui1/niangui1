@@ -30,8 +30,8 @@
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/contributions-dark.svg?v=ed503853df8a">
-    <img src="./assets/contributions.svg?v=9f55f8b3aaa6" width="100%" alt="我的真实 GitHub 贡献记录与朱红色贪吃蛇动画">
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/contributions-dark.svg?v=d762391f92e5">
+    <img src="./assets/contributions.svg?v=979be0e5b6ad" width="100%" alt="我的真实 GitHub 贡献记录与朱红色贪吃蛇动画">
   </picture>
 </p>
 
