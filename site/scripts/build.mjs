@@ -1,59 +1,24 @@
 import { readFile, writeFile, mkdir, cp } from "node:fs/promises";
+import { createHash } from "node:crypto";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
-const root = fileURLToPath(new URL("../", import.meta.url));
+const root = fileURLToPath(new URL("../../", import.meta.url));
+const site = path.join(root, "site");
 const output = path.join(root, "_site");
-const sourceDirectory = process.env.PROFILE_SOURCE_DIR;
-let data;
-let avatar;
-
-if (sourceDirectory) {
-  data = JSON.parse(
-    await readFile(path.join(sourceDirectory, "data/github.json"), "utf8"),
-  );
-  avatar = await readFile(path.join(sourceDirectory, "assets/avatar.jpg"));
-} else {
-  const headers = {
-    Accept: "application/vnd.github+json",
-    "User-Agent": "niangui1-website-build",
-  };
-  if (process.env.GITHUB_TOKEN)
-    headers.Authorization = `Bearer ${process.env.GITHUB_TOKEN}`;
-  async function getApi(endpoint) {
-    const response = await fetch(
-      `https://api.github.com/repos/niangui1/niangui1/${endpoint}`,
-      {
-        headers,
-        signal: AbortSignal.timeout(30_000),
-      },
-    );
-    if (!response.ok)
-      throw new Error(`Profile source returned HTTP ${response.status}`);
-    return response.json();
-  }
-  const commit = await getApi("commits/main");
-  const [content, image] = await Promise.all([
-    getApi(`contents/data/github.json?ref=${commit.sha}`),
-    getApi(`contents/assets/avatar.jpg?ref=${commit.sha}`),
-  ]);
-  if (content.encoding !== "base64" || image.encoding !== "base64") {
-    throw new Error("Unexpected profile source encoding");
-  }
-  data = JSON.parse(Buffer.from(content.content, "base64").toString("utf8"));
-  avatar = Buffer.from(image.content, "base64");
-}
-
+const data = JSON.parse(
+  await readFile(path.join(root, "data/github.json"), "utf8"),
+);
 if (
-  data.schemaVersion !== 1 ||
+  ![1, 2].includes(data.schemaVersion) ||
   !Array.isArray(data.projects) ||
-  !Array.isArray(data.featured.banks)
+  !data.profile
 ) {
   throw new Error("Unexpected profile data structure");
 }
-const { profile, projects, featured } = data;
+const { profile, projects } = data;
 const project = projects.find(
-  (repo) => repo.name === profile.featured.repository,
+  (repo) => repo.name === profile.featured?.repository,
 );
 const escape = (value) =>
   String(value)
@@ -61,14 +26,42 @@ const escape = (value) =>
     .replaceAll("<", "&lt;")
     .replaceAll(">", "&gt;")
     .replaceAll('"', "&quot;");
-let html = (await readFile(path.join(root, "index.html"), "utf8")).replaceAll(
-  "念归",
-  escape(profile.name),
+const assets = new Map(
+  await Promise.all(
+    ["avatar.jpg", "workbench-compact.svg"].map(async (file) => {
+      const content = await readFile(path.join(root, "assets", file));
+      return [
+        file,
+        {
+          content,
+          hash: createHash("sha256").update(content).digest("hex").slice(0, 12),
+        },
+      ];
+    }),
+  ),
 );
+const assetUrl = (file) => `./assets/${file}?v=${assets.get(file).hash}`;
+const github = `https://github.com/${encodeURIComponent(profile.login)}`;
+let html = await readFile(path.join(site, "index.html"), "utf8");
+const values = {
+  name: profile.name,
+  login: profile.login,
+  description: profile.about.join(" "),
+  website: profile.website,
+  avatarUrl: new URL(
+    `assets/avatar.jpg?v=${assets.get("avatar.jpg").hash}`,
+    profile.website,
+  ).href,
+  github,
+  source: `${github}/${encodeURIComponent(profile.login)}/tree/main/site`,
+};
+for (const [key, value] of Object.entries(values))
+  html = html.replaceAll(`{{${key}}}`, escape(value));
+html = html.replaceAll("./assets/avatar.jpg", assetUrl("avatar.jpg"));
 
 function replaceContent(name, content) {
   const expression = new RegExp(
-    `(<!-- content:${name}:start -->)[\\s\\S]*?(<!-- content:${name}:end -->)`,
+    `(<!-- content:${name}:start -->)[\s\S]*?(<!-- content:${name}:end -->)`,
   );
   if (!expression.test(html))
     throw new Error(`Missing website template section ${name}`);
@@ -103,91 +96,62 @@ replaceContent(
 );
 
 const release = project?.release
-  ? `<a href="${escape(project.release.url)}">最新版本 ${escape(project.release.tag)}</a> · `
+  ? `<a class="button button-primary" href="${escape(project.release.url)}">查看最新版本 ${escape(project.release.tag)} <span aria-hidden="true">↗</span></a>`
   : "";
 replaceContent(
   "featured",
   project
-    ? `<div class="project-copy">
-  <p class="project-platform">ANDROID <span aria-hidden="true">/</span> FLUTTER</p>
-  <h3 id="try-title"><span class="project-name" lang="en">${escape(project.name)}<span>.</span></span><span class="project-subtitle">${escape(profile.featured.subtitle)}</span></h3>
-  <p class="project-description">${escape(profile.featured.description)}</p>
-  <ul class="project-features">${profile.featured.features.map((item) => `<li><span>${escape(item.title)}</span>${escape(item.detail)}</li>`).join("")}</ul>
-  <div class="project-actions">
-    <a class="button button-primary" href="${escape(project.url)}/releases/latest">下载 Android 版 <span aria-hidden="true">↓</span></a>
-    <a class="text-link" href="${escape(project.url)}">查看源码 <span aria-hidden="true">↗</span></a>
+    ? `<article class="project-card" aria-labelledby="featured-title">
+  <div class="project-copy">
+    <p class="project-platform">${escape([project.language, profile.featured.platform].filter(Boolean).join(" · "))}</p>
+    <h3 id="featured-title"><span class="project-name" lang="en">${escape(project.name)}</span><span class="project-subtitle">${escape(profile.featured.subtitle)}</span></h3>
+    <p class="project-description">${escape(profile.featured.description)}</p>
+    <ul class="project-features">${profile.featured.features.map((item) => `<li><span>${escape(item.title)}</span>${escape(item.detail)}</li>`).join("")}</ul>
+    <div class="project-actions">${release}<a class="text-link" href="${escape(project.url)}">查看源码 <span aria-hidden="true">↗</span></a></div>
+    <p class="project-release">更新于 <time datetime="${escape(project.pushedAt)}">${escape(project.pushedAt.slice(0, 10))}</time></p>
   </div>
-  <p class="project-release">${release}更新于 <time datetime="${project.pushedAt}">${project.pushedAt.slice(0, 10)}</time></p>
-</div>`
+  <a class="project-visual" href="${escape(project.url)}" aria-label="查看 ${escape(project.name)} 源码"><img src="${assetUrl("workbench-compact.svg")}" width="420" height="358" alt="Git 工作台的动态示意，展示版本、技术和工作流" loading="lazy"></a>
+</article>`
     : "",
 );
-
-const colors = [
-  "#696257",
-  "#9b816d",
-  "#ad4b3b",
-  "#636d67",
-  "#7f8067",
-  "#a68f7a",
-];
-const maximum = Math.max(1, ...featured.banks.map((bank) => bank.questions));
-const columns = featured.banks
-  .map(
-    (
-      bank,
-      index,
-    ) => `<a class="bank-column" role="listitem" style="--count:${bank.questions}; --bar-color:${colors[index % colors.length]}" href="${escape(bank.url)}" aria-label="${escape(bank.title)}，${bank.questions} 题，查看题库">
-  <span class="bar-space"><span class="bar"><span class="bar-value">${bank.questions}</span></span></span><span class="bar-label">${escape(bank.label)}</span>
-</a>`,
-  )
-  .join("\n");
-replaceContent(
-  "bank",
-  project
-    ? `<div class="bank-panel">
-  <div class="bank-heading">
-    <div><p class="section-kicker">QUESTION BANK</p><h4>题库，装进口袋。</h4></div>
-    <span class="bank-total"><strong>${featured.totalQuestions}</strong><span>道题 · ${featured.banks.length} 个科目</span></span>
-  </div>
-  <div class="bank-chart" role="list" aria-label="题库各科题数，点击查看对应题库" style="--bank-max:${maximum}; --bank-columns:${Math.min(6, featured.banks.length)}">${columns}</div>
-  <a class="bank-link" href="${escape(project.url)}/tree/${encodeURIComponent(project.branch)}/${profile.featured.bankPath.split("/").map(encodeURIComponent).join("/")}">点击柱形查看题库 <span aria-hidden="true">↗</span></a>
-</div>`
-    : "",
-);
-
-replaceContent(
-  "projects",
-  `<div class="repository-list" aria-label="其他开源项目，按最近更新排序">
-${projects
-  .filter((repo) => repo.name !== project?.name)
+const otherProjects = projects.filter((repo) => repo.name !== project?.name);
+const projectList = otherProjects
   .map((repo) => {
-    const releaseLink = repo.release
+    const version = repo.release
       ? ` · <a href="${escape(repo.release.url)}">${escape(repo.release.tag)}</a>`
       : "";
     return `<article class="repository-item">
   <div><h3><a href="${escape(repo.url)}">${escape(repo.name)} <span aria-hidden="true">↗</span></a></h3><p>${escape(repo.description)}</p></div>
-  <p class="repository-meta">${repo.language ? escape(repo.language) + " · " : ""}<time datetime="${repo.pushedAt}">${repo.pushedAt.slice(0, 10)}</time>${releaseLink}</p>
+  <p class="repository-meta">${repo.language ? escape(repo.language) + " · " : ""}<time datetime="${escape(repo.pushedAt)}">${escape(repo.pushedAt.slice(0, 10))}</time>${version}</p>
 </article>`;
   })
-  .join("\n")}
-</div>`,
+  .join("\n");
+replaceContent(
+  "projects",
+  otherProjects.length
+    ? `<div class="repository-list" aria-label="公开项目，按最近更新排序">${projectList}</div>`
+    : project
+      ? ""
+      : '<p class="empty-state">公开项目更新后会显示在这里。</p>',
 );
 
-await mkdir(output, { recursive: true });
-await cp(path.join(root, "assets"), path.join(output, "assets"), {
+await mkdir(path.join(output, "assets"), { recursive: true });
+await cp(path.join(site, "assets"), path.join(output, "assets"), {
   recursive: true,
 });
-for (const file of [
-  "styles.css",
-  "script.js",
-  ".nojekyll",
-  "robots.txt",
-  "sitemap.xml",
-]) {
-  await cp(path.join(root, file), path.join(output, file));
-}
-await writeFile(path.join(output, "assets/avatar.jpg"), avatar);
+for (const file of ["styles.css", "script.js", ".nojekyll"])
+  await cp(path.join(site, file), path.join(output, file));
+for (const [file, { content }] of assets)
+  await writeFile(path.join(output, "assets", file), content);
 await writeFile(path.join(output, "index.html"), html);
+await writeFile(
+  path.join(output, "robots.txt"),
+  `User-agent: *\nAllow: /\n\nSitemap: ${new URL("sitemap.xml", profile.website).href}\n`,
+);
+await writeFile(
+  path.join(output, "sitemap.xml"),
+  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>${escape(profile.website)}</loc></url></urlset>\n`,
+);
 console.log(
-  `Built website from shared profile content, ${projects.length} projects, ${featured.totalQuestions} questions.`,
+  `Built website from local profile data, ${projects.length} public projects.`,
 );

@@ -3,7 +3,8 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "sync": "node scripts/sync-profile.mjs"
+    "sync": "node scripts/sync-profile.mjs",
+    "build": "node site/scripts/build.mjs"
   },
   "engines": {
     "node": ">=24"

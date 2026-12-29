@@ -32,10 +32,3 @@ export async function githubJson(path, { allowNotFound = false } = {}) {
     throw new Error("GitHub API " + response.status + " for " + path);
   }
 }
-
-export function decodeFile(file) {
-  if (file.encoding !== "base64" || typeof file.content !== "string") {
-    throw new Error("GitHub did not return the expected file content");
-  }
-  return Buffer.from(file.content, "base64").toString("utf8");
-}

@@ -14,14 +14,6 @@
   font-display: swap;
 }
 
-@font-face {
-  font-family: "Cormorant Garamond";
-  src: url("./assets/fonts/cormorant-garamond.woff2") format("woff2");
-  font-style: normal;
-  font-weight: 300 700;
-  font-display: swap;
-}
-
 :root {
   color-scheme: light;
   --paper: #f8f3e8;
@@ -386,14 +378,6 @@ h1 em::after {
   margin-bottom: 36px;
 }
 
-.section-kicker {
-  color: var(--muted);
-  font-size: 10px;
-  font-weight: 500;
-  letter-spacing: .18em;
-  line-height: 1.5;
-}
-
 h2 {
   font: 600 34px/1.5 var(--serif);
   letter-spacing: .03em;
@@ -427,13 +411,14 @@ h2 {
 
 .project-card {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr);
   border: 1px solid #d7ccba;
   background: var(--sheet);
 }
 
 .project-copy {
   padding: 42px 43px 43px;
+  min-width: 0;
 }
 
 .project-platform {
@@ -442,27 +427,19 @@ h2 {
   letter-spacing: .15em;
 }
 
-.project-platform span {
-  margin-inline: 10px;
-  color: #aa9d87;
-}
-
 .project-name {
   display: block;
-  font: 500 100px/.98 "Cormorant Garamond", Georgia, serif;
-  letter-spacing: -.05em;
+  font: 600 clamp(28px, 3vw, 39px)/1.2 "DM Sans", sans-serif;
+  letter-spacing: -.04em;
+  overflow-wrap: anywhere;
   margin-top: 16px;
-}
-
-.project-name span {
-  color: var(--red);
 }
 
 .project-subtitle {
   display: block;
-  font: 600 24px/1.55 var(--serif);
-  letter-spacing: .07em;
-  margin-top: 8px;
+  font: 500 20px/1.55 var(--serif);
+  letter-spacing: .03em;
+  margin-top: 12px;
 }
 
 .project-description {
@@ -512,131 +489,19 @@ h2 {
   font-size: 12px;
 }
 
-.bank-panel {
-  background: #eee5d3;
-  padding: 46px 34px 30px;
+.project-visual {
   display: flex;
-  flex-direction: column;
+  align-items: center;
   justify-content: center;
-  border-left: 1px solid #d7ccba;
-  position: relative;
-  overflow: hidden;
+  min-width: 0;
+  padding: 28px;
+  border-left: 1px solid var(--line);
+  background: #eee8db;
 }
 
-.bank-panel::before {
-  content: "";
-  position: absolute;
-  pointer-events: none;
-  inset: 0;
-  background: repeating-linear-gradient(90deg, transparent 0 18px, #fff7dd55 18px 19px);
-  mask-image: linear-gradient(#0008, transparent 65%);
-}
-
-.bank-panel > * {
-  position: relative;
-}
-
-.bank-heading {
-  display: flex;
-  justify-content: space-between;
-  gap: 12px;
-  align-items: flex-start;
-}
-
-.bank-heading h4 {
-  font: 500 21px/1.5 var(--serif);
-  letter-spacing: .02em;
-  margin-top: 10px;
-}
-
-.bank-total {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  white-space: nowrap;
-}
-
-.bank-total strong {
-  font: 500 59px/.95 "Cormorant Garamond", Georgia, serif;
-  letter-spacing: -.025em;
-}
-
-.bank-total > span {
-  font-size: 10px;
-  color: var(--muted);
-  margin-top: 7px;
-}
-
-.bank-chart {
-  display: grid;
-  grid-template-columns: repeat(var(--bank-columns, 6), minmax(0, 1fr));
-  gap: 12px;
-  margin-top: 44px;
-}
-
-.bank-column {
-  display: block;
-  text-align: center;
-  transition: color 180ms;
-}
-
-.bar-space {
-  height: 180px;
-  display: flex;
-  align-items: flex-end;
-  justify-content: center;
-  border-bottom: 1px solid #b7a990;
-}
-
-.bar {
-  width: 65%;
-  height: calc(var(--count) / var(--bank-max, 110) * 149px);
-  background: repeating-linear-gradient(89deg, #fff3dc14 0 1px, transparent 1px 3px, #221b130d 3px 4px), linear-gradient(0deg, #fff1d22b, transparent), var(--bar-color);
-  position: relative;
-  transform-origin: bottom;
-  transition: filter 180ms, transform 180ms;
-}
-
-.bar-value {
-  position: absolute;
-  bottom: calc(100% + 10px);
-  left: -50%;
-  width: 200%;
-  color: var(--ink);
-  font-size: 14px;
-  font-weight: 500;
-  line-height: 1;
-}
-
-.bar-label {
-  display: block;
-  font-size: 11px;
-  margin-top: 13px;
-  color: #5c554a;
-  white-space: nowrap;
-}
-
-.bank-column:hover .bar, .bank-column:focus-visible .bar {
-  transform: scaleX(1.08);
-  filter: brightness(.86);
-}
-
-.bank-column:hover .bar-label {
-  color: var(--red-dark);
-}
-
-.bank-link {
-  display: flex;
-  justify-content: space-between;
-  border-top: 1px solid #cabda5;
-  padding-top: 16px;
-  margin-top: 33px;
-  font-size: 11px;
-  color: #6b6255;
-}
-
-.bank-link:hover {
-  color: var(--red-dark);
+.project-visual img {
+  width: 420px;
+  border-radius: 16px;
 }
 
 .about-section {
@@ -752,34 +617,7 @@ h2 {
   .project-copy {
     padding: 33px 27px;
   }
-  .bank-panel {
-    padding-inline: 27px;
-  }
-  .bank-heading {
-    flex-direction: column;
-    gap: 23px;
-  }
-  .bank-total {
-    flex-direction: row;
-    align-items: baseline;
-    gap: 11px;
-  }
-  .bank-total strong {
-    font-size: 47px;
-  }
-  .bank-chart {
-    margin-top: 19px;
-    gap: 8px;
-  }
-  .bar-space {
-    height: 154px;
-  }
-  .bar {
-    height: calc(var(--count) / var(--bank-max, 110) * 126px);
-  }
-  .bank-link {
-    margin-top: 28px;
-  }
+
   .project-features li {
     font-size: 11px;
     gap: 10px;
@@ -891,9 +729,7 @@ h2 {
   .section-heading {
     margin-bottom: 25px;
   }
-  .section-kicker {
-    font-size: 8px;
-  }
+
   h2 {
     font-size: 26px;
     margin-top: 10px;
@@ -913,11 +749,11 @@ h2 {
     font-size: 9px;
   }
   .project-name {
-    font-size: 88px;
+    font-size: clamp(25px, 7vw, 34px);
     margin-top: 11px;
   }
   .project-subtitle {
-    font-size: 23px;
+    font-size: 20px;
     margin-top: 6px;
   }
   .project-description {
@@ -943,53 +779,12 @@ h2 {
     padding: 10px 18px;
     gap: 22px;
   }
-  .bank-panel {
+  .project-visual {
     border-left: 0;
-    border-top: 1px solid #d7ccba;
-    padding: 29px 25px 24px;
+    border-top: 1px solid var(--line);
+    padding: 24px;
   }
-  .bank-heading {
-    flex-direction: row;
-    gap: 10px;
-  }
-  .bank-heading h4 {
-    font-size: 18px;
-    margin-top: 8px;
-  }
-  .bank-total {
-    flex-direction: column;
-    align-items: flex-end;
-    gap: 0;
-  }
-  .bank-total strong {
-    font-size: 49px;
-  }
-  .bank-total > span {
-    font-size: 9px;
-    margin-top: 6px;
-  }
-  .bank-chart {
-    margin-top: 29px;
-    gap: 8px;
-  }
-  .bar-space {
-    height: 164px;
-  }
-  .bar {
-    width: 67%;
-    height: calc(var(--count) / var(--bank-max, 110) * 135px);
-  }
-  .bar-value {
-    font-size: 13px;
-  }
-  .bar-label {
-    font-size: 10px;
-  }
-  .bank-link {
-    padding-top: 14px;
-    margin-top: 25px;
-    font-size: 10px;
-  }
+
   .about-section {
     padding-block: 50px;
     grid-template-columns: 1fr;
@@ -1074,12 +869,7 @@ h2 {
   .project-copy {
     padding-inline: 22px;
   }
-  .bank-panel {
-    padding-inline: 21px;
-  }
-  .bank-heading h4 {
-    font-size: 17px;
-  }
+
   .project-features li {
     font-size: 11px;
     gap: 12px;
@@ -1119,14 +909,11 @@ h2 {
   body::before, .petal, .portrait-curtain {
     display: none;
   }
-  .button, .bar {
+  .button {
     border: 1px solid ButtonText;
   }
-  .bar {
-    background: CanvasText;
-  }
-}
 
+}
 
 .project-release {
   margin-top: 23px;

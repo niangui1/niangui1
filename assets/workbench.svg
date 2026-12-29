@@ -1,68 +1,52 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="840" height="282" viewBox="0 0 840 282" role="img">
-<title>Try 与 git-workspace-studio 的动态工作台</title>
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="262" viewBox="0 0 840 262" role="img">
+<title>git-workspace-studio · Git 工作台动态示意</title>
 <style>text{font-family:"Segoe UI","Microsoft YaHei",sans-serif}</style>
 
 <defs>
   <linearGradient id="paper" x2="1" y2="1"><stop stop-color="#f7f3e7"/><stop offset="1" stop-color="#e9e2d5"/></linearGradient>
   <pattern id="stripes" width="24" height="64" patternUnits="userSpaceOnUse"><rect width="23" height="64" fill="#c2b7a5" opacity=".2"/></pattern>
-  <clipPath id="frame"><rect width="840" height="282" rx="18"/></clipPath>
+  <clipPath id="frame"><rect width="840" height="262" rx="18"/></clipPath>
 </defs>
 <style>
   .flow{stroke-dasharray:4 13;animation:flow 2.5s linear infinite}
-  .petal{animation:drift 9s ease-in-out infinite}
-  .petal-second{animation-delay:-4s;animation-duration:12s}
   .pulse{animation:pulse 4s ease-in-out infinite}
+  .petal{animation:drift 10s ease-in-out infinite}
   @keyframes flow{to{stroke-dashoffset:-68}}
-  @keyframes drift{0%{transform:translate(0,0) rotate(0deg);opacity:0}15%{opacity:.65}85%{opacity:.65}100%{transform:translate(-42px,86px) rotate(120deg);opacity:0}}
   @keyframes pulse{50%{opacity:.25}}
-  @media(prefers-reduced-motion:reduce){.flow,.petal,.pulse{animation:none}.petal{opacity:.4}}
+  @keyframes drift{0%{transform:translate(0,0) rotate(0deg);opacity:0}15%{opacity:.65}85%{opacity:.65}100%{transform:translate(-36px,78px) rotate(120deg);opacity:0}}
+  @media(prefers-reduced-motion:reduce){.flow,.pulse,.petal{animation:none}.petal{opacity:.4}}
 </style>
 <g clip-path="url(#frame)">
-<rect width="840" height="282" fill="url(#paper)"/>
+<rect width="840" height="262" fill="url(#paper)"/>
 <rect width="840" height="62" fill="url(#stripes)"/>
-<path d="M680 0 Q714 38 750 29 T815 73 M730 32 L733 51 M771 38 L775 15" fill="none" stroke="#353532" stroke-width="2.2" opacity=".5"/>
-<g transform="translate(754 23) scale(0.9)">
-<ellipse cy="-5.5" rx="3.8" ry="6" transform="rotate(0)" fill="#ad4b3f" opacity=".8"/><ellipse cy="-5.5" rx="3.8" ry="6" transform="rotate(72)" fill="#ad4b3f" opacity=".8"/><ellipse cy="-5.5" rx="3.8" ry="6" transform="rotate(144)" fill="#ad4b3f" opacity=".8"/><ellipse cy="-5.5" rx="3.8" ry="6" transform="rotate(216)" fill="#ad4b3f" opacity=".8"/><ellipse cy="-5.5" rx="3.8" ry="6" transform="rotate(288)" fill="#ad4b3f" opacity=".8"/>
-<circle r="2" fill="#f7f3e7"/>
-</g><g transform="translate(729 43) scale(0.65)">
-<ellipse cy="-5.5" rx="3.8" ry="6" transform="rotate(0)" fill="#ad4b3f" opacity=".8"/><ellipse cy="-5.5" rx="3.8" ry="6" transform="rotate(72)" fill="#ad4b3f" opacity=".8"/><ellipse cy="-5.5" rx="3.8" ry="6" transform="rotate(144)" fill="#ad4b3f" opacity=".8"/><ellipse cy="-5.5" rx="3.8" ry="6" transform="rotate(216)" fill="#ad4b3f" opacity=".8"/><ellipse cy="-5.5" rx="3.8" ry="6" transform="rotate(288)" fill="#ad4b3f" opacity=".8"/>
-<circle r="2" fill="#f7f3e7"/>
-</g><g transform="translate(786 58) scale(0.78)">
-<ellipse cy="-5.5" rx="3.8" ry="6" transform="rotate(0)" fill="#ad4b3f" opacity=".8"/><ellipse cy="-5.5" rx="3.8" ry="6" transform="rotate(72)" fill="#ad4b3f" opacity=".8"/><ellipse cy="-5.5" rx="3.8" ry="6" transform="rotate(144)" fill="#ad4b3f" opacity=".8"/><ellipse cy="-5.5" rx="3.8" ry="6" transform="rotate(216)" fill="#ad4b3f" opacity=".8"/><ellipse cy="-5.5" rx="3.8" ry="6" transform="rotate(288)" fill="#ad4b3f" opacity=".8"/>
+<g transform="translate(28 28)">
+<rect width="784" height="206" rx="12" fill="#fffdf6" stroke="#cec7b7"/>
+<line y1="34" y2="34" x2="784" stroke="#cec7b7"/>
+<circle cx="17" cy="17" r="3" fill="#ad4b3f"/><circle cx="29" cy="17" r="3" fill="#c2b7a5"/><circle cx="41" cy="17" r="3" fill="#c2b7a5"/>
+<text x="59" y="22" fill="#716f65" font-size="12">git-workspace-studio</text>
+<text x="24" y="67" fill="#716f65" font-size="12">最新版本</text>
+<text x="24" y="100" fill="#ad4b3f" font-size="27" font-weight="650">v0.4.2</text>
+<text x="24" y="142" fill="#353532" font-size="14">TypeScript</text>
+<text x="24" y="165" fill="#716f65" font-size="12">2026-12-29</text>
+<line x1="202" y1="51" x2="202" y2="184" stroke="#cec7b7"/>
+<text x="247" y="80" fill="#353532" font-size="25" font-weight="600">编辑器里的 Git 工作台</text>
+<g transform="translate(250 132)">
+  <path d="M0 0 H476 M80.92 0 Q109.48 0 128.52 -25 H347.48 Q366.52 -25 395.08 0" fill="none" stroke="#716f65" stroke-width="2"/>
+  <path class="flow" d="M0 0 H476 M80.92 0 Q109.48 0 128.52 -25 H347.48 Q366.52 -25 395.08 0" fill="none" stroke="#ad4b3f" stroke-width="2.5"/>
+  <circle cx="0" r="5" fill="#fffdf6" stroke="#353532" stroke-width="2"/>
+<text x="0" y="32" text-anchor="middle" fill="#716f65" font-size="14">提交可视化</text>
+<circle cx="238" r="5" fill="#fffdf6" stroke="#353532" stroke-width="2"/>
+<text x="238" y="32" text-anchor="middle" fill="#716f65" font-size="14">差异对比</text>
+<circle cx="476" r="5" fill="#fffdf6" stroke="#353532" stroke-width="2"/>
+<text x="476" y="32" text-anchor="middle" fill="#716f65" font-size="14">工作现场</text>
+  <circle class="pulse" cx="238" cy="-25" r="5" fill="#ad4b3f"/>
+</g>
+</g>
+<path d="M692 0 Q742 33 799 11 M749 20 L760 42" stroke="#353532" stroke-width="2" fill="none" opacity=".45"/>
+<g transform="translate(757 26)">
+<ellipse cy="-5" rx="3.5" ry="5.5" transform="rotate(0)" fill="#ad4b3f" opacity=".8"/><ellipse cy="-5" rx="3.5" ry="5.5" transform="rotate(72)" fill="#ad4b3f" opacity=".8"/><ellipse cy="-5" rx="3.5" ry="5.5" transform="rotate(144)" fill="#ad4b3f" opacity=".8"/><ellipse cy="-5" rx="3.5" ry="5.5" transform="rotate(216)" fill="#ad4b3f" opacity=".8"/><ellipse cy="-5" rx="3.5" ry="5.5" transform="rotate(288)" fill="#ad4b3f" opacity=".8"/>
 <circle r="2" fill="#f7f3e7"/>
 </g>
-<path d="M206 137 C260 137 260 170 300 170 S310 150 338 150" fill="none" stroke="#cec7b7" stroke-width="2"/>
-<path class="flow" d="M206 137 C260 137 260 170 300 170 S310 150 338 150" fill="none" stroke="#ad4b3f" stroke-linecap="round" stroke-width="3"/>
-<g transform="translate(56 26)">
-  <rect width="150" height="226" rx="22" fill="#353532"/>
-  <rect x="5" y="5" width="140" height="216" rx="18" fill="#fffdf6"/>
-  <rect x="54" y="10" width="42" height="5" rx="2.5" fill="#cec7b7"/>
-  <text x="20" y="55" fill="#353532" font-size="27" font-weight="650">Try</text>
-  <text x="20" y="77" fill="#716f65" font-size="12">v1.1.0</text>
-  <text x="20" y="105" fill="#ad4b3f" font-size="15" font-weight="600">6 科 · 520 题</text>
-  <rect x="21" y="123.83636363636364" width="11" height="45.163636363636364" rx="3" fill="#716f65"/>
-<rect x="39" y="134.70909090909092" width="11" height="34.29090909090909" rx="3" fill="#dbc0b1"/>
-<rect x="57" y="123" width="11" height="46" rx="3" fill="#716f65"/>
-<rect x="75" y="129.27272727272728" width="11" height="39.72727272727273" rx="3" fill="#dbc0b1"/>
-<rect x="93" y="137.21818181818182" width="11" height="31.78181818181818" rx="3" fill="#716f65"/>
-<rect x="111" y="148.5090909090909" width="11" height="20.49090909090909" rx="3" fill="#dbc0b1"/>
-  <line x1="20" y1="179" x2="128" y2="179" stroke="#cec7b7"/>
-  <text x="20" y="201" fill="#716f65" font-size="13">离线练习</text>
-</g>
-<g transform="translate(338 63)">
-  <rect width="446" height="170" rx="12" fill="#fffdf6" stroke="#cec7b7"/>
-  <line y1="31" y2="31" x2="446" stroke="#cec7b7"/>
-  <circle cx="17" cy="16" r="3" fill="#ad4b3f"/>
-  <circle cx="29" cy="16" r="3" fill="#c2b7a5"/>
-  <circle cx="41" cy="16" r="3" fill="#716f65"/>
-  <text x="23" y="66" fill="#353532" font-size="24" font-weight="650">git-workspace-studio</text>
-  <text x="23" y="91" fill="#716f65" font-size="13">TypeScript · v0.4.0</text>
-  <path d="M29 129 H416 M75 129 Q95 129 104 114 H360" stroke="#716f65" fill="none" stroke-width="2"/>
-  <path class="flow" d="M29 129 H416" stroke="#ad4b3f" fill="none" stroke-width="2"/>
-  <circle cx="30" cy="129" r="5" fill="#fffdf6" stroke="#353532" stroke-width="2"/><circle cx="75" cy="129" r="5" fill="#fffdf6" stroke="#353532" stroke-width="2"/><circle cx="416" cy="129" r="5" fill="#fffdf6" stroke="#353532" stroke-width="2"/>
-  <circle class="pulse" cx="360" cy="114" r="5" fill="#ad4b3f"/>
-</g>
-<g transform="translate(709 91)"><path class="petal" d="M0 0 Q-8-5-3-13 Q6-13 0 0" fill="#ad4b3f"/></g>
-<g transform="translate(807 126)"><path class="petal petal-second" d="M0 0 Q-8-5-3-13 Q6-13 0 0" fill="#ad4b3f"/></g>
+<g transform="translate(796 66)"><path class="petal" d="M0 0 Q-8-5-3-13 Q6-13 0 0" fill="#ad4b3f"/></g>
 </g>
 </svg>
