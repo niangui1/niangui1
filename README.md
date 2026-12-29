@@ -35,10 +35,10 @@
 <p align="center">
 <a href="https://github.com/niangui1/git-workspace-studio">
 <picture>
-  <source media="(max-width: 630px) and (prefers-color-scheme: dark), (min-width: 768px) and (max-width: 929px) and (prefers-color-scheme: dark)" srcset="./assets/project-showcase-compact-dark.svg?v=bfbe7d8bfcb4">
-  <source media="(max-width: 630px), (min-width: 768px) and (max-width: 929px)" srcset="./assets/project-showcase-compact.svg?v=b266b0b16e7b">
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/project-showcase-dark.svg?v=f2690de4d50f">
-  <img src="./assets/project-showcase.svg?v=eee743b055db" width="100%" alt="git-workspace-studio · 在编辑器里可视化 Git 与团队提交，查看 Gerrit patch set 差异，并恢复开发工作现场。 · JavaScript · v0.5.1 · 2026-12-29">
+  <source media="(max-width: 630px) and (prefers-color-scheme: dark), (min-width: 768px) and (max-width: 929px) and (prefers-color-scheme: dark)" srcset="./assets/project-showcase-compact-dark.svg?v=08aa9a1170fd">
+  <source media="(max-width: 630px), (min-width: 768px) and (max-width: 929px)" srcset="./assets/project-showcase-compact.svg?v=24a6a268236c">
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/project-showcase-dark.svg?v=2eacb940c316">
+  <img src="./assets/project-showcase.svg?v=6cadc14d1d3a" width="100%" alt="git-workspace-studio · 在编辑器里可视化 Git 与团队提交，查看 Gerrit patch set 差异，并恢复开发工作现场。 · JavaScript · v0.6.0 · 2026-12-29">
 </picture>
 </a>
 </p>
@@ -54,18 +54,18 @@
 
 <p align="center">
 <picture>
-  <source media="(max-width: 630px) and (prefers-color-scheme: dark), (min-width: 768px) and (max-width: 929px) and (prefers-color-scheme: dark)" srcset="./assets/year-progress-compact-dark.svg?v=4cafc75c3fec">
-  <source media="(max-width: 630px), (min-width: 768px) and (max-width: 929px)" srcset="./assets/year-progress-compact.svg?v=51ec1ac6a1f4">
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/year-progress-dark.svg?v=1e96f5d872f8">
-  <img src="./assets/year-progress.svg?v=2f06bcddec0f" width="100%" alt="本年度进度">
+  <source media="(max-width: 630px) and (prefers-color-scheme: dark), (min-width: 768px) and (max-width: 929px) and (prefers-color-scheme: dark)" srcset="./assets/year-progress-compact-dark.svg?v=404385f6063e">
+  <source media="(max-width: 630px), (min-width: 768px) and (max-width: 929px)" srcset="./assets/year-progress-compact.svg?v=81fe624806ee">
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/year-progress-dark.svg?v=a8d3686585c4">
+  <img src="./assets/year-progress.svg?v=2bb03a7c03d2" width="100%" alt="本年度进度">
 </picture>
 </p>
 
 <p align="center">
 <picture>
-  <source media="(max-width: 630px) and (prefers-color-scheme: dark), (min-width: 768px) and (max-width: 929px) and (prefers-color-scheme: dark)" srcset="./assets/profile-footer-compact-dark.svg?v=0cbab0d34d03">
-  <source media="(max-width: 630px), (min-width: 768px) and (max-width: 929px)" srcset="./assets/profile-footer-compact.svg?v=341169e06986">
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-footer-dark.svg?v=bc3e83e93d9f">
-  <img src="./assets/profile-footer.svg?v=4b4c07065c21" width="100%" alt="公开项目信息与个人网站每小时同步 · 更新于 2026-12-29 19 时（UTC+8）">
+  <source media="(max-width: 630px) and (prefers-color-scheme: dark), (min-width: 768px) and (max-width: 929px) and (prefers-color-scheme: dark)" srcset="./assets/profile-footer-compact-dark.svg?v=ec8899d61e27">
+  <source media="(max-width: 630px), (min-width: 768px) and (max-width: 929px)" srcset="./assets/profile-footer-compact.svg?v=940b65c1a39e">
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-footer-dark.svg?v=2e1b862117b4">
+  <img src="./assets/profile-footer.svg?v=98505e84a62b" width="100%" alt="公开项目信息与个人网站每小时同步 · 更新于 2026-12-29 21 时（UTC+8）">
 </picture>
 </p>
