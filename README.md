@@ -7,6 +7,10 @@
 </p>
 
 <p align="center">
+  <a href="https://niangui1.github.io/">访问我的个人网站 ↗</a>
+</p>
+
+<p align="center">
   <a href="https://github.com/niangui1/Try">
     <picture>
       <source media="(max-width: 630px), (min-width: 768px) and (max-width: 929px)" srcset="./assets/try-compact.webp">
