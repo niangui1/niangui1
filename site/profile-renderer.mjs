@@ -1,4 +1,5 @@
 import { normalizeReadme, fonts } from "./profile-config.mjs";
+import { portraitOrnament, birdOrnament } from "./profile-ornaments.mjs";
 
 const escape = (value) =>
   String(value)
@@ -271,94 +272,88 @@ function formatSyncTime(generatedAt) {
     .toISOString().slice(0, 13).replace("T", " ") + " 时（UTC+8）";
 }
 
-function profileFooter(generatedAt, colors, compact) {
+function profileFooter(generatedAt, colors, compact, portrait) {
   const width = compact ? 420 : 840;
   const height = 118;
   const updated = formatSyncTime(generatedAt);
   return svg(width, height, `公开项目信息与个人网站每小时同步 · 更新于 ${updated}`, `
 ${sceneEffects(height)}
 ${inkLandscape(width, height, colors)}
+${portrait ? portraitOrnament({ image: portrait, id: "footer-portrait", x: width - 124, y: 20, width: 114, opacity: .7 }) : ""}
 <path d="M30 12H${width / 2 - 38}M${width / 2 + 38} 12H${width - 30}" stroke="#c4a56b" stroke-width=".8" stroke-opacity=".7"/>
 <path d="M${width / 2 - 25} 12Q${width / 2 - 8} 0 ${width / 2} 12Q${width / 2 + 8} 24 ${width / 2 + 25} 12M${width / 2 - 7} 12L${width / 2} 5L${width / 2 + 7} 12L${width / 2} 19Z" fill="none" stroke="#c4a56b"/>
 <text x="34" y="49" fill="${colors.ink}" font-size="${compact ? 12.5 : 15}" font-weight="600">公开项目信息与个人网站每小时同步</text>
 <text x="34" y="74" fill="${colors.muted}" font-size="${compact ? 11 : 12.5}">更新于 ${escape(updated)}</text>
-${sealMark(width - 64, 31, 31)}
+${portrait ? "" : sealMark(width - 64, 31, 31)}
 <g class="scene-lush">${fallingPetals(width, height, 6)}</g>`);
 }
 
-function profileHeader(avatar, ice) {
-  const width = 840;
+function profileHeader(avatar, backdrop, portrait, colors, compact) {
+  const width = compact ? 420 : 840;
   const height = 340;
+  const centerX = compact ? 82 : 168;
+  const centerY = compact ? 248 : 177;
+  const radius = compact ? 55 : 75;
+  const artWidth = compact ? 355 : 420;
+  const artX = compact ? 114 : 385;
+  const artY = compact ? 18 : -2;
+  const haloX = compact ? 278 : 598;
   return svg(
     width,
     height,
-    "冰蓝人物与原头像融合的立体悬浮横幅，含流光、光环与前后景飘花动画",
+    "红发人物、飘带与小鸟融入古风横幅，头像唱片、金色光环与前后景飘花分层装饰",
     `${sceneEffects(height)}
 <defs>
-  <clipPath id="header-frame"><rect x="1" y="1" width="838" height="338" rx="25"/></clipPath>
-  <clipPath id="avatar-frame"><circle cx="158" cy="168" r="65"/></clipPath>
-  <linearGradient id="ice-fade"><stop stop-color="black"/><stop offset=".42" stop-color="white"/></linearGradient>
-  <mask id="ice-mask"><rect x="240" width="600" height="340" fill="url(#ice-fade)"/></mask>
-  <linearGradient id="header-night" x2="1" y2="1"><stop stop-color="#172f2e"/><stop offset=".5" stop-color="#34463c"/><stop offset="1" stop-color="#5a6451"/></linearGradient>
-  <linearGradient id="floor-fade" x2="0" y2="1"><stop stop-color="#c4a56b" stop-opacity="0"/><stop offset="1" stop-color="#d2c6a5" stop-opacity=".3"/></linearGradient>
-  <pattern id="header-grid" width="34" height="34" patternUnits="userSpaceOnUse"><path d="M34 0H0V34" fill="none" stroke="#d9d0b4" stroke-opacity=".1"/></pattern>
+  <clipPath id="header-frame"><rect x="1" y="1" width="${width - 2}" height="338" rx="20"/></clipPath>
+  <clipPath id="avatar-frame"><circle cx="${centerX}" cy="${centerY}" r="${radius * .45}"/></clipPath>
+  <linearGradient id="header-paper" x2="1" y2=".7"><stop stop-color="${colors.paper}"/><stop offset=".55" stop-color="${colors.card}"/><stop offset="1" stop-color="${colors.wash}"/></linearGradient>
+  <radialGradient id="record-jade"><stop stop-color="#527363"/><stop offset=".55" stop-color="#264c40"/><stop offset=".85" stop-color="#416455"/><stop offset="1" stop-color="#203e34"/></radialGradient>
+  <linearGradient id="header-fade"><stop stop-color="black"/><stop offset=".5" stop-color="white"/></linearGradient>
+  <mask id="header-backdrop"><rect width="${width}" height="340" fill="url(#header-fade)"/></mask>
+  <pattern id="header-weave" width="25" height="19" patternUnits="userSpaceOnUse"><path d="M3 2l4 1M15 12l7-1" stroke="${colors.muted}" stroke-opacity=".09" stroke-width=".6"/></pattern>
+${portrait ? `<image id="header-art-source" width="1000" height="562.5" preserveAspectRatio="none" href="${escape(portrait)}"/>` : ""}
 </defs>
 <g clip-path="url(#header-frame)">
-  <rect width="840" height="340" fill="url(#header-night)"/>
-  <ellipse cx="160" cy="160" rx="310" ry="230" fill="url(#violet-aura)"/>
-  <ellipse cx="395" cy="245" rx="350" ry="190" fill="url(#cyan-aura)"/>
-  <image x="240" width="600" height="340" preserveAspectRatio="xMaxYMid slice" href="${ice}" opacity=".9" mask="url(#ice-mask)"/>
-  <rect width="420" height="340" fill="url(#header-grid)"/>
-  <path d="M-140 340L176 225H418L733 340Z" fill="url(#floor-fade)"/>
-  <g fill="none" stroke="#ded4b3" stroke-opacity=".18">
-    <path d="M-50 340L204 232M120 340L228 232M300 340L254 232M480 340L280 232M650 340L306 232M0 281H480M0 310H565"/>
+  <rect width="${width}" height="340" fill="url(#header-paper)"/>
+  <ellipse cx="${haloX}" cy="170" rx="245" ry="220" fill="url(#rose-aura)" opacity=".25"/>
+  <ellipse cx="${centerX}" cy="270" rx="250" ry="155" fill="url(#cyan-aura)" opacity=".3"/>
+${backdrop ? `<image width="${width}" height="340" preserveAspectRatio="xMaxYMid slice" href="${escape(backdrop)}" opacity="${portrait ? .18 : .75}" mask="url(#header-backdrop)"/>` : ""}
+  <rect width="${width}" height="340" fill="url(#header-weave)"/>
+  <g class="scene-lush" fill="none" stroke="#c4a56b" stroke-opacity=".38">
+    <circle cx="${haloX}" cy="170" r="151"/>
+    <circle class="scene-ring" cx="${haloX}" cy="170" r="160" stroke-width="1.3"/>
+    <ellipse cx="${haloX}" cy="170" rx="177" ry="139" transform="rotate(-23 ${haloX} 170)"/>
+    <path d="M-50 300Q${width * .3} 225 ${width * .6} 286T${width + 50} 247" stroke-width="22" stroke-opacity=".08"/>
+    <path class="scene-ring" d="M-50 300Q${width * .3} 225 ${width * .6} 286T${width + 50} 247"/>
   </g>
-  ${fallingPetals(width, height, 24)}
-  <g class="scene-lush scene-aurora" fill="none" stroke="url(#prism)">
-    <path d="M-60 302Q178 45 408 217T910 125" stroke-width="28" stroke-opacity=".1" filter="url(#bloom)"/>
-    <path d="M-60 302Q178 45 408 217T910 125" stroke-width="1" stroke-opacity=".45"/>
-    <path class="scene-ring" d="M-60 314Q178 57 408 229T910 137" stroke-width="1.5" stroke-opacity=".5"/>
+  <g class="scene-lush">${fallingPetals(width, height, 16)}</g>
+  <g class="scene-lush" fill="none" stroke="${colors.muted}" stroke-linecap="round" opacity=".65">
+    <path d="M-15 98Q41 67 83 36T183-5M37 69L45 29M82 36L104 55M120 16L139 32" stroke-width="3"/>
+    <path d="M${width + 8} 282Q${width - 43} 299 ${width - 83} 333M${width - 27} 294L${width - 40} 269" stroke-width="2"/>
   </g>
-  <g fill="#f5e5bd">
-    ${Array.from({ length: 20 }, (_, index) => `<circle class="scene-spark" cx="${25 + (index * 113) % 780}" cy="${20 + (index * 67) % 290}" r="${index % 3 === 0 ? 1.7 : 0.8}" style="--delay:-${index * 0.7}s"/>`).join("")}
-  </g>
-  <ellipse cx="165" cy="283" rx="118" ry="15" fill="#101e19" opacity=".45"/>
-  <ellipse cx="165" cy="280" rx="102" ry="11" fill="none" stroke="url(#prism)" opacity=".5" filter="url(#bloom)"/>
-  <g class="scene-float-slow" opacity=".6">
-    <path d="M68 100L222 61L277 226L123 266Z" fill="url(#glass)" stroke="#c4a56b" stroke-opacity=".5"/>
-    <path d="M30 143L146 92L249 224L133 275Z" fill="url(#glass)" stroke="#a7c1b0" stroke-opacity=".3"/>
-  </g>
+  ${blossom(43, 65, .4)}${blossom(83, 36, .52)}${blossom(106, 53, .28)}${blossom(142, 29, .36)}
+  ${portrait ? portraitOrnament({ imageId: "header-art-source", id: "header-character", x: artX, y: artY, width: artWidth }) : ""}
+  ${portrait ? birdOrnament({ imageId: "header-art-source", id: "header-bird", x: compact ? 352 : 746, y: compact ? 29 : 33, width: compact ? 32 : 42, floating: true }) : ""}
+  <ellipse cx="${centerX}" cy="${centerY + radius + 22}" rx="${radius + 26}" ry="11" fill="${colors.ink}" opacity=".13"/>
   <g class="scene-float">
-    <g transform="rotate(-8 158 170)" filter="url(#depth-shadow)">
-      <rect x="69" y="89" width="181" height="185" rx="26" fill="#293c31" stroke="#aa9768"/>
-      <rect x="64" y="77" width="181" height="185" rx="26" fill="url(#glass)" stroke="url(#prism)" stroke-width="1.5"/>
-      <path d="M82 82H223Q240 82 240 99" fill="none" stroke="#fff4d8" stroke-opacity=".7"/>
+    <g transform="rotate(-12 ${centerX} ${centerY})" fill="url(#glass)" stroke="#c4a56b" stroke-opacity=".48">
+      <rect x="${centerX - radius - 20}" y="${centerY - radius - 20}" width="${radius * 2 + 40}" height="${radius * 2 + 40}" rx="17"/>
+      <rect x="${centerX - radius - 13}" y="${centerY - radius - 13}" width="${radius * 2 + 26}" height="${radius * 2 + 26}" rx="14"/>
     </g>
-    <circle cx="158" cy="168" r="74" fill="#20372f" fill-opacity=".7" stroke="url(#prism)" stroke-width="2" filter="url(#bloom)"/>
-    <image x="93" y="103" width="130" height="130" href="${avatar}" clip-path="url(#avatar-frame)"/>
-    <circle class="scene-ring" cx="158" cy="168" r="81" fill="none" stroke="url(#prism)" stroke-width="1.4"/>
-    <ellipse class="scene-ring" cx="158" cy="175" rx="125" ry="40" transform="rotate(-24 158 175)" fill="none" stroke="url(#prism)" opacity=".85"/>
-    <path d="M48 218Q157 278 281 167" fill="none" stroke="#d2c6a5" stroke-width="2" stroke-opacity=".7" filter="url(#bloom)"/>
-    <circle cx="272" cy="175" r="4" fill="#e2b9ac" filter="url(#bloom)"/>
+    <circle cx="${centerX}" cy="${centerY}" r="${radius + 7}" fill="${colors.paper}" stroke="#c4a56b" stroke-opacity=".65"/>
+    <circle cx="${centerX}" cy="${centerY}" r="${radius}" fill="url(#record-jade)" stroke="#9d9d6d"/>
+    <g fill="none" stroke="#dce5bb" stroke-opacity=".2">
+      ${[.55, .62, .69, .76, .83, .9, .96].map((fraction) => `<circle cx="${centerX}" cy="${centerY}" r="${radius * fraction}"/>`).join("")}
+    </g>
+    <circle cx="${centerX}" cy="${centerY}" r="${radius * .48}" fill="#c4a56b"/>
+    <image x="${centerX - radius * .45}" y="${centerY - radius * .45}" width="${radius * .9}" height="${radius * .9}" href="${escape(avatar)}" clip-path="url(#avatar-frame)"/>
+    <circle cx="${centerX}" cy="${centerY}" r="3" fill="#d5c491" stroke="#faf0d4"/>
+    <ellipse class="scene-ring" cx="${centerX}" cy="${centerY + 2}" rx="${radius + 36}" ry="${radius * .42}" transform="rotate(-24 ${centerX} ${centerY + 2})" fill="none" stroke="url(#prism)" stroke-opacity=".7"/>
   </g>
-  <g fill="none" stroke="url(#prism)" filter="url(#bloom)">
-    <path d="M-30 308Q165 226 352 283T902 246" stroke-width="1.3" opacity=".7"/>
-    <path class="scene-ring" d="M-40 321Q191 243 359 300T901 262" stroke-width="1" opacity=".5"/>
-  </g>
-  <rect class="scene-scan" x="-100" y="0" width="150" height="340" fill="url(#reflection)" transform="skewX(-18)"/>
-  ${fallingPetals(width, height, 14, true)}
-  ${blossom(57, 43, .8)}
-  ${blossom(817, 281, .9)}
-  ${blossom(792, 316, .46)}
-  ${butterfly(364, 258, 1)}
-  ${butterfly(729, 66, .7)}
-  <g class="scene-lush scene-extra" fill="none" stroke="url(#prism)" stroke-width="1.3">
-    <path d="M5 90Q42 69 57 43T113 8M761 340Q804 304 817 281T851 241"/>
-    <path class="scene-comet" d="M160 32L40 3" style="--delay:-7s" filter="url(#bloom)"/>
-    <path d="M379 53l8 16-8 16-8-16Z" fill="url(#glass)"/><path d="M667 263l7 14-7 14-7-14Z" fill="url(#glass)"/>
-  </g>
-  <rect x="1" y="1" width="838" height="338" rx="25" fill="none" stroke="url(#prism)" stroke-opacity=".8" stroke-width="1.5"/>
-  <rect class="scene-border scene-lush" x="5" y="5" width="830" height="330" rx="22" fill="none" stroke="url(#prism)" stroke-width="1.3"/>
+  <g class="scene-lush">${fallingPetals(width, height, 10, true)}</g>
+  ${blossom(width - 26, 297, .38)}${butterfly(compact ? 190 : 338, 270, .55)}
+  <rect x="1" y="1" width="${width - 2}" height="338" rx="20" fill="none" stroke="#c4a56b" stroke-opacity=".8"/>
+  <rect class="scene-border scene-lush" x="9" y="9" width="${width - 18}" height="322" rx="14" fill="none" stroke="url(#prism)" stroke-width="1.2"/>
 </g>`,
   );
 }
@@ -522,7 +517,7 @@ function textLines(lines, x, y, size, color, anchor = "start") {
   ).join("\n");
 }
 
-function introduction(profile, colors, compact, settings) {
+function introduction(profile, colors, compact, settings, portrait) {
   const width = compact ? 420 : 840;
   const size = settings.bioSize * (compact ? 1.25 : 1);
   const lines = (profile.about ?? []).flatMap((paragraph) =>
@@ -543,6 +538,7 @@ function introduction(profile, colors, compact, settings) {
   return svg(width, height, profile.about.join(" "), `
 ${sceneEffects(height)}
 ${ornamentPanel(width, height, colors, "introduction")}
+${portrait ? birdOrnament({ image: portrait, id: "introduction-bird", x: width - 36, y: 22, width: 24, floating: true }) : ""}
 <g font-weight="750" opacity=".18" transform="translate(0 3)">${textLines(nameLines, x, 58, nameSize, colors.accent, anchor)}</g>
 <g font-weight="750">${textLines(nameLines, x, 58, nameSize, "url(#introduction-ink)", anchor)}</g>
 ${textLines(lines, x, nameBottom + 38, size, colors.ink, anchor)}
@@ -666,11 +662,12 @@ export function renderProfileImages(data, resources) {
   const avatar = settings.images.avatar || resources.avatar;
   const banner = settings.images.banner || resources.banner;
   const card = settings.images.card || resources.card;
+  const portrait = resources.portrait;
+  const backdrop = settings.images.banner || (portrait ? "" : banner);
   const rotateCard = !settings.images.card;
   const images = {
     "badge-website.svg": badge("个人网站 ↗", 104, "#476356"),
     "badge-music.svg": badge("听听音乐 ♪", 104, "#815b47"),
-    "profile-header.svg": profileHeader(avatar, banner),
   };
   const featured = data.projects.find((repo) => repo.name === data.profile.featured?.repository) ?? data.projects[0];
   for (const [theme, palette] of Object.entries(palettes)) {
@@ -685,12 +682,13 @@ export function renderProfileImages(data, resources) {
     images[`workbench-compact${dark}.svg`] = workbench(data, colors, true, card, rotateCard);
     for (const compact of [false, true]) {
       const suffix = `${compact ? "-compact" : ""}${dark}`;
-      images[`introduction${suffix}.svg`] = introduction(data.profile, colors, compact, settings);
+      images[`profile-header${suffix}.svg`] = profileHeader(avatar, backdrop, portrait, colors, compact);
+      images[`introduction${suffix}.svg`] = introduction(data.profile, colors, compact, settings, portrait);
       images[`section-projects${suffix}.svg`] = sectionHeading(settings.sectionTitles.projects, colors, compact);
       if (resources.contributions?.[theme])
         images[`contributions${suffix}.svg`] = contributionCard(resources.contributions[theme], colors, compact, settings);
       images[`year-progress${suffix}.svg`] = yearProgress(data.generatedAt, colors, compact);
-      images[`profile-footer${suffix}.svg`] = profileFooter(data.generatedAt, colors, compact);
+      images[`profile-footer${suffix}.svg`] = profileFooter(data.generatedAt, colors, compact, portrait);
       if (data.projects.length)
         images[`project-showcase${suffix}.svg`] = projectShowcase(data, colors, compact, card, rotateCard);
       for (const [index, repo] of data.projects.entries())
@@ -705,7 +703,7 @@ export function profileBlocks(data) {
   const settings = normalizeReadme(profile.readme);
   const featured = projects.find((repo) => repo.name === profile.featured?.repository) ?? projects[0];
   const blocks = [
-    { file: "profile-header", alt: "原头像与冰蓝人物的立体飘花横幅" },
+    { file: "profile-header", responsive: true, alt: "红发人物、小鸟与原头像唱片的古风飘花横幅" },
     { file: "introduction", responsive: true, alt: [profile.name, ...profile.about, ...(profile.focus?.tags ?? [])].join(" · ") },
     { links: [
       { file: "badge-website", url: profile.website, alt: "个人网站" },

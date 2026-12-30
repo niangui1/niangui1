@@ -83,12 +83,13 @@ const assets = new Map(
   ),
 );
 const assetUrl = (file) => `./assets/${file}?v=${assets.get(file).hash}`;
-const editorFiles = ["editor.html", "editor.css", "editor.mjs", "profile-renderer.mjs", "profile-config.mjs"];
+const editorFiles = ["editor.html", "editor.css", "editor.mjs", "profile-renderer.mjs", "profile-config.mjs", "profile-ornaments.mjs"];
 const editorSources = await Promise.all(editorFiles.map((file) => readFile(path.join(site, file), "utf8")));
 const editorVersion = createHash("sha256")
   .update(editorSources.join("\n"))
   .update(JSON.stringify(data))
   .update([...assets.values()].map((asset) => asset.hash).join(""))
+  .update(await readFile(path.join(site, "assets/music-portrait.webp")))
   .digest("hex").slice(0, 12);
 const github = `https://github.com/${encodeURIComponent(profile.login)}`;
 let html = await readFile(path.join(site, "index.html"), "utf8");
@@ -218,7 +219,8 @@ for (const [index, file] of editorFiles.entries()) {
   const source = editorSources[index]
     .replaceAll("__EDITOR_VERSION__", editorVersion)
     .replaceAll('"./profile-renderer.mjs"', `"./profile-renderer.mjs?v=${editorVersion}"`)
-    .replaceAll('"./profile-config.mjs"', `"./profile-config.mjs?v=${editorVersion}"`);
+    .replaceAll('"./profile-config.mjs"', `"./profile-config.mjs?v=${editorVersion}"`)
+    .replaceAll('"./profile-ornaments.mjs"', `"./profile-ornaments.mjs?v=${editorVersion}"`);
   await writeFile(path.join(output, file), source);
 }
 await writeFile(path.join(output, "editor-data.json"), JSON.stringify(data));

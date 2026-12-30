@@ -1,14 +1,19 @@
 <!-- 自动生成。使用个人网站中的主页编辑器调整 profile.json，网站源码在 site/。 -->
 <p align="center">
-<img src="./assets/profile-header.svg?v=81599bc40d4a" width="100%" alt="原头像与冰蓝人物的立体飘花横幅">
+<picture>
+  <source media="(max-width: 630px) and (prefers-color-scheme: dark), (min-width: 768px) and (max-width: 929px) and (prefers-color-scheme: dark)" srcset="./assets/profile-header-compact-dark.svg?v=f3e323a61c74">
+  <source media="(max-width: 630px), (min-width: 768px) and (max-width: 929px)" srcset="./assets/profile-header-compact.svg?v=baea4ecea93c">
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-header-dark.svg?v=44990525698a">
+  <img src="./assets/profile-header.svg?v=70f311ae39bd" width="100%" alt="红发人物、小鸟与原头像唱片的古风飘花横幅">
+</picture>
 </p>
 
 <p align="center">
 <picture>
-  <source media="(max-width: 630px) and (prefers-color-scheme: dark), (min-width: 768px) and (max-width: 929px) and (prefers-color-scheme: dark)" srcset="./assets/introduction-compact-dark.svg?v=0c137a76dbff">
-  <source media="(max-width: 630px), (min-width: 768px) and (max-width: 929px)" srcset="./assets/introduction-compact.svg?v=40b6d699625e">
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/introduction-dark.svg?v=e07a4c7ab557">
-  <img src="./assets/introduction.svg?v=c84d4a4cda3b" width="100%" alt="念归 · 我是念归，正在用 TypeScript 开发 VS Code / Cursor 的 Git 工具。 · 从自己遇到的小需求开始，把日常想法慢慢写成顺手的小工具。 · 开发工具 · Git 工作流 · 编辑器扩展">
+  <source media="(max-width: 630px) and (prefers-color-scheme: dark), (min-width: 768px) and (max-width: 929px) and (prefers-color-scheme: dark)" srcset="./assets/introduction-compact-dark.svg?v=34f50f4fff21">
+  <source media="(max-width: 630px), (min-width: 768px) and (max-width: 929px)" srcset="./assets/introduction-compact.svg?v=00b3b6f3fcc9">
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/introduction-dark.svg?v=623591770b5f">
+  <img src="./assets/introduction.svg?v=945245f81c7c" width="100%" alt="念归 · 我是念归，正在用 TypeScript 开发 VS Code / Cursor 的 Git 工具。 · 从自己遇到的小需求开始，把日常想法慢慢写成顺手的小工具。 · 开发工具 · Git 工作流 · 编辑器扩展">
 </picture>
 </p>
 
@@ -55,18 +60,18 @@
 
 <p align="center">
 <picture>
-  <source media="(max-width: 630px) and (prefers-color-scheme: dark), (min-width: 768px) and (max-width: 929px) and (prefers-color-scheme: dark)" srcset="./assets/year-progress-compact-dark.svg?v=3599571b87a6">
-  <source media="(max-width: 630px), (min-width: 768px) and (max-width: 929px)" srcset="./assets/year-progress-compact.svg?v=96d992eee123">
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/year-progress-dark.svg?v=18d480bb4782">
-  <img src="./assets/year-progress.svg?v=ae321f63d4c6" width="100%" alt="本年度进度">
+  <source media="(max-width: 630px) and (prefers-color-scheme: dark), (min-width: 768px) and (max-width: 929px) and (prefers-color-scheme: dark)" srcset="./assets/year-progress-compact-dark.svg?v=20183eca3df5">
+  <source media="(max-width: 630px), (min-width: 768px) and (max-width: 929px)" srcset="./assets/year-progress-compact.svg?v=39c99e760a5c">
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/year-progress-dark.svg?v=69645354965e">
+  <img src="./assets/year-progress.svg?v=f0fceec1d020" width="100%" alt="本年度进度">
 </picture>
 </p>
 
 <p align="center">
 <picture>
-  <source media="(max-width: 630px) and (prefers-color-scheme: dark), (min-width: 768px) and (max-width: 929px) and (prefers-color-scheme: dark)" srcset="./assets/profile-footer-compact-dark.svg?v=96bc9a08e23b">
-  <source media="(max-width: 630px), (min-width: 768px) and (max-width: 929px)" srcset="./assets/profile-footer-compact.svg?v=ecdbf1b9f605">
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-footer-dark.svg?v=03b6572ccf37">
-  <img src="./assets/profile-footer.svg?v=e2887b3ea050" width="100%" alt="公开项目信息与个人网站每小时同步 · 更新于 2026-12-30 17 时（UTC+8）">
+  <source media="(max-width: 630px) and (prefers-color-scheme: dark), (min-width: 768px) and (max-width: 929px) and (prefers-color-scheme: dark)" srcset="./assets/profile-footer-compact-dark.svg?v=7996994e63a0">
+  <source media="(max-width: 630px), (min-width: 768px) and (max-width: 929px)" srcset="./assets/profile-footer-compact.svg?v=e90b90aea25e">
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-footer-dark.svg?v=0a2a160135f4">
+  <img src="./assets/profile-footer.svg?v=35f21d2929ef" width="100%" alt="公开项目信息与个人网站每小时同步 · 更新于 2026-12-30 18 时（UTC+8）">
 </picture>
 </p>

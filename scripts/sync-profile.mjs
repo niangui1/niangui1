@@ -67,7 +67,8 @@ const data = {
   generatedAt: snapshot.toISOString(),
   rendererVersion: createHash("sha256")
     .update(Buffer.concat(await Promise.all(
-      ["scripts/render-profile.mjs", "site/profile-renderer.mjs", "site/profile-config.mjs"]
+      ["scripts/render-profile.mjs", "site/profile-renderer.mjs", "site/profile-config.mjs",
+        "site/profile-ornaments.mjs", "site/assets/music-portrait.webp"]
         .map((file) => readFile(path.join(root, file))),
     )))
     .digest("hex"),

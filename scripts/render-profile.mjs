@@ -8,6 +8,7 @@ export async function renderProfile(data, root) {
       (await readFile(path.join(root, "assets", file))).toString("base64"),
     ),
   );
+  const portrait = await readFile(path.join(root, "site/assets/music-portrait.webp"));
   const contributions = Object.fromEntries(await Promise.all(
     Object.entries({ light: "contribution-calendar.svg", dark: "contribution-calendar-dark.svg" })
       .map(async ([theme, file]) => [theme, await readFile(path.join(root, "assets", file), "utf8")]),
@@ -16,6 +17,7 @@ export async function renderProfile(data, root) {
     avatar: "data:image/jpeg;base64," + avatar,
     banner: "data:image/jpeg;base64," + ice,
     card: "data:image/jpeg;base64," + petals,
+    portrait: "data:image/webp;base64," + portrait.toString("base64"),
     contributions,
   });
   const assets = path.join(root, "assets");

@@ -411,6 +411,7 @@ async function initialize() {
   published = await response.json();
   draft = normalizeProfile(published.profile);
   resources = Object.fromEntries(await Promise.all(Object.entries(imageFiles).map(async ([key, file]) => [key, await loadResource(file)])));
+  resources.portrait = await loadResource("music-portrait.webp");
   resources.contributions = Object.fromEntries(await Promise.all(
     Object.entries({ light: "contribution-calendar.svg", dark: "contribution-calendar-dark.svg" })
       .map(async ([theme, file]) => {
