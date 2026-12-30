@@ -3,6 +3,7 @@ import { createHash } from "node:crypto";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { normalizeAppearance } from "../appearance.mjs";
+import { normalizeMusic } from "../music-config.mjs";
 
 const root = fileURLToPath(new URL("../../", import.meta.url));
 const site = path.join(root, "site");
@@ -17,6 +18,25 @@ const appearanceVersion = createHash("sha256")
   .update(JSON.stringify(appearance))
   .digest("hex")
   .slice(0, 12);
+const musicSource = JSON.parse(
+  await readFile(path.join(site, "music.json"), "utf8"),
+);
+if (musicSource?.schemaVersion !== 1 || !Array.isArray(musicSource.tracks))
+  throw new Error("Unexpected music configuration version");
+const music = normalizeMusic(musicSource);
+if (music.tracks.length !== musicSource.tracks.length)
+  throw new Error("Music configuration contains invalid tracks or exceeds 100 tracks");
+const musicFiles = ["music.mjs", "music-config.mjs", "music.css"];
+const musicSources = await Promise.all(
+  musicFiles.map((file) => readFile(path.join(site, file), "utf8")),
+);
+const musicHash = createHash("sha256")
+  .update(musicSources.join("\n"))
+  .update(JSON.stringify(music));
+for (const track of music.tracks)
+  if (track.src.startsWith("./assets/audio/"))
+    musicHash.update(await readFile(path.join(site, decodeURIComponent(track.src.slice(2)))));
+const musicVersion = musicHash.digest("hex").slice(0, 12);
 const data = JSON.parse(
   await readFile(path.join(root, "data/github.json"), "utf8"),
 );
@@ -84,6 +104,7 @@ const values = {
   github,
   source: `${github}/${encodeURIComponent(profile.login)}/tree/main/site`,
   appearanceUpload: `${github}/${encodeURIComponent(profile.login)}/upload/main/site`,
+  musicUpload: `${github}/${encodeURIComponent(profile.login)}/upload/main/site`,
   editor: "./editor.html",
 };
 for (const [key, value] of Object.entries(values))
@@ -105,6 +126,10 @@ function replaceContent(name, content) {
 replaceContent(
   "appearance",
   `<script id="appearance-config" type="application/json" data-version="${appearanceVersion}">${JSON.stringify(appearance).replaceAll("<", "\\u003c")}</script>`,
+);
+replaceContent(
+  "music",
+  `<script id="music-config" type="application/json" data-version="${musicVersion}">${JSON.stringify(music).replaceAll("<", "\\u003c")}</script>`,
 );
 replaceContent(
   "hero-title",
@@ -177,6 +202,13 @@ for (const file of ["styles.css", "appearance.css", "script.js"]) {
   html = html.replaceAll(`./${file}`, `./${file}?v=${version}`);
   await writeFile(path.join(output, file), content);
 }
+for (const [index, file] of musicFiles.entries()) {
+  const source = musicSources[index]
+    .replaceAll('"./music-config.mjs"', `"./music-config.mjs?v=${musicVersion}"`);
+  html = html.replaceAll(`./${file}`, `./${file}?v=${musicVersion}`);
+  await writeFile(path.join(output, file), source);
+}
+await writeFile(path.join(output, "music.json"), JSON.stringify(music, null, 2) + "\n");
 for (const file of ["appearance.mjs", ".nojekyll"])
   await cp(path.join(site, file), path.join(output, file));
 for (const [file, { content }] of assets)

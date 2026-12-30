@@ -669,6 +669,7 @@ export function renderProfileImages(data, resources) {
   const rotateCard = !settings.images.card;
   const images = {
     "badge-website.svg": badge("个人网站 ↗", 104, "#476356"),
+    "badge-music.svg": badge("听听音乐 ♪", 104, "#815b47"),
     "profile-header.svg": profileHeader(avatar, banner),
   };
   const featured = data.projects.find((repo) => repo.name === data.profile.featured?.repository) ?? data.projects[0];
@@ -708,6 +709,7 @@ export function profileBlocks(data) {
     { file: "introduction", responsive: true, alt: [profile.name, ...profile.about, ...(profile.focus?.tags ?? [])].join(" · ") },
     { links: [
       { file: "badge-website", url: profile.website, alt: "个人网站" },
+      { file: "badge-music", url: new URL("#music", profile.website).href, alt: "音乐播放器" },
     ] },
   ];
   if (profile.technologies.length) blocks.push({ file: "stack", dark: true, width: 416, alt: profile.technologies.join(" · ") });

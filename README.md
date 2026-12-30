@@ -14,6 +14,7 @@
 
 <p align="center">
   <a href="https://niangui1.github.io/niangui1/"><img src="./assets/badge-website.svg?v=059f829969e7" height="28" alt="个人网站"></a>
+  <a href="https://niangui1.github.io/niangui1/#music"><img src="./assets/badge-music.svg?v=6b98a713b98d" height="28" alt="音乐播放器"></a>
 </p>
 
 <p align="center">
@@ -54,18 +55,18 @@
 
 <p align="center">
 <picture>
-  <source media="(max-width: 630px) and (prefers-color-scheme: dark), (min-width: 768px) and (max-width: 929px) and (prefers-color-scheme: dark)" srcset="./assets/year-progress-compact-dark.svg?v=8dd55bfb07e2">
-  <source media="(max-width: 630px), (min-width: 768px) and (max-width: 929px)" srcset="./assets/year-progress-compact.svg?v=5b542e485854">
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/year-progress-dark.svg?v=ce1dff0cf384">
-  <img src="./assets/year-progress.svg?v=4987431a620b" width="100%" alt="本年度进度">
+  <source media="(max-width: 630px) and (prefers-color-scheme: dark), (min-width: 768px) and (max-width: 929px) and (prefers-color-scheme: dark)" srcset="./assets/year-progress-compact-dark.svg?v=4257bec6a7c5">
+  <source media="(max-width: 630px), (min-width: 768px) and (max-width: 929px)" srcset="./assets/year-progress-compact.svg?v=5914c56ebfc2">
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/year-progress-dark.svg?v=a6e63a3c5be5">
+  <img src="./assets/year-progress.svg?v=fd9701b54a61" width="100%" alt="本年度进度">
 </picture>
 </p>
 
 <p align="center">
 <picture>
-  <source media="(max-width: 630px) and (prefers-color-scheme: dark), (min-width: 768px) and (max-width: 929px) and (prefers-color-scheme: dark)" srcset="./assets/profile-footer-compact-dark.svg?v=b13c8bdf9431">
-  <source media="(max-width: 630px), (min-width: 768px) and (max-width: 929px)" srcset="./assets/profile-footer-compact.svg?v=493cab7d5750">
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-footer-dark.svg?v=bc33c3147f1f">
-  <img src="./assets/profile-footer.svg?v=9ec9048a554e" width="100%" alt="公开项目信息与个人网站每小时同步 · 更新于 2026-12-30 10 时（UTC+8）">
+  <source media="(max-width: 630px) and (prefers-color-scheme: dark), (min-width: 768px) and (max-width: 929px) and (prefers-color-scheme: dark)" srcset="./assets/profile-footer-compact-dark.svg?v=e6acbf8b531e">
+  <source media="(max-width: 630px), (min-width: 768px) and (max-width: 929px)" srcset="./assets/profile-footer-compact.svg?v=ba7d8fa3eed2">
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-footer-dark.svg?v=67542275d526">
+  <img src="./assets/profile-footer.svg?v=c32e4cc25711" width="100%" alt="公开项目信息与个人网站每小时同步 · 更新于 2026-12-30 16 时（UTC+8）">
 </picture>
 </p>

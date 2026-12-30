@@ -19,8 +19,11 @@
   <link rel="preload" href="./assets/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="./styles.css">
   <link rel="stylesheet" href="./appearance.css">
+  <link rel="stylesheet" href="./music.css">
   <!-- content:appearance:start --><!-- content:appearance:end -->
+  <!-- content:music:start --><!-- content:music:end -->
   <script src="./script.js" type="module"></script>
+  <script src="./music.mjs" type="module"></script>
 </head>
 <body id="top">
   <div class="site-background" aria-hidden="true"><img id="background-image" alt="" hidden></div>
@@ -34,6 +37,7 @@
     <nav aria-label="主导航">
       <a href="#projects">作品</a>
       <a href="#about">关于</a>
+      <a href="#music">音乐</a>
       <a class="nav-github" href="{{github}}">GitHub <span aria-hidden="true">↗</span></a>
     </nav>
   </header>
@@ -70,6 +74,50 @@
         <a class="text-link" href="{{github}}">去 GitHub 找我 <span aria-hidden="true">↗</span></a>
       </div>
       <div class="about-copy"><!-- content:about:start --><!-- content:about:end --></div>
+    </section>
+    <section class="music-section wrap" id="music" aria-labelledby="music-heading">
+      <div class="music-panel" id="music-player" data-state="empty">
+        <div class="music-art" aria-hidden="true">
+          <img class="music-character" src="./assets/music-portrait.png" alt="" loading="lazy">
+          <img class="music-bird" src="./assets/music-portrait.png" alt="" loading="lazy">
+          <span class="music-halo"></span>
+          <div class="music-record"><img src="./assets/avatar.jpg" width="460" height="460" alt="" loading="lazy"><span class="music-record-pin"></span></div>
+          <img class="music-plum" src="./assets/plum.png" width="576" height="408" alt="" loading="lazy">
+          <span class="petal music-petal-one"></span><span class="petal music-petal-two"></span><span class="petal music-petal-three"></span>
+        </div>
+        <div class="music-content">
+          <div class="music-heading"><h2 id="music-heading">音乐</h2><span id="music-count"></span></div>
+          <div class="music-now"><h3 id="music-title">选择一首喜欢的音乐</h3><p id="music-artist">添加本地音乐，或在歌单设置中添加音频地址</p></div>
+          <div class="music-transport" role="group" aria-label="播放控制">
+            <button class="music-icon" id="music-previous" type="button" aria-label="上一首" title="上一首" disabled><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M5 5h2v14H5zm14 0v14L8 12z"/></svg></button>
+            <button class="music-play" id="music-play" type="button" aria-label="播放" title="播放" disabled><span class="music-play-symbol"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="m8 5 11 7-11 7z"/></svg></span><span class="music-pause-symbol" hidden><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg></span></button>
+            <button class="music-icon" id="music-next" type="button" aria-label="下一首" title="下一首" disabled><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M17 5h2v14h-2zM5 5l11 7-11 7z"/></svg></button>
+            <button class="music-icon" id="music-repeat" type="button" aria-label="单曲循环" title="开启单曲循环" aria-pressed="false" disabled><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 3 4 4-4 4M4 11V9a2 2 0 0 1 2-2h14M8 21l-4-4 4-4m12 0v2a2 2 0 0 1-2 2H4"/></svg></button>
+            <button class="music-icon" id="music-mute" type="button" aria-label="静音" title="静音" aria-pressed="false"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4 5 9H2v6h3l6 5zM15 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></svg></button>
+          </div>
+          <div class="music-timeline"><span id="music-elapsed">0:00</span><input id="music-seek" type="range" min="0" max="100" step="0.1" value="0" aria-label="播放进度" aria-valuetext="尚未播放" disabled><span id="music-duration">0:00</span></div>
+          <div class="music-bottom"><label class="music-file-button"><input id="music-files" type="file" accept="audio/*,.mp3,.m4a,.aac,.ogg,.oga,.opus,.wav,.flac,.webm" multiple><span>＋ 添加本地音乐</span></label><label class="music-volume-label" for="music-volume"><span>音量</span><input id="music-volume" type="range" min="0" max="1" step="0.01" value="0.65" aria-valuetext="65%"></label></div>
+          <p class="music-status" id="music-status" role="status" aria-live="polite"></p>
+        </div>
+        <ol class="music-playlist" id="music-playlist" aria-label="音乐歌单"></ol>
+        <p class="music-empty" id="music-empty">本地音乐在当前页面试听。公开歌单发布后，访客也能点播。</p>
+        <audio class="music-native" id="music-audio" controls preload="metadata"></audio>
+        <noscript><p class="music-note">启用 JavaScript 后可选择并播放音乐。</p></noscript>
+      </div>
+      <details class="music-settings" id="music-settings">
+        <summary>歌单设置</summary>
+        <div class="music-settings-body">
+          <p class="music-note">添加音频直链，或先将音乐上传至仓库的 site/assets/audio 目录，再填写相对地址。歌单调整保存在当前浏览器，公开发布需仓库写入权限。</p>
+          <form class="music-add-form" id="music-add-form">
+            <label><span>曲名</span><input name="title" type="text" maxlength="120" required autocomplete="off"></label>
+            <label><span>歌手 / 演奏者</span><input name="artist" type="text" maxlength="120" autocomplete="off"></label>
+            <label class="music-source-field"><span>音频地址</span><input name="src" type="text" maxlength="8192" required autocomplete="off" spellcheck="false" placeholder="./assets/audio/文件名.mp3 或 HTTPS 音频直链"></label>
+            <button class="music-add-button" type="submit">加入歌单</button>
+          </form>
+          <div class="music-settings-actions"><button id="music-export" type="button">下载歌单配置</button><button id="music-reset" type="button">恢复公开歌单</button><a class="music-publish" href="{{musicUpload}}" target="_blank" rel="noopener noreferrer">上传 music.json 并提交 ↗</a></div>
+          <p class="music-note">下载的配置包含音频地址。将 music.json 上传至仓库 site 目录并提交后，歌单会自动发布。</p>
+        </div>
+      </details>
     </section>
   </main>
   <footer class="site-footer wrap">
