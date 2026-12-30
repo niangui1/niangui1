@@ -46,27 +46,27 @@
 
 <p align="center">
 <picture>
-  <source media="(max-width: 630px) and (prefers-color-scheme: dark), (min-width: 768px) and (max-width: 929px) and (prefers-color-scheme: dark)" srcset="./assets/contributions-compact-dark.svg?v=dcdceac26515">
-  <source media="(max-width: 630px), (min-width: 768px) and (max-width: 929px)" srcset="./assets/contributions-compact.svg?v=1959ff624936">
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/contributions-dark.svg?v=439189a3c642">
-  <img src="./assets/contributions.svg?v=83f07fdd3105" width="100%" alt="贡献轨迹 · 真实 GitHub 贡献轨迹与贪吃蛇动画">
+  <source media="(max-width: 630px) and (prefers-color-scheme: dark), (min-width: 768px) and (max-width: 929px) and (prefers-color-scheme: dark)" srcset="./assets/contributions-compact-dark.svg?v=610c6e2a08f8">
+  <source media="(max-width: 630px), (min-width: 768px) and (max-width: 929px)" srcset="./assets/contributions-compact.svg?v=0136666fb765">
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/contributions-dark.svg?v=a5ba6c03a660">
+  <img src="./assets/contributions.svg?v=e5eca1d85fd2" width="100%" alt="贡献轨迹 · 真实 GitHub 贡献轨迹与贪吃蛇动画">
 </picture>
 </p>
 
 <p align="center">
 <picture>
-  <source media="(max-width: 630px) and (prefers-color-scheme: dark), (min-width: 768px) and (max-width: 929px) and (prefers-color-scheme: dark)" srcset="./assets/year-progress-compact-dark.svg?v=4257bec6a7c5">
-  <source media="(max-width: 630px), (min-width: 768px) and (max-width: 929px)" srcset="./assets/year-progress-compact.svg?v=5914c56ebfc2">
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/year-progress-dark.svg?v=a6e63a3c5be5">
-  <img src="./assets/year-progress.svg?v=fd9701b54a61" width="100%" alt="本年度进度">
+  <source media="(max-width: 630px) and (prefers-color-scheme: dark), (min-width: 768px) and (max-width: 929px) and (prefers-color-scheme: dark)" srcset="./assets/year-progress-compact-dark.svg?v=3599571b87a6">
+  <source media="(max-width: 630px), (min-width: 768px) and (max-width: 929px)" srcset="./assets/year-progress-compact.svg?v=96d992eee123">
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/year-progress-dark.svg?v=18d480bb4782">
+  <img src="./assets/year-progress.svg?v=ae321f63d4c6" width="100%" alt="本年度进度">
 </picture>
 </p>
 
 <p align="center">
 <picture>
-  <source media="(max-width: 630px) and (prefers-color-scheme: dark), (min-width: 768px) and (max-width: 929px) and (prefers-color-scheme: dark)" srcset="./assets/profile-footer-compact-dark.svg?v=e6acbf8b531e">
-  <source media="(max-width: 630px), (min-width: 768px) and (max-width: 929px)" srcset="./assets/profile-footer-compact.svg?v=ba7d8fa3eed2">
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-footer-dark.svg?v=67542275d526">
-  <img src="./assets/profile-footer.svg?v=c32e4cc25711" width="100%" alt="公开项目信息与个人网站每小时同步 · 更新于 2026-12-30 16 时（UTC+8）">
+  <source media="(max-width: 630px) and (prefers-color-scheme: dark), (min-width: 768px) and (max-width: 929px) and (prefers-color-scheme: dark)" srcset="./assets/profile-footer-compact-dark.svg?v=96bc9a08e23b">
+  <source media="(max-width: 630px), (min-width: 768px) and (max-width: 929px)" srcset="./assets/profile-footer-compact.svg?v=ecdbf1b9f605">
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-footer-dark.svg?v=03b6572ccf37">
+  <img src="./assets/profile-footer.svg?v=e2887b3ea050" width="100%" alt="公开项目信息与个人网站每小时同步 · 更新于 2026-12-30 17 时（UTC+8）">
 </picture>
 </p>
