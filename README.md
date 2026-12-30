@@ -60,18 +60,18 @@
 
 <p align="center">
 <picture>
-  <source media="(max-width: 630px) and (prefers-color-scheme: dark), (min-width: 768px) and (max-width: 929px) and (prefers-color-scheme: dark)" srcset="./assets/year-progress-compact-dark.svg?v=20183eca3df5">
-  <source media="(max-width: 630px), (min-width: 768px) and (max-width: 929px)" srcset="./assets/year-progress-compact.svg?v=39c99e760a5c">
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/year-progress-dark.svg?v=69645354965e">
-  <img src="./assets/year-progress.svg?v=f0fceec1d020" width="100%" alt="本年度进度">
+  <source media="(max-width: 630px) and (prefers-color-scheme: dark), (min-width: 768px) and (max-width: 929px) and (prefers-color-scheme: dark)" srcset="./assets/year-progress-compact-dark.svg?v=aa90e2fde5a5">
+  <source media="(max-width: 630px), (min-width: 768px) and (max-width: 929px)" srcset="./assets/year-progress-compact.svg?v=bb2a49b1bb29">
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/year-progress-dark.svg?v=cd92088d9053">
+  <img src="./assets/year-progress.svg?v=c34b68cff9ea" width="100%" alt="本年度进度">
 </picture>
 </p>
 
 <p align="center">
 <picture>
-  <source media="(max-width: 630px) and (prefers-color-scheme: dark), (min-width: 768px) and (max-width: 929px) and (prefers-color-scheme: dark)" srcset="./assets/profile-footer-compact-dark.svg?v=7996994e63a0">
-  <source media="(max-width: 630px), (min-width: 768px) and (max-width: 929px)" srcset="./assets/profile-footer-compact.svg?v=e90b90aea25e">
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-footer-dark.svg?v=0a2a160135f4">
-  <img src="./assets/profile-footer.svg?v=35f21d2929ef" width="100%" alt="公开项目信息与个人网站每小时同步 · 更新于 2026-12-30 18 时（UTC+8）">
+  <source media="(max-width: 630px) and (prefers-color-scheme: dark), (min-width: 768px) and (max-width: 929px) and (prefers-color-scheme: dark)" srcset="./assets/profile-footer-compact-dark.svg?v=24eb52c36ccc">
+  <source media="(max-width: 630px), (min-width: 768px) and (max-width: 929px)" srcset="./assets/profile-footer-compact.svg?v=01d02b3013cf">
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-footer-dark.svg?v=fcca6136f938">
+  <img src="./assets/profile-footer.svg?v=24805eafb618" width="100%" alt="公开项目信息与个人网站每小时同步 · 更新于 2026-12-31 02 时（UTC+8）">
 </picture>
 </p>

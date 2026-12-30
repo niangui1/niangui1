@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="840" height="158" viewBox="0 0 840 158" role="img">
-<title>2026 年已走过 99.66%</title>
+<title>2026 年已走过 99.75%</title>
 <style>text{font-family:"Segoe UI","Microsoft YaHei",sans-serif}</style>
 <defs>
   <linearGradient id="prism" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#88a595"/><stop offset=".42" stop-color="#9b4f45"/><stop offset=".72" stop-color="#c4a56b"/><stop offset="1" stop-color="#c99391"/></linearGradient>
@@ -177,11 +177,11 @@
 </g>
 </g>
 <text x="70" y="44" fill="#f3e8cf" font-size="18" font-weight="600">2026 · 年度进度</text>
-<text x="788" y="44" text-anchor="end" fill="#c3958f" font-size="20" font-weight="600">99.66%</text>
+<text x="788" y="44" text-anchor="end" fill="#c3958f" font-size="20" font-weight="600">99.75%</text>
 <g fill="none" stroke="#c7bda2" stroke-opacity=".65" stroke-width="1"><path d="M103.33333333333334 65V69"/><path d="M166.66666666666669 65V69"/><path d="M230 65V72"/><path d="M293.33333333333337 65V69"/><path d="M356.6666666666667 65V69"/><path d="M420 65V72"/><path d="M483.3333333333333 65V69"/><path d="M546.6666666666667 65V69"/><path d="M610 65V72"/><path d="M673.3333333333334 65V69"/><path d="M736.6666666666666 65V69"/></g>
 <rect x="40" y="76" width="760" height="7" rx="3.5" fill="#35483c" stroke="#74785e" stroke-width=".7"/>
-<rect x="40" y="76" width="757.40" height="7" rx="3.5" fill="url(#prism)"/>
-<g transform="translate(797.40 79.5)">
+<rect x="40" y="76" width="758.09" height="7" rx="3.5" fill="url(#prism)"/>
+<g transform="translate(798.09 79.5)">
   <circle class="scene-spark" r="7" fill="#c4a56b" filter="url(#bloom)"/>
   <path d="M0 5V15M0 15C-10 10-10 25 0 22C10 25 10 10 0 15ZM0 22V29M-3 28L-5 37M0 28V39M3 28L5 37" fill="none" stroke="#9b4f45" stroke-width="1.4" stroke-linecap="round"/>
   <circle r="3.5" fill="#20352f" stroke="#c4a56b"/>
