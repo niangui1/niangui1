@@ -15,6 +15,12 @@
 
 ## 最近更新的项目
 
+### <a href="https://github.com/niangui1/biped-deepc">biped-deepc</a>
+
+双足步行模型与数据驱动预测控制（DeePC）毕业设计，包含 MATLAB 仿真、实验数据、核验脚本和论文材料。
+
+Python · 更新于 2026-12-31
+
 ### <a href="https://github.com/niangui1/git-workspace-studio">git-workspace-studio</a>
 
 独立 VS Code / Cursor 扩展：可视化 Git 与团队提交、Gerrit patch set 差异、历史开发和工作现场恢复。

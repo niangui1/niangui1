@@ -50,28 +50,39 @@
 </p>
 
 <p align="center">
+<a href="https://github.com/niangui1/biped-deepc">
 <picture>
-  <source media="(max-width: 630px) and (prefers-color-scheme: dark), (min-width: 768px) and (max-width: 929px) and (prefers-color-scheme: dark)" srcset="./assets/contributions-compact-dark.svg?v=22d1de2bbd35">
-  <source media="(max-width: 630px), (min-width: 768px) and (max-width: 929px)" srcset="./assets/contributions-compact.svg?v=fe974843c566">
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/contributions-dark.svg?v=c1c0800ca97d">
-  <img src="./assets/contributions.svg?v=9d9412596635" width="100%" alt="贡献轨迹 · 真实 GitHub 贡献轨迹与贪吃蛇动画">
+  <source media="(max-width: 630px) and (prefers-color-scheme: dark), (min-width: 768px) and (max-width: 929px) and (prefers-color-scheme: dark)" srcset="./assets/repository-0-compact-dark.svg?v=2797747e66c0">
+  <source media="(max-width: 630px), (min-width: 768px) and (max-width: 929px)" srcset="./assets/repository-0-compact.svg?v=63d74967e007">
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/repository-0-dark.svg?v=b1fbe656fcc5">
+  <img src="./assets/repository-0.svg?v=37d5cfea95fc" width="100%" alt="biped-deepc · 双足步行模型与数据驱动预测控制（DeePC）毕业设计，包含 MATLAB 仿真、实验数据、核验脚本和论文材料。 · Python · 2026-12-31">
+</picture>
+</a>
+</p>
+
+<p align="center">
+<picture>
+  <source media="(max-width: 630px) and (prefers-color-scheme: dark), (min-width: 768px) and (max-width: 929px) and (prefers-color-scheme: dark)" srcset="./assets/contributions-compact-dark.svg?v=f85aa5940171">
+  <source media="(max-width: 630px), (min-width: 768px) and (max-width: 929px)" srcset="./assets/contributions-compact.svg?v=669e6296412f">
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/contributions-dark.svg?v=49fc58048dc2">
+  <img src="./assets/contributions.svg?v=24ca1536d1d5" width="100%" alt="贡献轨迹 · 真实 GitHub 贡献轨迹与贪吃蛇动画">
 </picture>
 </p>
 
 <p align="center">
 <picture>
-  <source media="(max-width: 630px) and (prefers-color-scheme: dark), (min-width: 768px) and (max-width: 929px) and (prefers-color-scheme: dark)" srcset="./assets/year-progress-compact-dark.svg?v=6640042e213d">
-  <source media="(max-width: 630px), (min-width: 768px) and (max-width: 929px)" srcset="./assets/year-progress-compact.svg?v=c7940dc77668">
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/year-progress-dark.svg?v=dac6d5d2b8f5">
-  <img src="./assets/year-progress.svg?v=fe2a37db110f" width="100%" alt="本年度进度">
+  <source media="(max-width: 630px) and (prefers-color-scheme: dark), (min-width: 768px) and (max-width: 929px) and (prefers-color-scheme: dark)" srcset="./assets/year-progress-compact-dark.svg?v=8da657d1777d">
+  <source media="(max-width: 630px), (min-width: 768px) and (max-width: 929px)" srcset="./assets/year-progress-compact.svg?v=1828cd708400">
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/year-progress-dark.svg?v=59909b3a5bad">
+  <img src="./assets/year-progress.svg?v=e169e5cfaa23" width="100%" alt="本年度进度">
 </picture>
 </p>
 
 <p align="center">
 <picture>
-  <source media="(max-width: 630px) and (prefers-color-scheme: dark), (min-width: 768px) and (max-width: 929px) and (prefers-color-scheme: dark)" srcset="./assets/profile-footer-compact-dark.svg?v=a0a5c5e4c262">
-  <source media="(max-width: 630px), (min-width: 768px) and (max-width: 929px)" srcset="./assets/profile-footer-compact.svg?v=bea0c07dcac1">
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-footer-dark.svg?v=4ac590ad09d8">
-  <img src="./assets/profile-footer.svg?v=d959d467ad60" width="100%" alt="公开项目信息与个人网站每小时同步 · 更新于 2027-01-02 10 时（UTC+8）">
+  <source media="(max-width: 630px) and (prefers-color-scheme: dark), (min-width: 768px) and (max-width: 929px) and (prefers-color-scheme: dark)" srcset="./assets/profile-footer-compact-dark.svg?v=d723a5f03700">
+  <source media="(max-width: 630px), (min-width: 768px) and (max-width: 929px)" srcset="./assets/profile-footer-compact.svg?v=44919a0c61db">
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-footer-dark.svg?v=db9321c4c2f3">
+  <img src="./assets/profile-footer.svg?v=e18ed4c5b38f" width="100%" alt="公开项目信息与个人网站每小时同步 · 更新于 2027-01-02 17 时（UTC+8）">
 </picture>
 </p>
